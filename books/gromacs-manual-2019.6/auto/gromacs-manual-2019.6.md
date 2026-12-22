@@ -225,10 +225,10 @@ Normal modes 45
 3.7.102 gmx x2top . 209  
 3.7.103 gmx xpm2ps . 211  
 3.7.104 Command changes between versions . 213  
-2018 Version 2018 . 213  
-2016 Version 2018 214  
-5.1 Version 2018 . 214  
-5.0 Version 2018 . 215  
+Version 2018 . 213  
+Version 2016 214  
+Version 5.1 . 214  
+Version 5.0 . 215  
 3.7.105 Special topics . 217  
 Selection syntax and usage . 217  
 Molecular dynamics parameters (.mdp options) 225  
@@ -426,7 +426,7 @@ How-to Guides 303
 4.26 Normal-mode analysis . . 317  
 4.27 Polymers . 318  
 4.28 Position restraints . 318  
-4.28.1 Examples . 318  
+4.28.1 Example . 318  
 4.29 Reading XTC files with Fortran . 319  
 4.30 Reducing the storage space of trajectory files . 319  
 4.31 Replica exchange molecular dynamics . 320  
@@ -546,7 +546,7 @@ Proper dihedrals 402
 Tabulated bonded interactions . 402  
 Coulomb interaction . 402  
 Coulomb interaction with reaction field . 403  
-The Lennard-Jones interaction . 403  
+Lennard-Jones interaction . 403  
 Kinetic energy . 403  
 constraints . 403  
 Soft-core interactions . 404  
@@ -650,7 +650,7 @@ xdr . . 461
 xpm . 461  
 xtc 462  
 xvg . . 464  
-5.8 Special topics . . 465  
+5.8 Special Topics . . 465  
 5.8.1 Free energy implementation . 465  
 5.8.2 Potential of mean force . . 466  
 Entropic effects . . 466  
@@ -660,7 +660,7 @@ Definition of the center of mass . 467
 Definition of the pull direction . . 469  
 Definition of the angle and dihedral pull geometries . 469  
 Limitations . 469  
-5.8.5 AWH adaptive biasing . 470  
+5.8.5 Adaptive biasing with AWH . 470  
 Basics of the AWH method . 470  
 The free energy update . 470  
 Applying the bias to the system . 471  
@@ -745,7 +745,7 @@ Viscosity estimation from pressure autocorrelation function 512
 5.10.11 Covariance analysis 516  
 5.10.12 Dihedral principal component analysis 518  
 5.10.13 Hydrogen bonds . 518  
-5.10.14 Protein-specific analysis 519  
+5.10.14 Protein-related items 519  
 5.10.15 Interface-related items 521  
 5.11 Some implementation details . 523  
 5.11.1 Single sum virial in GROMACS 523  
@@ -903,7 +903,7 @@ The installation proceeds as above, and further details are given below. When in
 
 • -DCMAKE\_CXX\_COMPILER=xxx: the name of the C++98 compiler you wish to use (or the environment variable CXX)
 
-• -DGMX\_MPI=on: build using MPI support (generally combined with building only mdrun↪17)
+• -DGMX\_MPI=on: build using MPI support↪8 (generally combined with building only mdrun↪17)
 
 • -DGMX\_GPU=on: build using nvcc, and run using NVIDIA CUDA GPU acceleration↪13 or an OpenCL↪https://www.khronos.org/opencl/ GPU
 
@@ -1363,7 +1363,7 @@ For CMake, you can either use the graphical user interface provided on Windows, 
 
 With the graphical user interface, you will be asked about what compilers to use at the initial configuration stage, and if you use the command line they can be set in a similar way as under Unix.
 
-Unfortunately -DGMX\_BUILD\_OWN\_FFTW=ON (see Using FFTW) does not work on Windows, because there is no supported way to build FFTW on Windows. You can either build FFTW some other way (e.g. MinGW), or use the built-in fftpack (which may be slow), or using MKL↪9.
+Unfortunately -DGMX\_BUILD\_OWN\_FFTW=ON (see Using FFTW) does not work on Windows, because there is no supported way to build FFTW on Windows. You can either build FFTW some other way (e.g. MinGW), use the built-in fftpack (which may be slow), or use MKL↪9.
 
 For the build, you can either load the generated solutions file into e.g. Visual Studio, or use the command line with cmake --build so the right tools get used.
 
@@ -1490,7 +1490,7 @@ When constructing a system topology in a top file for presentation to grompp, GR
 #include "ions.itp"
 ```
 
-by looking for the indicated file in the current directory, the GROMACS share/top directory as indicated by the GMXLIB environment variable, and any directory indicated by a -I flag in the run parameter in the mdp↪454 file. If the indicated file cannot be found, a warning is reported. (Note that when you supply a directory name, you should use Unix-style forward slashes /, not Windows-style backslashes \ for separators.) When the file is found, its contents are placed exactly at the corresponding position, just as if you had cut and pasted the included file into the main file yourself. Note that you shouldn't go and do this copy-and-paste yourself, since the main purposes of the include file mechanism are to re-use previous files, make future changes easier, and prevent typos.
+by looking for the indicated file in the current directory, the GROMACS share/top directory as indicated by the GMXLIB environment variable, and any directory indicated by a -I flag in the run parameters in the mdp↪454 file. If the indicated file cannot be found, a warning is reported. (Note that when you supply a directory name, you should use Unix-style forward slashes /, not Windows-style backslashes \ for separators.) When the file is found, its contents are placed exactly at the corresponding position, just as if you had cut and pasted the included file into the main file yourself. Note that you shouldn't go and do this copy-and-paste yourself, since the main purposes of the include file mechanism are to re-use previous files, make future changes easier, and prevent typos.
 
 Further, cpp interprets code such as:
 
@@ -1815,7 +1815,7 @@ Older GROMACS versions need a separate installation of the ffamber ports:
 
 ## 3.5.2 CHARMM
 
-CHARMM↪http://www.charmm.org/ (Chemistry at HARvard Macromolecular Mechanics) is both a set of force fields and a software package for molecular dynamics↪294 simulations and analysis. Includes united atom (CHARMM19) and all atom (CHARMM22, CHARMM27, CHARMM36) force fields↪295. The CHARMM27 force field has been ported to GROMACS and is officially supported as of version 4.5. CHARMM36 force field files can be obtained from the MacKerell lab website↪http://mackerell.umaryland.edu/charmm\_ff.shtml#gromacs, which regularly produces up-to-date CHARMM force field files in GROMACS format.
+CHARMM↪http://www.charmm.org/ (Chemistry at HARvard Macromolecular Mechanics) is both a set of force fields and a software package for molecular dynamics↪294 simulations and analysis. It includes united atom (CHARMM19) and all atom (CHARMM22, CHARMM27, CHARMM36) force fields↪295. The CHARMM27 force field has been ported to GROMACS and is officially supported as of version 4.5. CHARMM36 force field files can be obtained from the MacKerell lab website↪http://mackerell.umaryland.edu/charmm\_ff.shtml#gromacs, which regularly produces up-to-date CHARMM force field files in GROMACS format.
 
 For using CHARMM36 in GROMACS 5.0 and newer, please use the following settings in the mdp↪454 file:
 
@@ -2952,7 +2952,7 @@ gmx clustsize [-f [<.xtc/.trr/...>]] [-s [<.tpr>]] [-n [<.ndx>]]
 
 gmx clustsize computes the size distributions of molecular/atomic clusters in the gas phase. The output is given in the form of an .xpm↪461 file. The total number of clusters is written to an .xvg↪464 file.
 
-When the -mol option is given clusters will be made out of molecules rather than atoms, which allows clustering of large molecules. In this case an index file would still contain atom numbers or your calculation will die with a SEGV.
+When the -mol option is given clusters will be made out of molecules rather than atoms, which allows clustering of large molecules. In this case an index file should still contain atom numbers or your calculation will die with a SEGV.
 
 When velocities are present in your trajectory, the temperature of the largest cluster will be printed in a separate .xvg↪464 file assuming that the particles are free to move. If you are using constraints, please correct the temperature. For instance water simulated with SHAKE or SETTLE will yield a temperature that is 1/1.5 of the normal temperature. You can compensate for this with the -ndf option. Remember to take the removal of center of mass motion into account.
 
@@ -5521,7 +5521,7 @@ gmx rotmat plots the rotation matrix required for least squares fitting a confor
 
 This tool is useful for, for instance, determining the orientation of a molecule at an interface, possibly on a trajectory produced with gmx trjconv -fit rotxy+transxy to remove the rotation in the x-y plane.
 
-Option -ref determines a reference structure for fitting, instead of using the structure from -s. The structure with the lowest sum of RMSDs to all other structures is used. Since the computational cost of this procedure grows with the square of the number of frames, the -skip option can be useful. A full fit or only a fit in the x-y plane can be performed.
+Option -ref determines a reference structure for fitting, instead of using the structure from -s. The structure with the lowest sum of RMSDs to all other structures is used. Since the computational cost of this procedure grows with the square of the number of frames, the -skip option can be used to reduce it. A full fit or only a fit in the x-y plane can be performed.
 
 Option -fitxy fits in the x-y plane before determining the rotation matrix.
 
@@ -6605,7 +6605,7 @@ G53a5: GROMOS96 53a5 force field (official distribution)
 
 oplsaa OPLS-AA/L all-atom force field (2001 aminoacid dihedrals)
 
-The corresponding data files can be found in the force field library directory with name atomname2type.n2t. Check Chapter 5↪377 of the reference manual for more information about file formats. By default, the force field selection is interactive, but you can use the -ff option to specify
+The program requires a corresponding atomname2type.n2t data file, which is located in the force field library directory. Check Chapter 5↪377 of the reference manual for more information about file formats. By default, the force field selection is interactive, but you can use the -ff option to specify
 
 one of the short names above on the command line instead. In that case gmx x2top looks for the corresponding file in the specified force field directory. Options
 
@@ -7421,7 +7421,7 @@ nstxout
 
 nstenergy
 
-(1000) [steps] number of steps that elapse between writing energies to energy file, the last energies are always written, should be a multiple of nstcalcenergy↪229. Note that the exact sums and fluctuations over all MD steps modulo nstcalcenergy↪229 are stored in the energy file, so gmx energy↪97 can report exact energy averages and fluctuations also when nstenergy > 1
+(1000) [steps] number of steps that elapse between writing energies to energy file, the last energies are always written, should be a multiple of nstcalcenergy↪229. Note that the exact sums and fluctuations over all MD steps modulo nstcalcenergy↪229 are stored in the energy file, so gmx energy↪97 can report exact energy averages and fluctuations also when nstenergy > 1.
 
 nstxout-compressed
 
@@ -7615,7 +7615,7 @@ Smoothly switches the forces to zero between rvdw-switch↪234 and rvdw↪234. T
 
 Potential-switch
 
-Smoothly switches the potential to zero between rvdw-switch↪234 and rvdw↪234. Note that this introduces artificially large forces in the switching region and is much more expensive to calculate. This option should only be used if the force field you are using requires this.
+Smoothly switches the potential to zero between rvdw-switch↪234 and rvdw↪234. Note that this introduces artificially large forces in the switching region and is also more expensive to calculate. This option should only be used if the force field you are using requires this.
 
 rvdw-switch
 
@@ -7914,7 +7914,7 @@ Pairs of energy groups for which all non-bonded interactions are excluded. An ex
 
 nwall
 
-(0) When set to 1 there is a wall at z=0, when set to 2 there is also a wall at z=z-box. Walls can only be used with pbc↪230=xy. When set to 2, pressure coupling and Ewald summation can be used (it is usually best to use semiisotropic pressure coupling with the x/y compressibility set to 0, as otherwise the surface area will change). Walls interact with the rest of the system through an optional wall atom type, wall-atomtype↪241. Energy groups wall0 and wall1 (for nwall↪241=2) are added automatically to monitor the interaction of energy groups with each wall. The center of mass motion removal will be turned off in the z-direction.
+(0) When set to 1 there is a wall at z=0, when set to 2 there is also a wall at z=z-box. Walls can only be used with pbc↪230=xy. When set to 2, pressure coupling and Ewald summation can be used (it is usually best to use semiisotropic pressure coupling with the x/y compressibility set to 0, as otherwise the surface area will change). Walls interact with the rest of the system, with an interaction strength determined by the optional wall atom type wall-atomtype↪241. Energy groups wall0 and wall1 (for nwall↪241=2) are added automatically to monitor the interaction of energy groups with each wall. The center of mass motion removal will be turned off in the z-direction.
 
 ## wall-atomtype
 
@@ -9767,7 +9767,7 @@ This error tends to be generated when the simulation box begins to oscillate (du
 
 It is recommended to observe the system trajectory prior to and during the crash. This may indicate if a particular part of the system/structure is the problem.
 
-In some cases, if the system has been equilibrated sufficiently, this error can mean that the pressure coupling constant, tau\_p, is too small (particularly when using the Berendsen weak coupling method). Increasing that value will slow down the response to pressure changes and may stop the resonance from occurring. You are also more likely to see this error if you use Parrinello-Rahman pressure coupling on a system that is not yet equilibrated. It is recommended to start with the much more forgiving Berendsen method first, then switch to other algorithms.
+In some cases, if the system has been equilibrated sufficiently, this error can mean that the pressure coupling constant, tau-p↪238, is too small (particularly when using the Berendsen weak coupling method). Increasing that value will slow down the response to pressure changes and may stop the resonance from occurring. You are also more likely to see this error if you use Parrinello-Rahman pressure coupling on a system that is not yet equilibrated. It is recommended to start with the much more forgiving Berendsen method first, then switch to other algorithms.
 
 This error can also appear when using a time step that is too large, e.g. 5 fs, in the absence of constraints and/or virtual sites.
 
@@ -10541,7 +10541,7 @@ Computing the energy of a single configuration is an operation that is sometimes
 mdrun -s input.tpr -rerun configuration.pdb
 ```
 
-Note that the configuration supplied must match the topology you used when generating the tpr↪460 file with grompp↪108. The configuration you supplied to grompp↪108 is irrelevant, except perhaps for atom names. You can also use this feature with energy groups (see the reference↪104), or with a trajectory of multiple configurations (and in this case, by default mdrun↪131 will do neighbor searching for each configuration, because it can make no assumptions about the inputs being similar).
+Note that the configuration supplied must match the topology you used when generating the tpr↪460 file with grompp↪108. The configuration you supplied to grompp↪108 is irrelevant, except perhaps for atom names. You can also use this feature with energy groups (see the reference manual↪327), or with a trajectory of multiple configurations (and in this case, by default mdrun↪131 will do neighbor searching for each configuration, because it can make no assumptions about the inputs being similar).
 
 Doing a zero-step energy minimization before reporting the energy, and doing a zero-step MD run, both involve (avoidable) complications related to catering to possible restarts in the presence of constraints, so neither of those procedures is recommended for computing single-point energies.
 
@@ -11072,7 +11072,7 @@ Note that after a simulation has finished you can also use gmx trjconv and gmx e
 
 ## 4.31 Replica exchange molecular dynamics
 
-Compared with standard molecular dynamics simulation, replica exchange molecular dynamics (REMD) is a technique for enhanced sampling, in which the system is sampled at different temperatures with similar potential energies. In this way, the system may be able to cross energy barriers on the potential energy surface, and thus explore new conformational space.
+Compared with standard molecular dynamics simulation, replica exchange molecular dynamics (REMD) is a technique for enhanced sampling, in which systems with similar potential energies are sampled at different temperatures. In this way, the system may be able to cross energy barriers on the potential energy surface, and thus explore new conformational space.
 
 In practice, a REMD simulation is very simple to set up. The steps for running a REMD simulation of a given system are given below. Whether the simulation is "successful" depends entirely on the problem to be solved and on the criterion for judging success. Although a REMD simulation can increase the amount of sampling, it does not provide the final answer. This should be kept firmly in mind.
 
@@ -11094,7 +11094,7 @@ With GROMACS versions below 4.0, only one processor per replica is allowed. To r
 
 5. The initial conformations at each temperature can be the same or different. Which to choose depends on the reason for running REMD.
 
-There is an online↪http://folding.bmc.uu.se/remd/ tool that can choose the temperatures for T-REMD, which is based on the known energy distributions of solvated proteins. Enter the number of protein atoms, the number of water atoms, the temperature range and the desired exchange probability, and the tool will generate the required temperatures.
+There is an online tool↪http://folding.bmc.uu.se/remd/ that can choose the temperatures for T-REMD, which is based on the known energy distributions of solvated proteins. Enter the number of protein atoms, the number of water atoms, the temperature range and the desired exchange probability, and the tool will generate the required temperatures.
 
 ## 4.31.2 Specific steps
 
@@ -11446,11 +11446,11 @@ In MD we use a conservative force field that is a function of the positions of a
 
 ## Force fields are approximate
 
-Force fields provide the forces. They are not really a part of the simulation method and their parameters can be modified by the user as the need arises or knowledge improves. But the form of the forces that can be used in a particular program is subject to limitations. The force field that is incorporated in GROMACS is described in Chapter 4. In the present version the force field is pair-additive (apart from long-range Coulomb forces), it cannot incorporate polarizabilities, and it does not contain fine-tuning of bonded interactions. This urges the inclusion of some limitations in this list below. For the rest it is quite useful and fairly reliable for biologically-relevant macromolecules in aqueous solution!
+Force fields provide the forces. They are not really a part of the simulation method and their parameters can be modified by the user as the need arises or knowledge improves. But the form of the forces that can be used in a particular program is subject to limitations. The force field that is incorporated in GROMACS is described in Chapter 4. In the present version the force field is pair-additive (apart from long-range Coulomb forces), it cannot incorporate polarizabilities, and it does not contain fine-tuning of bonded interactions. This also gives rise to some of the limitations listed below. For the rest it is quite useful and fairly reliable for biologically-relevant macromolecules in aqueous solution!
 
 ## The force field is pair-additive
 
-This means that all non-bonded forces result from the sum of non-bonded pair interactions. Non pair-additive interactions, the most important example of which is interaction through atomic polarizability, are represented by effective pair potentials. Only average non pair-additive contributions are incorporated. This also means that the pair interactions are not pure, i.e., they are not valid for isolated pairs or for situations that differ appreciably from the test systems on which the models were parameterized. In fact, the effective pair potentials are not that bad in practice. But the omission of polarizability also means that electrons in atoms do not provide a dielectric constant as they should. For example, real liquid alkanes have a dielectric constant of slightly more than 2, which reduce the long-range electrostatic interaction between (partial) charges. Thus, the simulations will exaggerate the long-range Coulomb terms. Luckily, the next item compensates this effect a bit.
+This means that all non-bonded forces result from the sum of non-bonded pair interactions. Non pair-additive interactions, the most important example of which is interaction through atomic polarizability, are represented by effective pair potentials. Only average non pair-additive contributions are incorporated. This also means that the pair interactions are not pure, i.e., they are not valid for isolated pairs or for situations that differ appreciably from the test systems on which the models were parameterized. In fact, the effective pair potentials are not that bad in practice. But the omission of polarizability also means that electrons in atoms do not provide a dielectric constant as they should. For example, real liquid alkanes have a dielectric constant of slightly more than 2, which reduces the long-range electrostatic interaction between (partial) charges. Thus, the simulations will exaggerate the long-range Coulomb terms. Luckily, the next item compensates this effect a bit.
 
 ## Long-range interactions are cut off
 
@@ -11466,7 +11466,7 @@ As mentioned in sec. Computational chemistry and molecular modeling↪329, in ma
 
 The potential energy function of a (macro)molecular system is a hypersurface with a very complex landscape in a large number of dimensions. It has one deepest point, the global minimum and a very large number of local minima, where all derivatives of the potential energy function with respect to the coordinates are zero and all second derivatives are non-negative. The matrix of second derivatives, which is called the Hessian matrix, has non-negative eigenvalues; only the collective coordinates that correspond to translation and rotation (for an isolated molecule) have zero eigenvalues. In between the local minima there are saddle points, where the Hessian matrix has only one negative eigenvalue. These points are the mountain passes through which the system can migrate from one local minimum to another.
 
-Knowledge of all local minima, including the global one, and of all saddle points would enable us to describe the relevant structures and conformations and their free energies, as well as the dynamics of structural transitions. Unfortunately, the dimensionality of the configurational space and the number of local minima is so high that it is impossible to sample the space at a sufficient number of points to obtain a complete survey. In particular, no minimization method exists that guarantees the determination of the global minimum in any practical amount of time. Impractical methods exist, some much faster than others 16↪531. However, given a starting configuration, it is possible to find the nearest local minimum. "Nearest" in this context does not always imply "nearest" in a geometrical sense (i.e., the least sum of square coordinate differences), but means the minimum that can be reached by systematically moving down the steepest local gradient. Finding this nearest local minimum is all that GROMACS can do for you, sorry! If you want to find other minima and hope to discover the global minimum in the process, the best advice is to experiment with temperature-coupled MD: run your system at a high temperature for a while and then quench it slowly down to the required temperature; do this repeatedly! If something as a melting or glass transition temperature exists, it is wise to stay for some time slightly below that temperature and cool down slowly according to some clever scheme, a process called simulated annealing. Since no physical truth is required, you can use your imagination to speed up this process. One trick that often works is to make hydrogen atoms heavier (mass 10 or so): although that will slow down the otherwise very rapid motions of hydrogen atoms, it will hardly influence the slower motions in the system, while enabling you to increase the time step by a factor of 3 or 4. You can also modify the potential energy function during the search procedure, e.g. by removing barriers (remove dihedral angle functions or replace repulsive potentials by soft-core potentials 17↪531), but always take care to restore the correct functions slowly. The best search method that allows rather drastic structural changes is to allow excursions into four-dimensional space 18↪532, but this requires some extra programming beyond the standard capabilities of GROMACS.
+Knowledge of all local minima, including the global one, and of all saddle points would enable us to describe the relevant structures and conformations and their free energies, as well as the dynamics of structural transitions. Unfortunately, the dimensionality of the configurational space and the number of local minima is so high that it is impossible to sample the space at a sufficient number of points to obtain a complete survey. In particular, no minimization method exists that guarantees the determination of the global minimum in any practical amount of time. Impractical methods exist, some much faster than others 16↪531. However, given a starting configuration, it is possible to find the nearest local minimum. "Nearest" in this context does not always imply "nearest" in a geometrical sense (i.e., the least sum of square coordinate differences), but means the minimum that can be reached by systematically moving down the steepest local gradient. Finding this nearest local minimum is all that GROMACS can do for you, sorry! If you want to find other minima and hope to discover the global minimum in the process, the best advice is to experiment with temperature-coupled MD: run your system at a high temperature for a while and then quench it slowly down to the required temperature; do this repeatedly! If something like a melting or glass transition temperature exists, it is wise to stay for some time slightly below that temperature and cool down slowly according to some clever scheme, a process called simulated annealing. Since no physical truth is required, you can use your imagination to speed up this process. One trick that often works is to make hydrogen atoms heavier (mass 10 or so): although that will slow down the otherwise very rapid motions of hydrogen atoms, it will hardly influence the slower motions in the system, while enabling you to increase the time step by a factor of 3 or 4. You can also modify the potential energy function during the search procedure, e.g. by removing barriers (remove dihedral angle functions or replace repulsive potentials by soft-core potentials 17↪531), but always take care to restore the correct functions slowly. The best search method that allows rather drastic structural changes is to allow excursions into four-dimensional space 18↪532, but this requires some extra programming beyond the standard capabilities of GROMACS.
 
 Three possible energy minimization methods are:
 
@@ -11540,7 +11540,7 @@ Table 5.4: Some physical constants
 
 When simulating Lennard-Jones (LJ) systems, it might be advantageous to use reduced units (i.e., setting for one type of atoms $\epsilon _ { i i } = \sigma _ { i i } = m _ { i } = k _ { B } = 1 )$. This is possible. When specifying the input in reduced units, the output will also be in reduced units. The one exception is the temperature, which is expressed in 0.008 314 462 1 reduced units. This is a consequence of using Boltzmann's constant in the evaluation of temperature in the code. Thus not T, but $k _ { B } T$, is the reduced temperature. A GROMACS temperature T = 1 means a reduced temperature of 0.008 ... units; if a reduced temperature of 1 is required, the GROMACS temperature should be 120.272 36.
 
-In Table 5.5 quantities are given for LJ potentials:
+In Table 5.5 reduced quantities are given for the following LJ potential:
 
 $$
 V _ { L J } = 4 \epsilon \left[ \left( \frac { \sigma } { r } \right) ^ { 1 2 } - \left( \frac { \sigma } { r } \right) ^ { 6 } \right]\tag{5.9}
@@ -11553,7 +11553,7 @@ Table 5.5: Reduced Lennard-Jones quantities
 
 GROMACS can be compiled in either mixed or double precision. Documentation of previous GROMACS versions referred to single precision, but the implementation has made selective use of double precision for many years. Using single precision for all variables would lead to a significant reduction in accuracy. Although in mixed precision all state vectors, i.e. particle coordinates, velocities and forces, are stored in single precision, critical variables are double precision. A typical example of the latter is the virial, which is a sum over all forces in the system, which have varying signs. In addition, in many parts of the code we managed to avoid double precision for arithmetic, by paying attention to summation order or reorganization of mathematical expressions. The default configuration uses mixed precision, but it is easy to turn on double precision by adding the option -DGMX\_DOUBLE=on to cmake. Double precision will be 20% to 100% slower than mixed precision depending on the architecture you are running on. Double precision will use somewhat more memory and run input, energy and full-precision trajectory files will be almost twice as large.
 
-The energies in mixed precision are accurate up to the last decimal, the last one or two decimals of the forces are non-significant. The virial is less accurate than the forces, since the virial is only one order of magnitude larger than the size of each element in the sum over all atoms (sec. Virial and pressure↪413). In most cases this is not really a problem, since the fluctuations in the virial can be two orders of magnitude larger than the average. Using cut-offs for the Coulomb interactions cause large errors in the energies, forces, and virial. Even when using a reaction-field or lattice sum method, the errors are larger than, or comparable to, the errors due to the partial use of single precision. Since MD is chaotic, trajectories with very similar starting conditions will diverge rapidly, the divergence is faster in mixed precision than in double precision.
+The energies in mixed precision are accurate up to the last decimal, the last one or two decimals of the forces are non-significant. The virial is less accurate than the forces, since the virial is only one order of magnitude larger than the size of each element in the sum over all atoms (sec. Virial and pressure↪413). In most cases this is not really a problem, since the fluctuations in the virial can be two orders of magnitude larger than the average. Using cut-offs for the Coulomb interactions causes large errors in the energies, forces, and virial. Even when using a reaction-field or lattice sum method, the errors are larger than, or comparable to, the errors due to the partial use of single precision. Since MD is chaotic, trajectories with very similar starting conditions will diverge rapidly, the divergence is faster in mixed precision than in double precision.
 
 For most simulations, mixed precision is accurate enough. In some cases double precision is required to get reasonable results:
 
@@ -11608,7 +11608,7 @@ Figure 5.3: A truncated octahedron (arbitrary orientation).
 
 Some useful box types
 
-Table 5.6: Overview over different box types
+Table 5.6: Overview of different box types
 <table><tr><td rowspan=2 colspan=1>Box type</td><td rowspan=2 colspan=1>Image distance</td><td rowspan=2 colspan=1>Box volume</td><td rowspan=1 colspan=3>Box vectors</td><td rowspan=1 colspan=3>Box vector angles</td></tr><tr><td rowspan=1 colspan=1>a</td><td rowspan=1 colspan=1>b</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1> $\angle \ b c$ </td><td rowspan=1 colspan=1> $\angle \mathsf { a c }$ </td><td rowspan=1 colspan=1> $\angle \mathbf { a b }$ </td></tr><tr><td rowspan=3 colspan=1>Cubic</td><td rowspan=3 colspan=1> $d$ </td><td rowspan=3 colspan=1> $d ^ { 3 }$ </td><td rowspan=1 colspan=1>d</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=3 colspan=1> $9 0 ^ { \circ }$ </td><td rowspan=3 colspan=1> $9 0 ^ { \circ }$ </td><td rowspan=3 colspan=1> $9 0 ^ { \circ }$ </td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> $d$ </td><td rowspan=1 colspan=1>0</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> $d$ </td></tr><tr><td rowspan=3 colspan=1>Rhombic dodecahedron (xy-square)</td><td rowspan=3 colspan=1> $d$ </td><td rowspan=3 colspan=1> $\frac { 1 } { 2 } \sqrt { 2 } \ d ^ { 3 }$  $0 . 7 0 7 ~ d ^ { 3 }$ </td><td rowspan=1 colspan=1>d</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> $\textstyle { \frac { 1 } { 2 } } \ d$ </td><td rowspan=3 colspan=1> $6 0 ^ { \circ }$ </td><td rowspan=3 colspan=1> $6 0 ^ { \circ }$ </td><td rowspan=3 colspan=1> $6 0 ^ { \circ }$ </td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>d</td><td rowspan=1 colspan=1> $\textstyle { \frac { 1 } { 2 } } \ d$ </td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> ${ \frac { 1 } { 2 } } { \sqrt { 2 } } d$ </td></tr><tr><td rowspan=3 colspan=1>Rhombic dodecahedron (xy-hexagon)</td><td rowspan=3 colspan=1> $d$ </td><td rowspan=3 colspan=1> $\scriptstyle { \frac { 1 } { 2 } } { \sqrt { 2 } } \ d ^ { 3 }$  $0 . 7 0 7 ~ d ^ { 3 }$ </td><td rowspan=1 colspan=1>d</td><td rowspan=1 colspan=1> $\textit { \textbf {  } } d$ 2</td><td rowspan=1 colspan=1> $\textit { \textbf {  } } d$ </td><td rowspan=3 colspan=1>60°</td><td rowspan=3 colspan=1>60°</td><td rowspan=3 colspan=1>60°</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>2 $\overline { { \frac { 1 } { 2 } \sqrt { 3 } \ d } }$ </td><td rowspan=1 colspan=1> $\overline { { \frac { 1 } { 6 } \sqrt { 3 } \ d } }$ </td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> $\overline { { { \frac { 1 } { 3 } } \sqrt { 6 } \ d } }$ </td></tr><tr><td rowspan=3 colspan=1>Truncated octahedron</td><td rowspan=3 colspan=1> $d$ </td><td rowspan=3 colspan=1> $\frac { 4 } { 9 } \sqrt { 3 } \ d ^ { 3 }$  $0 . 7 7 0 \ d ^ { 3 }$ </td><td rowspan=1 colspan=1>d</td><td rowspan=1 colspan=1> $\textstyle { \frac { 1 } { 3 } } \ d$ </td><td rowspan=1 colspan=1> $- { \frac { 1 } { 3 } } \ d$ </td><td rowspan=3 colspan=1>71.53</td><td rowspan=3 colspan=1>109.47</td><td rowspan=3 colspan=1>71.53</td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> ${ \frac { 2 } { 3 } } { \sqrt { 2 } } \ d$ </td><td rowspan=1 colspan=1> $\overline { { \frac { 1 } { 3 } \sqrt { 2 } \ d } }$ </td></tr><tr><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1> ${ \overline { { \frac { 1 } { 3 } } } } { \sqrt { 6 } } \ d$ </td></tr></table>
 
 The three most useful box types for simulations of solvated systems are described in Table 5.6. The rhombic dodecahedron (Figure 5.2) is the smallest and most regular space-filling unit cell. Each of the 12 image cells is at the same distance. The volume is 71% of the volume of a cube having the same image distance. This saves about 29% of CPU-time when simulating a spherical or flexible molecule in solvent. There are two different orientations of a rhombic dodecahedron that satisfy equations (5.10), (5.11) and (5.12). The program editconf↪91 produces the orientation which has a square intersection with the xy-plane. This orientation was chosen because the first two box vectors coincide with the x and y-axis, which is easier to comprehend. The other orientation can be useful for simulations of membrane proteins. In this case the cross-section with the $\mathrm { x y }$ -plane is a hexagon, which has an area which is 14% smaller than the area of a square with the same image distance. The height of the box $\left( c _ { z } \right)$ should be changed to obtain an optimal spacing. This box shape not only saves CPU time, it also results in a more uniform arrangement of the proteins.
@@ -11659,7 +11659,7 @@ All non-bonded interactions between pairs of energy-monitor groups can be exclud
 
 ## center of mass group
 
-In GROMACS, the center of mass (COM) motion can be removed, for either the complete system or for groups of atoms. The latter is useful, e.g. for systems where there is limited friction (e.g. gas systems) to prevent center of mass motion to occur. It makes sense to use the same groups for temperature coupling and center of mass motion removal.
+In GROMACS, the center of mass (COM) motion can be removed, for either the complete system or for groups of atoms. The latter is useful, e.g. for systems where there is limited friction (e.g. gas systems) to prevent center of mass motion from occurring. It makes sense to use the same groups for temperature coupling and center of mass motion removal.
 
 ## Compressed position output group
 
@@ -11781,7 +11781,7 @@ The Verlet buffer size is determined by the latter option, which is set to its d
 
 The Verlet cut-off scheme is implemented in a very efficient fashion based on clusters of particles. The simplest example is a cluster size of 4 particles. The pair list is then constructed based on cluster pairs. The cluster-pair search is much faster than searching based on particle pairs, because $4 \times 4 = 1 6$ particle pairs are put in the list at once. The non-bonded force calculation kernel can then calculate many particle-pair interactions at once, which maps nicely to SIMD or SIMT units on modern hardware, which can perform multiple floating operations at once. These non-bonded kernels are much faster than the kernels used in the group scheme for most types of systems, particularly on newer hardware.
 
-Additionally, when the list buffer is determined automatically as described below, we also apply dynamic pair list pruning. The pair list can be constructed infrequently, but that can lead to a lot of pairs in the list that are outside the cut-off range for all or most of the life time of this pair list. Such pairs can be pruned out by applying a cluster-pair kernel that only determines which clusters are in range. Because of the way the non-bonded data is regularized in GROMACS, this kernel is an order of magnitude faster than the search and the interaction kernel. On the GPU this pruning is overlapped with the integration on the CPU, so it is free in most cases. Therefore we can prune every 4-10 integration steps with little overhead and significantly reduce the number of cluster pairs in the interaction kernel. This procedure is applied automatically, unless the user set the pair-list buffer size manually.
+Additionally, when the list buffer is determined automatically as described below, we also apply dynamic pair list pruning. The pair list can be constructed infrequently, but that can lead to a lot of pairs in the list that are outside the cut-off range for all or most of the life time of this pair list. Such pairs can be pruned out by applying a cluster-pair kernel that only determines which clusters are in range. Because of the way the non-bonded data is regularized in GROMACS, this kernel is an order of magnitude faster than the search and the interaction kernel. On the GPU this pruning is overlapped with the integration on the CPU, so it is free in most cases. Therefore we can prune every 4-10 integration steps with little overhead and significantly reduce the number of cluster pairs in the interaction kernel. This procedure is applied automatically, unless the user sets the pair-list buffer size manually.
 
 ## Energy drift and pair-list buffering
 
@@ -11827,16 +11827,16 @@ $$
 { \frac { \sqrt { \pi } } { 2 { \sqrt { 2 } } \sigma } } \operatorname { e r f c } \left( { \frac { | r | } { { \sqrt { 2 } } \sigma } } \right)\tag{5.18}
 $$
 
-where $\sigma ^ { 2 }$ is again $t ^ { 2 } k _ { B } T / m$. This distribution can no longer be integrated analytically to obtain the energy error. But we can generate a tight upper bound using a scaled and shifted Gaussian distribution (not shown). This Gaussian distribution can then be used to calculate the energy error as described above. The rotation displacement around the center of mass can not be more than the length of the arm. To take this into account, we scale σ in Eq. (5.18) (details not presented here) to obtain an overestimate of the real displacement. This latter effect significantly reduces the buffer size for longer neighborlist lifetimes in e.g. water, as constrained hydrogens are by far the fastest particles, but they can not move away from the heavy atom
+where $\sigma ^ { 2 }$ is again $t ^ { 2 } k _ { B } T / m$. This distribution can no longer be integrated analytically to obtain the energy error. But we can generate a tight upper bound using a scaled and shifted Gaussian distribution (not shown). This Gaussian distribution can then be used to calculate the energy error as described above. The rotation displacement around the center of mass can not be more than the length of the arm. To take this into account, we scale σ in Eq. (5.18) (details not presented here) to obtain an overestimate of the real displacement. This latter effect significantly reduces the buffer size, especially for systems with longer neighbor-list lifetimes, such as water, as constrained hydrogens are by far the fastest particles, but they can not move away from the heavy atom
 
 ## they are connected to by more than 0.1 nm. [1]
 
 There is one important implementation detail that reduces the energy errors caused by the finite Verlet buffer list size. The derivation above assumes a particle pair-list. However, the GROMACS implementation uses a cluster pair-list for efficiency. The pair list consists of pairs of clusters of 4 particles in most cases, also called a 4 × 4 list, but the list can also be 4 × 8 (GPU CUDA kernels and AVX 256-bit single precision kernels) or 4 × 2 (SSE double-precision kernels). This means that the pair-list is effectively much larger than the corresponding 1 × 1 list. Thus slightly beyond the pair-list cut-off there will still be a large fraction of particle pairs present in the list. This fraction can be determined in a simulation and accurately estimated under some reasonable assumptions. The fraction decreases with increasing pair-list range, meaning that a smaller buffer can be used. For typical all-atom simulations with a cut-off of 0.9 nm this fraction is around 0.9, which reduces the energy errors to 1/10 of their original value. This reduction is taken into account during the automatic Verlet buffer calculation and results in a smaller buffer size.
 
 ![](images/f3153c4dc9961f04a5c1478130cae17a6ce17d82a945d50042ca2761152d3dc8.jpg)  
-Figure 5.5: Energy drift per atom for an SPC/E water system at 300 K with a time step of 2 fs and a pair-list update period of 10 steps (pair-list life time: 18 fs). PME was used with ewald-rtol set to 10^-5; this parameter affects the shape of the potential at the cut-off. Error estimates due to finite Verlet buffer size are shown for a 1 × 1 atom pair list and 4 × 4 atom pair list without and with (dashed line) cancellation of positive and negative errors. Real energy drift is shown for simulations using double- and mixed-precision settings. Rounding errors in the SETTLE constraint algorithm from the use of single precision causes the drift to become negative at large buffer size. Note that at zero buffer size, the real drift is small because positive (H-H) and negative (O-H) energy errors cancel.
+Figure 5.5: Energy drift per atom for an SPC/E water system at 300 K with a time step of 2 fs and a pair-list update period of 10 steps (pair-list life time: 18 fs). PME was used with ewald-rtol set to 10^-5; this parameter affects the shape of the potential at the cut-off. Error estimates due to finite Verlet buffer size are shown for a 1 × 1 atom pair list and 4 × 4 atom pair list without and with (dashed line) cancellation of positive and negative errors. Real energy drift is shown for simulations using double- and mixed-precision settings. Rounding errors in the SETTLE constraint algorithm from the use of single precision cause the drift to become negative at large buffer size. Note that at zero buffer size, the real drift is small because positive (H-H) and negative (O-H) energy errors cancel.
 
-In Figure 5.5 one can see that for small buffer sizes the drift of the total energy is much smaller than the pair energy error tolerance, due to cancellation of errors. For larger buffer size, the error estimate is a factor of 6 higher than drift of the total energy, or alternatively the buffer estimate is 0.024 nm too large. This is because the protons don't move freely over 18 fs, but rather vibrate.
+In Figure 5.5 one can see that for small buffer sizes the drift of the total energy is much smaller than the pair energy error tolerance, due to cancellation of errors. For larger buffer size, the error estimate is a factor of 6 higher than the drift of the total energy, or alternatively the buffer estimate is 0.024 nm too large. This is because the protons don't move freely over 18 fs, but rather vibrate.
 
 ## Cut-off artifacts and switched interactions
 
@@ -11861,9 +11861,9 @@ The grid search is schematically depicted in Figure 5.6. All particles are put o
 
 ## Charge groups
 
-Charge groups were originally introduced to reduce cut-off artifacts of Coulomb interactions. When a plain cut-off is used, significant jumps in the potential and forces arise when atoms with (partial) charges move in and out of the cut-off radius. When all chemical moieties have a net charge of zero, these jumps can be reduced by moving groups of atoms with net charge zero, called charge groups, in and out of the neighbor list. This reduces the cut-off effects from the charge-charge level to the dipole-dipole level, which decay much faster. With the advent of full range electrostatics methods, such as particle-mesh Ewald (sec. PME↪411), the use of charge groups is no longer required for accuracy. It might even have a slight negative effect on the accuracy or efficiency, depending on how the neighbor list is made and the interactions are calculated.
+Charge groups were originally introduced to reduce cut-off artifacts of Coulomb interactions. When a plain cut-off is used, significant jumps in the potential and forces arise when atoms with (partial) charges move in and out of the cut-off radius. When all chemical moieties have a net charge of zero, these jumps can be reduced by moving groups of atoms with net charge zero, called charge groups, in and out of the neighbor list. This reduces the cut-off effects from the charge-charge level to the dipole-dipole level, which decays much faster. With the advent of full range electrostatics methods, such as particle-mesh Ewald (sec. PME↪411), the use of charge groups is no longer required for accuracy. It might even have a slight negative effect on the accuracy or efficiency, depending on how the neighbor list is made and the interactions are calculated.
 
-But there is still an important reason for using charge groups: efficiency with the group cut-off scheme. Where applicable, neighbor searching is carried out on the basis of charge groups which are defined in the molecular topology. If the nearest image distance between the geometrical centers of the atoms of two charge groups is less than the cut-off radius, all atom pairs between the charge groups are included in the pair list. The neighbor searching for a water system, for instance, is $3 ^ { 2 } = 9$ times faster when each molecule is treated as a charge group. Also the highly optimized water force loops (see sec. Inner loops for water↪526) only work when all atoms in a water molecule form a single charge group. Currently the name neighbor-search group would be more appropriate, but the name charge group is retained for historical reasons. When developing a new force field, the advice is to use charge groups of 3 to 4 atoms for optimal performance. For all-atom force fields this is relatively easy, as one can simply put hydrogen atoms, and in some case oxygen atoms, in the same charge group as the heavy atom they are connected to; for example: $\mathrm { C H _ { 3 } }$, $\mathrm { C H _ { 2 } }$, CH, $\mathrm { N H _ { 2 } }$, NH, OH, $\mathrm { C O _ { 2 } }$, CO.
+But there is still an important reason for using charge groups: efficiency with the group cut-off scheme. Where applicable, neighbor searching is carried out on the basis of charge groups which are defined in the molecular topology. If the nearest image distance between the geometrical centers of the atoms of two charge groups is less than the cut-off radius, all atom pairs between the charge groups are included in the pair list. The neighbor searching for a water system, for instance, is $3 ^ { 2 } = 9$ times faster when each molecule is treated as a charge group. Also the highly optimized water force loops (see sec. Inner loops for water↪526) only work when all atoms in a water molecule form a single charge group. Currently the name neighbor-search group would be more appropriate, but the name charge group is retained for historical reasons. When developing a new force field, the advice is to use charge groups of 3 to 4 atoms for optimal performance. For all-atom force fields this is relatively easy, as one can simply put hydrogen atoms, and in some cases oxygen atoms, in the same charge group as the heavy atom they are connected to; for example: $\mathrm { C H _ { 3 } }$, $\mathrm { C H _ { 2 } }$, CH, $\mathrm { N H _ { 2 } }$, NH, OH, $\mathrm { C O _ { 2 } }$, CO.
 
 With the Verlet cut-off scheme, charge groups are ignored.
 
@@ -12034,7 +12034,7 @@ $$
 
 where the square is inside the average.
 
-A non-standard variant of velocity Verlet which averages the kinetic energies $\begin{array} { r } { K E ( t + \frac { 1 } { 2 } \Delta t ) } \end{array}$ and $\begin{array} { r } { K E ( t - \frac { 1 } { 2 } \Delta t ) } \end{array}$, exactly like leap-frog, is also now implemented in GROMACS (as mdp↪454 file option integrator=md-vv-avek↪226). Without temperature and pressure coupling, velocity Verlet with half-step-averaged kinetic energies and leap-frog will be identical up to numerical precision. For temperature- and pressure-control schemes, however, velocity Verlet with half-step-averaged kinetic energies and leap-frog will be different, as will be discussed in the section in thermostats and barostats.
+A non-standard variant of velocity Verlet which averages the kinetic energies $\begin{array} { r } { K E ( t + \frac { 1 } { 2 } \Delta t ) } \end{array}$ and $\begin{array} { r } { K E ( t - \frac { 1 } { 2 } \Delta t ) } \end{array}$, exactly like leap-frog, is also now implemented in GROMACS (as mdp↪454 file option integrator=md-vv-avek↪226). Without temperature and pressure coupling, velocity Verlet with half-step-averaged kinetic energies and leap-frog will be identical up to numerical precision. For temperature- and pressure-control schemes, however, velocity Verlet with half-step-averaged kinetic energies and leap-frog will be different, as will be discussed in the section on thermostats and barostats.
 
 The half-step-averaged kinetic energy and temperature are slightly more accurate for a given step size; compared with the full-step kinetic energy method (using integrator=md-vv↪226), the average kinetic energies obtained with the half-step-averaged kinetic energies (integrator=md↪226 and integrator=md-vv-avek↪226) will be closer to the kinetic energy obtained in the limit of small step size. For NVE simulations, this difference is usually not significant, since the positions and velocities of the particles are still identical; it makes a difference in the way the temperature of the simulations is interpreted, but not in the trajectories that are produced. Although the kinetic energy is more accurate with the half-step-averaged method, meaning that it changes less as the time step gets large, it is also more noisy. The RMS deviation of the total energy of the system (sum of kinetic plus potential) in the half-step-averaged kinetic energy case will be higher (about twice as high in most cases) than with the full-step kinetic energy method. The energy drift will still be exactly the same, however, as again are the trajectories.
 
@@ -12240,7 +12240,7 @@ $$
 
 where $\delta _ { i j }$ is the Kronecker delta and Ξ is the virial. Note that the factor 2 originates from the factor $\frac { 1 } { 2 }$ in the virial definition (5.26).
 
-In GROMACS, the Berendsen scaling can also be done isotropically, which means that instead of $\mathbf { P }$ a diagonal matrix with elements of size trace(P)/3 is used. For systems with interfaces, semi-isotropic scaling can be useful. In this case, the $x / y$ -directions are scaled isotropically and the $z$ direction is scaled independently. The compressibility in the $x / y$ or $z$-direction can be set to zero, to scale only in the other direction(s).
+In GROMACS, the Berendsen scaling can also be done isotropically, which means that instead of $\mathbf { P }$ a diagonal matrix with elements of size trace(P)/3 is used. For systems with interfaces, semi-isotropic scaling can be useful. In this case, the $x / y$-directions are scaled isotropically and the $z$ direction is scaled independently. The compressibility in the $x / y$ or $z$-direction can be set to zero, to scale only in the other direction(s).
 
 If you allow full anisotropic deformations and use constraints you might have to scale more slowly or decrease your time step to avoid errors from the constraint algorithms. It is important to note that although the Berendsen pressure control algorithm yields a simulation with the correct average pressure, it does not yield the exact $\mathrm { N P T }$ ensemble, and it is not yet clear exactly what errors this approximation may yield.
 
@@ -12294,7 +12294,7 @@ $$
 \mu _ { z z } = 1 + \beta _ { z z } \Delta P _ { z z }\tag{5.58}
 $$
 
-This is similar to normal pressure coupling, except that the factor of $1 / 3$ is missing. The pressure correction in the $z$-direction is then used to get the correct convergence for the surface tension to the reference value $\gamma _ { 0 }$ . The correction factor for the box length in the $x / y$ -direction is
+This is similar to normal pressure coupling, except that the factor of $1 / 3$ is missing. The pressure correction in the $z$-direction is then used to get the correct convergence for the surface tension to the reference value $\gamma _ { 0 }$ . The correction factor for the box length in the $x / y$-direction is
 
 $$
 \mu _ { x / y } = 1 + \frac { \Delta t } { 2 \tau _ { p } } \beta _ { x / y } \left( \frac { n \gamma _ { 0 } } { \mu _ { z z } L _ { z } } - \left\{ P _ { z z } ( t ) + \Delta P _ { z z } - \frac { P _ { x x } ( t ) + P _ { y y } ( t ) } { 2 } \right\} \right)\tag{5.59}
@@ -12586,7 +12586,7 @@ The displacement due to the constraint forces in the leap-frog or Verlet algorit
 
 ## SETTLE
 
-More than 80% of simulation systems involve rigid water molecules; for this special case we have implemented the SETTLE algorithm 47↪533 (sec. Constraint algorithm↪424).
+More than 80% of simulation systems involve rigid water molecules; for this special case we have implemented the SETTLE algorithm 47↪533 (sec. Constraint algorithms↪424).
 
 For velocity Verlet, an additional round of constraining must be done, to constrain the velocities of the second velocity half step, removing any component of the velocity parallel to the bond vector. This step is called RATTLE, and is covered in more detail in the original Andersen paper 48↪533.
 
@@ -13245,7 +13245,7 @@ $$
 S _ { V } ( r ; r _ { 1 } , r _ { c } ) = \frac { 1 - 1 0 ( r - r _ { 1 } ) ^ { 3 } ( r _ { c } - r _ { 1 } ) ^ { 2 } + 1 5 ( r - r _ { 1 } ) ^ { 4 } ( r _ { c } - r _ { 1 } ) - 6 ( r - r _ { 1 } ) } { ( r _ { c } - r _ { 1 } ) ^ { 5 } }\tag{5.144}
 $$
 
-This implementation is found in several other simulation packages, 73↪535, 75↪535 but differs from that in CHARMM 76↪535. Switching the potential leads to artificially large forces in the switching region, therefore it is not recommended to switch Coulomb interactions using this function, 72↪534 but switching Lennard-Jones interactions using this function produces acceptable results.
+This implementation is found in several other simulation packages 73↪535, 75↪535, but differs from that in CHARMM 76↪535. Switching the potential leads to artificially large forces in the switching region, therefore it is not recommended to switch Coulomb interactions using this function 72↪534, but switching Lennard-Jones interactions using this function produces acceptable results.
 
 ## Modified short-range interactions with Ewald summation
 
@@ -13605,7 +13605,7 @@ This combined bending-torsion (CBT) potential has been proposed by 88↪535 for 
 
 This potential has two main advantages:
 
-• it does not only depend on the dihedral angle $\phi _ { i }$ (between the $i - 2$, $i - 1$, $i$ and $i + 1$ beads) but also on the bending angles $\theta _ { i - 1 }$ and $\theta _ { i }$ defined from three adjacent beads ($i - 2$, $i - 1$ and $i$, and $i - 1$, $i$ and $i + 1$, respectively). The two $\sin ^ { 3 } \theta$ pre-factors, tentatively suggested by 89↪535 and theoretically discussed by 90↪536, cancel the torsion potential and force when either of the two bending angles approaches the value of 180°.
+• it does not only depend on the dihedral angle $\phi _ { i }$ (between the $i - 2$, $i - 1$, $i$ and $i + 1$ beads) but also on the bending angles $\theta _ { i - 1 }$ and $\theta _ { i }$ defined from three adjacent beads ($i - 2$, $i - 1$ and $i$, and $i - 1$, $i$ and $i + 1$, respectively). The two $\sin ^ { 3 } \theta$ pre-factors, first suggested by 89↪535 and then theoretically discussed by 90↪536, cancel the torsion potential and force when either of the two bending angles approaches the value of 180°.
 
 • its dependence on $\phi _ { i }$ is expressed through a polynomial in $\cos \phi _ { i }$ that avoids the singularities in $\phi = 0 ^ { \circ }$ or $1 8 0 ^ { \circ }$ in calculating the torsional force. These two properties make the CBT potential well-behaved for MD simulations with weak constraints on the bending angles or even for steered / non-equilibrium MD in which the bending and torsion angles suffer major modifications. When using the CBT potential, the bending potentials for the adjacent $\theta _ { i - 1 }$ and $\theta _ { i }$ may have any form. It is also possible to leave out the two angle bending terms ($\theta _ { i - 1 }$ and $\theta _ { i }$) completely. Figure 5.27 illustrates the difference between a torsion potential with and without the $\sin ^ { 3 } \theta$ factors (blue and gray curves, respectively).
 
@@ -14676,7 +14676,7 @@ $\mathrm { A M B E R G S } \ : { \cal { 1 } } \ : { \cal { 1 } } \ : { \cal { 7 
 
 ## CHARMM
 
-GROMACS supports the CHARMM force field for proteins 118↪537, 119↪537, lipids 120↪537 and nucleic acids 121↪537, 122↪537. The protein parameters (and to some extent the lipid and nucleic acid parameters) were thoroughly tested, both by comparing potential energies between the port and the standard parameter set in the CHARMM molecular simulation package, as well by how the protein force field behaves together with GROMACS-specific techniques such as virtual sites (enabling long time steps) recently implemented 123↪538, and the details and results are presented in the paper by Bjelkmar et al. 124↪538. The nucleic acid parameters, as well as the ones for HEME, were converted and tested by Michel Cuendet.
+GROMACS supports the CHARMM force field for proteins 118↪537, 119↪537, lipids 120↪537 and nucleic acids 121↪537, 122↪537. The protein parameters (and to some extent the lipid and nucleic acid parameters) were thoroughly tested, by comparing potential energies between the port and the standard parameter set in the CHARMM molecular simulation package, as well as by how the protein force field behaves together with GROMACS-specific techniques such as virtual sites (enabling long time steps) recently implemented 123↪538, and the details and results are presented in the paper by Bjelkmar et al. 124↪538. The nucleic acid parameters, as well as the ones for HEME, were converted and tested by Michel Cuendet.
 
 When selecting the CHARMM force field in pdb2gmx↪149 the default option is to use CMAP (for torsional correction map). To exclude CMAP, use -nocmap. The basic form of the CMAP term implemented in GROMACS is a function of the $\phi$ and $\psi$ backbone torsion angles. This term is defined in the rtp file by a [ cmap ] statement at the end of each residue supporting CMAP. The following five atom names define the two torsional angles. Atoms 1-4 define $\phi$, and atoms 2-5 define $\psi$. The corresponding atom types are then matched to the correct CMAP type in the cmap.itp file that contains the correction maps.
 
@@ -15495,7 +15495,7 @@ The same mechanism is used by pdb2gmx↪149 to implement optional position restr
 
 ## Topologies for free energy calculations
 
-Free energy differences between two systems, A and B, can be calculated as described in section Free energy calculations↪367. Systems A and B are described by topologies consisting of the same number of molecules with the same number of atoms. Masses and non-bonded interactions can be perturbed by adding B parameters under the [ atoms ] directive. Bonded interactions can be perturbed by adding B parameters to the bonded types or the bonded interactions. The parameters that can be perturbed are listed in Tables 5.13 and 5.14. The $\lambda$-dependence of the interactions is described in section Free energy interactions↪402. The bonded parameters that are used (on the line of the bonded interaction definition, or the ones looked up on atom types in the bonded type lists) is explained in Table 5.15. In most cases, things should work intuitively. When the A and B atom types in a bonded interaction are not all identical and parameters are not present for the B-state, either on the line or in the bonded types, grompp↪108 uses the A-state parameters and issues a warning. For free energy calculations, all or no parameters for topology B ($\lambda$ = 1) should be added on the same line, after the normal parameters, in the same order as the normal parameters. From GROMACS 4.6 onward, if $\lambda$ is treated as a vector, then the bonded-lambdas component controls all bonded terms that are not explicitly labeled as restraints. Restraint terms are controlled by the restraint-lambdas component.
+Free energy differences between two systems, A and B, can be calculated as described in section Free energy calculations↪367. Systems A and B are described by topologies consisting of the same number of molecules with the same number of atoms. Masses and non-bonded interactions can be perturbed by adding B parameters under the [ atoms ] directive. Bonded interactions can be perturbed by adding B parameters to the bonded types or the bonded interactions. The parameters that can be perturbed are listed in Tables 5.13 and 5.14. The $\lambda$-dependence of the interactions is described in section Free energy interactions↪402. The bonded parameters that are used (on the line of the bonded interaction definition, or the ones looked up on atom types in the bonded type lists) are explained in Table 5.15. In most cases, things should work intuitively. When the A and B atom types in a bonded interaction are not all identical and parameters are not present for the B-state, either on the line or in the bonded types, grompp↪108 uses the A-state parameters and issues a warning. For free energy calculations, all or no parameters for topology B ($\lambda$ = 1) should be added on the same line, after the normal parameters, in the same order as the normal parameters. From GROMACS 4.6 onward, if $\lambda$ is treated as a vector, then the bonded-lambdas component controls all bonded terms that are not explicitly labeled as restraints. Restraint terms are controlled by the restraint-lambdas component.
 
 Table 5.15: The bonded parameters that are used for free energy topologies, on the line of the bonded interaction definition or looked up in the bond types section based on atom types. A and B indicate the parameters used for state A and B respectively, + and − indicate the (non-)presence of parameters in the topology, x indicates that the presence has no influence.
 
@@ -15557,7 +15557,7 @@ Note that this topology uses the GROMOS-96 force field, in which the bonded inte
 
 ## Constraint forces
 
-The constraint force between two atoms in one molecule can be calculated with the free energy perturbation code by adding a constraint between the two atoms, with a different length in the A and B topology. When the B length is 1 nm longer than the A length and $\lambda$ is kept constant at zero, the derivative of the Hamiltonian with respect to $\lambda$ is the constraint force. For constraints between molecules, the pull code can be used, see section The pull code↪466. Below is an example for calculating the constraint force at 0.7 nm between two methanes in water, by combining the two methanes into one "molecule". Note that the definition of a "molecule" in GROMACS does not necessarily correspond to the chemical definition of a molecule. In GROMACS, a "molecule" can be defined as any group of atoms that one wishes to consider simultaneously. The added constraint is of function type 2, which means that it is not used for generating exclusions (see section Exclusions↪424). Note that the constraint free energy term is included in the derivative term, and is specifically included in the bonded-lambdas component. However, the free energy for changing constraints is not included in the potential energy differences used for BAR and MBAR, as this requires reevaluating the energy at each of the constraint components. This functionality is planned for later versions.
+The constraint force between two atoms in one molecule can be calculated with the free energy perturbation code by adding a constraint between the two atoms, with a different length in the A and B topology. When the B length is 1 nm longer than the A length and $\lambda$ is kept constant at zero, the derivative of the Hamiltonian with respect to $\lambda$ is the constraint force. For constraints between molecules, the pull code can be used, see section The pull code↪466. The constraint force at 0.7 nm between two methanes in water is calculated by combining the two methanes into one "molecule". Note that the definition of a "molecule" in GROMACS does not necessarily correspond to the chemical definition of a molecule. In GROMACS, a "molecule" can be defined as any group of atoms that one wishes to consider simultaneously. The added constraint is of function type 2, which means that it is not used for generating exclusions (see section Exclusions↪424). Note that the constraint free energy term is included in the derivative term, and is specifically included in the bonded-lambdas component. However, the free energy for changing constraints is not included in the potential energy differences used for BAR and MBAR, as this requires reevaluating the energy at each of the constraint components. This functionality is planned for later versions.
 
 ; Include force-field parameters   
 #include "gromos43a1.ff/forcefield.itp"   
@@ -15761,7 +15761,7 @@ Other files
 
 atp
 
-The atp file contains general information about atom types, like the atom number and the mass in atomic mass units.
+The atp file contains general information about atom types, like the atomic number and the mass in atomic mass units.
 
 arn
 
@@ -16430,7 +16430,7 @@ $$
 V _ { p m f } ( r ) = - ( n _ { c } - 1 ) k _ { B } T \log ( r )\tag{5.283}
 $$
 
-where $n _ { c }$ is the number of dimensions in which the constraint works (i.e. $n _ { c } = 3$ for a normal constraint, and only the $z$-direction is constrained when $n _ { c } = 1 )$. Whether one needs to correct for this contribution depends on what the PMF should represent. When one wants to pull a substrate into a protein, this entropic term indeed contributes to the work to get the substrate into the protein. But when calculating a PMF between two solutes in a solvent, for the purpose of simulating without solvent, the entropic contribution should be removed. Note that this term can be significant; when at 300 K the distance is halved, the contribution is 3.5 kJ mol−1.
+where $n _ { c }$ is the number of dimensions in which the constraint works (i.e. $n _ { c } = 3$ for a normal constraint and, when only the $z$-direction is constrained, $n _ { c } = 1 )$. Whether one needs to correct for this contribution depends on what the PMF should represent. When one wants to pull a substrate into a protein, this entropic term indeed contributes to the work to get the substrate into the protein. But when calculating a PMF between two solutes in a solvent, for the purpose of simulating without solvent, the entropic contribution should be removed. Note that this term can be significant; when at 300 K the distance is halved, the contribution is 3.5 kJ mol−1.
 
 ## 5.8.3 Non-equilibrium pulling
 
@@ -16519,7 +16519,7 @@ Figure 5.37: The pull setup for geometry direction-relative. The "normal" pull g
 
 ## Definition of the angle and dihedral pull geometries
 
-Four pull groups are required for pull-coord?-geometry = angle. In the same way as for geometries with two pull groups, each two consecutive groups $i$ and $i$ + 1 define a vector connecting their centers of mass. The angle is defined as the angle between these two vectors. For example, the .mdp↪454 option pull-coord?-groups = 1 2 2 4 defines the vector from the center of mass of group 1 to the center of mass of group 2, the vector from the center of mass of group 2 to the center of mass of group 4, and the angle between these two vectors. The angle takes values in the closed interval [0,180] degrees. For pull-coord?-geometry = angle-axis the angle is defined with respect to a reference axis, which is given by pull-coord?-vec, and in this case only two index groups need to be given. The dihedral geometry requires six pull groups. These are set up in the same way as described above, but three vectors need to be defined. The dihedral angle is defined as the angle between the plane spanned by the first two vectors and the plane spanned by the last two vectors. Equivalently, the dihedral angle can be seen as the angle between the first and the third vector when these vectors are projected onto a plane normal to the second vector (the axis vector). As an example, consider a dihedral angle involving four index groups: 1, 5, 8 and 9. Here, the .mdp↪454 option pull-coord?-groups = 81 1 5 5 9 specifies the three vectors that define the dihedral angle: the first vector is the center of mass distance vector from group 8 to group 1, the second vector is the center of mass distance vector from group 1 to group 5, and the third vector is the center of mass distance vector from group 5 to group 9. The dihedral angle takes values in the interval (-180,180] degrees and has periodic boundaries.
+Four pull groups are required for pull-coord?-geometry = angle. In the same way as for geometries with two pull groups, each two consecutive groups $i$ and $i$ + 1 define a vector connecting their centers of mass. The angle is defined as the angle between these two vectors. For example, the .mdp↪454 option pull-coord?-groups = 1 2 2 4 defines the vector from the center of mass of group 1 to the center of mass of group 2, the vector from the center of mass of group 2 to the center of mass of group 4, and the angle between these two vectors. The angle takes values in the closed interval [0,180] degrees. For pull-coord?-geometry = angle-axis the angle is defined with respect to a reference axis, which is given by pull-coord?-vec, and in this case only two index groups need to be given. The dihedral geometry requires six pull groups. These are set up in the same way as described above, but three vectors need to be defined. The dihedral angle is defined as the angle between the plane spanned by the first two vectors and the plane spanned by the last two vectors. Equivalently, the dihedral angle can be seen as the angle between the first and the third vector when these vectors are projected onto a plane normal to the second vector (the axis vector). As an example, consider a dihedral angle involving four index groups: 1, 5, 8 and 9. Here, the .mdp↪454 option pull-coord?-groups = 8 1 1 5 5 9 specifies the three vectors that define the dihedral angle: the first vector is the center of mass distance vector from group 8 to group 1, the second vector is the center of mass distance vector from group 1 to group 5, and the third vector is the center of mass distance vector from group 5 to group 9. The dihedral angle takes values in the interval (-180,180] degrees and has periodic boundaries.
 
 ## Limitations
 
@@ -16646,7 +16646,7 @@ Here, $\Delta \lambda _ { \mu }$ is the point spacing of the discretized $I _ { 
 
 After some time, when major free energy barriers have largely been flattened by the converging bias potential, the histogram $W ( \lambda )$ should grow at the actual sampling rate and the initial stage needs to be exited 141↪539. There are multiple reasonable (heuristic) ways of determining when this transition should take place. One option is to postulate that the number of samples in the weight histogram $N _ { n }$ should never exceed the actual number of collected samples, and exit the initial stage when this condition is not met 137↪538. In the initial stage, $N$ grows close to exponentially while the collected number of samples grows linearly, so the exit condition will surely be met eventually. Here we instead apply an exit criterion based on the observation that "artificially" keeping $N$ constant while continuing to collect samples corresponds to scaling down the relative weight of old samples relative to new ones. Similarly, the subsequent scaling up of $N$ by a factor $\gamma$ corresponds to scaling up the weight of old data. Briefly, the exit criterion is devised such that the weight of a sample collected after the initial stage is always larger or equal to the weight of a sample collected during the initial stage, see Figure 5.38. This is consistent with scaling down early, noisy data.
 
-The initial stage exit criterion will now be described in detail. At the beginning of a covering stage, $N$ has just been scaled by $\gamma$ and is now kept constant. Thus, the first sample of this stage has the weight $s = 1 / \gamma$ relative to the last sample of the previous covering stage. We assume that $\Delta N$ samples are collected and added to $W$ for each update. To keep $N$ constant, $W$ needs to be scaled down by a factor $N / ( N + \Delta N )$ after every update. Equivalently, this means that new data is scaled up relative to old data by the inverse of the preceding factor. Thus, after $\Delta n$ updates a new sample has the relative weight $s = ( 1 / \gamma ) [ ( N _ { n } + \Delta N ) / N _ { n } ] ^ { \Delta n }$. Now assume covering occurs at this time. To continue to the next covering stage, $N$ should be scaled by $\gamma$, which corresponds to again multiplying $s$ by $1 / \gamma$. If at this point $s \geq \gamma$, then after rescaling $s \geq 1 ;$ i.e. overall the relative weight of a new sample relative to an old sample is still growing fast. If on the contrary $s < \gamma$, and this defines the exit from the initial stage, then the initial stage is over and from now $N$ simply grows at the sampling rate (see Eq. (5.298)). To really ensure that $s \geq 1$ holds before exiting, so that samples after the exit have at least the sample weight of older samples, the last covering stage is extended by a sufficient number of updates.
+The initial stage exit criterion will now be described in detail. At the beginning of a covering stage, $N$ has just been scaled by $\gamma$ and is now kept constant. Thus, the first sample of this stage has the weight $s = 1 / \gamma$ relative to the last sample of the previous covering stage. We assume that $\Delta N$ samples are collected and added to $W$ for each update. To keep $N$ constant, $W$ needs to be scaled down by a factor $N / ( N + \Delta N )$ after every update. Equivalently, this means that new data is scaled up relative to old data by the inverse of the preceding factor. Thus, after $\Delta n$ updates a new sample has the relative weight $s = ( 1 / \gamma ) [ ( N _ { n } + \Delta N ) / N _ { n } ] ^ { \Delta n }$. Now assume covering occurs at this time. To continue to the next covering stage, $N$ should be scaled by $\gamma$, which corresponds to again multiplying $s$ by $1 / \gamma$. If at this point $s \geq \gamma$, then after rescaling $s \geq 1 ;$ i.e. overall the relative weight of a new sample relative to an old sample is still growing fast. If on the contrary $s < \gamma$, this defines the exit from the initial stage: the initial stage is over and from now $N$ simply grows at the sampling rate (see Eq. (5.298)). To really ensure that $s \geq 1$ holds before exiting, so that samples after the exit have at least the sample weight of older samples, the last covering stage is extended by a sufficient number of updates.
 
 ## Choice of target distribution
 
@@ -17279,7 +17279,7 @@ Figure 5.48: The different types of virtual site constructions used for aromatic
 
 ## Out-of-plane vibrations in aromatic groups
 
-The planar arrangements in the side chains of the aromatic residues lend themselves perfectly to a virtual-site construction, giving a perfectly planar group without the inherently unstable constraints that are necessary to keep normal atoms in a plane. The basic approach is to define three atoms or dummy masses with constraints between them to fix the geometry and create the rest of the atoms as simple virtual sites type (see section Virtual interaction sites↪407) from these three. Each of the aromatic residues requires a different approach:
+The planar arrangements in the side chains of the aromatic residues lend themselves perfectly to a virtual-site construction, giving a perfectly planar group without the inherently unstable constraints that are necessary to keep normal atoms in a plane. The basic approach is to define three atoms or dummy masses with constraints between them to fix the geometry and create the rest of the atoms from these three as a simple virtual site type (see section Virtual interaction sites↪407). Each of the aromatic residues requires a different approach:
 
 • Phenylalanine: $\mathrm { C } _ { \gamma } , \ \mathrm { C } _ { \epsilon 1 } , \ \mathrm { C } _ { \epsilon 2 }$ are kept as normal atoms, but with each a mass of one third the total mass of the phenyl group. See Figure 5.47 A.
 
@@ -17943,7 +17943,7 @@ This $g _ { A B } ( r , \theta )$ is useful for analyzing anisotropic systems. N
 
 Theory of correlation functions
 
-The theory of correlation functions is well established 108↪537. We describe here only the implementation details of the various correlation functions in the GROMACS code. The autocorrelation function (ACF) $C _ { f } ( t )$ for a property $f(t)$ is defined as
+The theory of correlation functions is treated very well in ref. 108↪537. We describe here only the implementation details of the various correlation functions in the GROMACS code. The autocorrelation function (ACF) $C _ { f } ( t )$ for a property $f(t)$ is defined as
 
 $$
 C _ { f } ( t ) \ = \ \langle f ( \xi ) f ( \xi + t ) \rangle _ { \xi }\tag{5.374}
@@ -18337,7 +18337,7 @@ For the bonded forces and SHAKE it is possible to make a mol-shift list, in whic
 
 The algorithm to generate such a list can be derived from graph theory, considering each particle in a molecule as a node in a graph, the bonds as edges.
 
-1. Represent the bonds and atoms as bidirectional graph
+1. Represent the bonds and atoms as a bidirectional graph
 
 2. Make all atoms white
 
