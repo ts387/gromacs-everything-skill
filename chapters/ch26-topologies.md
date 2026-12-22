@@ -20,16 +20,16 @@ NA            45
 CL            50
 ```
 
-## Directive Order (strict!)
+## Directive Order (the levels are strict; within a molecule `[ atoms ]` must come first)
 1. `[ defaults ]` — combination rule, non-bonded function types
 2. `[ atomtypes ]` — atom type definitions
 3. `[ moleculetype ]` — molecule name and exclusions
 4. `[ atoms ]` — atom listing: nr, type, resnr, residue, atom, cgnr, charge, mass
-5. `[ bonds ]` — bond constraints
+5. `[ bonds ]` — bond interactions
 6. `[ pairs ]` — 1-4 interaction parameters
 7. `[ angles ]` — angle parameters
 8. `[ dihedrals ]` — proper dihedral parameters
-9. `[ impropers ]` — improper dihedral parameters
+9. `[ dihedrals ]` — improper dihedral parameters (function type 2 or 4)
 10. `[ exclusions ]` — explicit atom exclusions
 11. `[ constraints ]` — bond constraints (alternative to [bonds])
 12. `[ virtual_sitesN ]` — virtual site constructions
@@ -48,6 +48,7 @@ SOL   3
 [ constraints ]
 1  2  1  0.1000
 1  3  1  0.1000
+2  3  1  0.1633
 
 [ exclusions ]
 2 3
@@ -76,7 +77,7 @@ watermodel.itp    → Water model parameters
 # pdb2gmx generates topology + structure
 gmx pdb2gmx -f protein.pdb -o processed.gro -p topol.top
 
-# Then manually add to topol.top:
+# After gmx solvate -p and gmx genion -p, topol.top ends with:
 [ molecules ]
 Protein_chain_A     1
 SOL              12345
@@ -114,7 +115,7 @@ NA                   45
 | Pair interactions | 1-4 interactions, function type 1 (normal), 2 (free energy) |
 | Include topology (.itp) | Modular molecule fragment, reusable |
 | Residue database (.rtp) | Building blocks for pdb2gmx, containing atoms, bonds, charges |
-| Hydrogen database (.hdb) | 8 methods for adding hydrogen atoms (planar, tetrahedral, water, etc.) |
+| Hydrogen database (.hdb) | 9 methods for adding hydrogen atoms (planar, tetrahedral, water, etc.) |
 | Terminal database (.tdb) | Modifications of the N-terminus (.n.tdb) and C-terminus (.c.tdb) |
 | r2b file (residue to building block mapping) | Converts standard residue names to force field building block names |
 | Atomic renaming (.arn) | Database for converting coordinate file atom names→force field atom names |
@@ -132,6 +133,6 @@ NA                   45
 - pdb2gmx builds the topology from .rtp (residues), .hdb (hydrogen addition), .tdb (termini), .arn (renaming), r2b (conversion)
 - Free energy calculations require typeB, chargeB, massB to be added on the [atoms] lines; B-state parameters can be specified for bonded interactions
 - Virtual site types: 2-body (type 1), 3-body (type 1/2/3/4), 4-body (type 2), N-body (COG/COM/COW)
-- In bondtypes/angletypes/dihedraltypes the wildcard X is used to match atom types; exact matches take precedence
+- In dihedraltypes (not in bondtypes or angletypes) the wildcard X can be used to match atom types; exact matches take precedence
 
 Sources: GROMACS 2019.6 manual

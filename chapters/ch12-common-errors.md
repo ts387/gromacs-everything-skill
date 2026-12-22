@@ -1,7 +1,7 @@
 # Chapter 12: Common Errors
 
 ## Core Idea
-Most GROMACS errors occur during three stages: pdb2gpx (force field/topology issues), grompp (parameter/topology validation), and mdrun (runtime crashes). Each error has a specific diagnostic message and a systematic fix.
+Most GROMACS errors occur during three stages: pdb2gmx (force field/topology issues), grompp (parameter/topology validation), and mdrun (runtime crashes). Each error has a specific diagnostic message and a systematic fix.
 
 ## pdb2gmx Errors
 
@@ -10,11 +10,11 @@ Most GROMACS errors occur during three stages: pdb2gpx (force field/topology iss
 No force fields found (files with name 'forcefield.itp' in subdirectories ending on '.ff')
 ```
 - **Cause**: GMXLIB not set or force field directory missing
-- **Fix**: `export GMXLIB=/path/to/gromacs/share/top` or use absolute path
+- **Fix**: `export GMXLIB=/path/to/gromacs/share/gromacs/top` or use absolute path
 
 ### Atom Naming Mismatch
 ```
-Atom ... not found in residue ...
+Atom X in residue YYY not found in rtp entry
 ```
 - **Cause**: PDB atom names don't match force field .rtp entries
 - **Fix**: Edit PDB to use standard atom naming, or create custom .rtp entry
@@ -34,14 +34,14 @@ Residue 'XXX' not found in residue topology database
 
 ### Topology Directive Order
 ```
-The directives in the .top and .itp files have rules about the order in which they can appear
+Invalid order for directive xxx
 ```
 - **Cause**: Wrong order of `[moleculetype]`, `[atoms]`, `[bonds]` sections
 - **Fix**: Follow correct topology directive order
 
 ### Missing Include File
 ```
-#include file 'xxx.itp' not found
+Topology include file "xxx.itp" not found
 ```
 - **Cause**: Include file not in search path
 - **Fix**: Check GMXLIB, add `-I` to include parameter
@@ -55,30 +55,30 @@ System has non-zero total charge
 
 ### Inconsistent Atom Count
 ```
-Number of atoms in topology is not equal to number of atoms in coordinate file
+Number of coordinates in coordinate file does not match topology
 ```
 - **Cause**: Topology and structure files don't match
 - **Fix**: Regenerate topology with current structure, or check for missing/wrong molecules
 
 ## mdrun Errors
 
-### LINCS Warnings
+### LINCS/SETTLE Warnings
 ```
-Step N: Water molecule starting at atom M can not be settled
+Step N: One or more water molecules can not be settled
 ```
 - **Cause**: Bad geometry, overlapping atoms, too large timestep
 - **Fix**: Run EM first, reduce dt, check starting structure
 
-### Neighbor List Overflow
+### Atoms Moved Too Far
 ```
-Neighbor list overflow
+One or more atoms moved too far between two domain decomposition steps
 ```
-- **Cause**: Atoms moved too far between neighbor list updates
-- **Fix**: Reduce nstlist, increase rlist buffer, set `verlet-buffer-tolerance=-1`
+- **Cause**: System is blowing up: not well equilibrated, or a wrong topology
+- **Fix**: Minimize and equilibrate better, reduce dt, check the topology
 
 ### PME Load Imbalance
 - **Cause**: Wrong number of PME ranks
-- **Fix**: `gmx tune_pme -s topol.tpr`
+- **Fix**: `gmx tune_pme -mdrun 'gmx_mpi mdrun' -np 16 -s topol.tpr`
 
 ### Segfault at Start
 - **Cause**: Wrong GMX_SIMD for CPU, incompatible GPU driver, bad build
@@ -86,16 +86,16 @@ Neighbor list overflow
 
 ### Domain Decomposition Error
 ```
-There is no domain decomposition for N nodes that is compatible with the given box
+There is no domain decomposition for N ranks that is compatible with the given box
 ```
 - **Cause**: Too many MPI ranks for system size
-- **Fix**: Reduce MPI ranks, ensure ~500 atoms/core minimum
+- **Fix**: Reduce MPI ranks, keep more than ~100 atoms/core (scaling limit)
 
 ## Key Takeaways
 1. pdb2gmx errors are usually naming/format issues in the input PDB
 2. grompp errors are parameter validation — read the error message carefully
 3. LINCS warnings at step 0 = bad starting geometry (run EM first)
-4. Neighbor list overflow = atoms moving too fast (reduce dt or nstlist)
+4. "Atoms moved too far" = the system is blowing up (equilibrate better, reduce dt)
 5. Always check .log file after mdrun for warnings
 6. `GMXLIB` is the most common environment variable issue
 
@@ -118,7 +118,7 @@ There is no domain decomposition for N nodes that is compatible with the given b
 - **BAR fails with NaN**: Check for overlapping phase space between neighboring lambda windows — insufficient overlap = BAR can't converge. Increase number of windows
 
 ### Umbrella Sampling Issues
-- **WHAM fails**: No histogram overlap between adjacent windows. Decrease window spacing or increase `pull-coord1-k`
+- **WHAM fails**: No histogram overlap between adjacent windows. Decrease window spacing or decrease `pull-coord1-k`
 - **PMF not smooth**: Insufficient sampling per window. Run > 10 ns per window
 - **Pull reference group drifts**: Reference must be immobile — apply position restraints to reference group
 
@@ -142,7 +142,7 @@ There is no domain decomposition for N nodes that is compatible with the given b
 | fatal error | No such moleculetype |
 | T-coupling group | Too few atoms |
 | cutoff length | Longer than half the box |
-| LINCS warnings | Water molecule cannot be converged |
+| LINCS/SETTLE/SHAKE warnings | Constraints cannot be satisfied |
 | stepsize too small | No change in energy |
 | force not finite | Infinite force: the force on an atom is not finite |
 | domain decomposition error | Number of ranks does not match the box |

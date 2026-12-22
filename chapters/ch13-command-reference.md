@@ -33,10 +33,10 @@ The `gmx` wrapper provides access to ~100 analysis and preparation tools. This c
 | `gmx density` | Density distribution | `-s`, `-f`, `-o`, `-d`, `-sl` |
 | `gmx mindist` | Minimum distance | `-s`, `-f`, `-od`, `-on` |
 | `gmx distance` | Distance between groups | `-s`, `-f`, `-oav`, `-oall` |
-| `gmx angle` | Angle/bond distributions | `-f`, `-n`, `-ov`, `-type` |
+| `gmx angle` | Angle/dihedral distributions | `-f`, `-n`, `-ov`, `-type` |
 | `gmx rama` | Ramachandran plot | `-s`, `-f`, `-o` |
 | `gmx chi` | Chi dihedral angles | `-s`, `-f`, `-o` |
-| `gmx helix` | Helix analysis | `-s`, `-f`, `-o` |
+| `gmx helix` | Helix analysis | `-s`, `-n`, `-f` |
 | `gmx dssp` | Secondary structure assignment | `-f`, `-s`, `-o` |
 
 ### Conversion & Manipulation
@@ -45,7 +45,7 @@ The `gmx` wrapper provides access to ~100 analysis and preparation tools. This c
 |---|---|---|
 | `gmx trjconv` | Trajectory conversion | `-f`, `-s`, `-o`, `-pbc`, `-center`, `-ur`, `-fit`, `-dt`, `-b`, `-e` |
 | `gmx convert-tpr` | Modify .tpr | `-s`, `-o`, `-extend`, `-until` |
-| `gmx dump` | Print binary file contents | `-s` (.tpr), `-f` (.trr/.xtc/.edr/.cpt) |
+| `gmx dump` | Print binary file contents | `-s` (.tpr), `-f` (.trr/.xtc), `-e` (.edr), `-cp` (.cpt) |
 | `gmx check` | Validate files | `-f`, `-s1`, `-s2` |
 | `gmx eneconv` | Energy file conversion | `-f`, `-o` |
 | `gmx make_ndx` | Create index groups | `-f`, `-o` |
@@ -67,43 +67,43 @@ The `gmx` wrapper provides access to ~100 analysis and preparation tools. This c
 | `gmx covar` | Covariance matrix |
 | `gmx anaeig` | Essential dynamics analysis |
 | `gmx nmeig` | Normal mode eigenvectors |
-| `gmx nmens` | Normal mode ensemble analysis |
+| `gmx nmens` | Structure ensemble from normal modes |
 | `gmx dos` | Density of states |
 | `gmx dyecoupl` | Dye coupling analysis |
 | `gmx dielectric` | Dielectric constant |
 | `gmx dipoles` | Dipole moment analysis |
-| `gmx current` | Current density |
+| `gmx current` | Dielectric constants and current autocorrelation |
 | `gmx filter` | Frequency filtering |
 | `gmx order` | Order parameters |
 | `gmx principal` | Principal axes |
 | `gmx polystat` | Polymer statistics |
 | `gmx freevolume` | Free volume |
 | `gmx gangle` | General angle calculation |
-| `gmx h2order` | Water hydrogen order |
-| `gmx hydorder` | Hydration order |
-| `gmx pairdist` | Pair distance distribution |
+| `gmx h2order` | Orientation of water molecules |
+| `gmx hydorder` | Tetrahedrality around an atom |
+| `gmx pairdist` | Pairwise distances between groups |
 | `gmx clustsize` | Cluster size distribution |
 | `gmx densmap` | 2D density map |
-| `gmx densorder` | Density ordering |
+| `gmx densorder` | Surface fluctuations |
 | `gmx rmsdist` | RMS distance matrix |
 | `gmx confrms` | Conformation RMS comparison |
 | `gmx extract-cluster` | Extract cluster structures |
 | `gmx make_edi` | Essential dynamics input |
 | `gmx mdmat` | Distance matrix |
 | `gmx mk_angndx` | Angle index |
-| `gmx nmr` | NMR relaxation |
+| `gmx nmr` | Distance and orientation restraint data from an energy file |
 | `gmx nmtraj` | Normal mode trajectory |
 | `gmx nonbonded-benchmark` | Nonbonded kernel benchmark |
 | `gmx pme_error` | PME error estimate |
-| `gmx report-methods` | Report compilation methods |
+| `gmx report-methods` | Summary of the simulation setup |
 | `gmx helixorient` | Helix orientation |
 | `gmx insert-molecules` | Insert molecules |
-| `gmx genconf` | Generate conformations |
+| `gmx genconf` | Multiply a conformation in a grid |
 | `gmx enemat` | Energy matrix |
 
 ## Common Patterns
 ```bash
-# Trajectory processing (center + PBC + fit)
+# Trajectory processing (center + PBC)
 gmx trjconv -s topol.tpr -f traj.xtc -o centered.xtc -pbc mol -center -ur compact
 
 # Extract specific time range
@@ -123,7 +123,7 @@ gmx cluster -s topol.tpr -f centered.xtc -method gromos -cutoff 0.2 -cl clusters
 ```
 
 ## Key Takeaways
-1. Use `-deffnm` for consistent file naming across grompp/mdrun
+1. Use `-deffnm` for consistent file naming with mdrun
 2. `-h` on any gmx tool shows full option list
 3. `gmx help commands` lists all available tools
 4. Most analysis tools need `-s topol.tpr` and `-f traj.xtc`
@@ -138,7 +138,7 @@ gmx cluster -s topol.tpr -f centered.xtc -method gromos -cutoff 0.2 -cl clusters
 | Term | Notes |
 |------|-------|
 | command-line reference | The gmx wrapper |
-| sorted by name | 100+ commands |
+| sorted by name | About 100 commands |
 | sorted by topic | Analysis/creating topologies/running simulations, etc. |
 | boolean options | -pbc / -nopbc |
 | file name options | Extension is appended automatically |
@@ -152,9 +152,9 @@ gmx cluster -s topol.tpr -f centered.xtc -method gromos -cutoff 0.2 -cl clusters
 | distances between structures | cluster, confrms, rms, rmsf |
 | analyze bonded interactions | angle, mk_angndx |
 | electrostatic properties | dielectric, dipoles, potential |
-| protein-specific analysis | dssp, chi, helix, rama |
+| protein-specific analysis | do_dssp, chi, helix, rama |
 | covariance analysis | anaeig, covar, make_edi |
 
-**Key concepts**: GROMACS contains 100+ analysis tools, all of which are called through the gmx wrapper (e.g. gmx grompp). The GROMACS 2019.6 manual organizes the commands in two ways: a complete list sorted by name and a categorized list sorted by topic. The topic categories include trajectory analysis, creating topologies and coordinates, running a simulation, viewing trajectories, processing energies, converting files, distances between structures, mass distribution properties, electrostatic properties, protein-specific analysis, interface analysis, and covariance analysis. All commands support the same command-line conventions: options start with a dash, boolean options can be negated (-nopbc), file names can have their extension appended automatically, and enum values can be abbreviated.
+**Key concepts**: GROMACS contains about 100 tools, all of which are called through the gmx wrapper (e.g. gmx grompp). The GROMACS 2019.6 manual organizes the commands in two ways: a complete list sorted by name and a categorized list sorted by topic. The topic categories include trajectory analysis, creating topologies and coordinates, running a simulation, viewing trajectories, processing energies, converting files, distances between structures, mass distribution properties, electrostatic properties, protein-specific analysis, interface analysis, and covariance analysis. All commands support the same command-line conventions: options start with a dash, boolean options can be negated (-nopbc), file names can have their extension appended automatically, and enum values can be abbreviated.
 
 Sources: GROMACS 2019.6 manual (§3.7)

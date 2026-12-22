@@ -26,7 +26,7 @@ A GROMACS simulation follows a pipeline: generate topology → define box → so
 
 ### Preprocessor Directives
 - `#include "file.itp"` — inline include, searched in current dir, GMXLIB, and -I paths
-- `#ifdef VAR / #endif` — conditional block; activated by `-D VAR` in mdp define parameter
+- `#ifdef VAR / #endif` — conditional block; activated by `-DVAR` in mdp define parameter
 - `#ifndef / #else` — inverse/alternative conditions
 
 ## Code Examples

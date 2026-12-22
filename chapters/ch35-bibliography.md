@@ -4,7 +4,7 @@
 Key references cited throughout the GROMACS manual, organized by topic. Cite the appropriate paper(s) when publishing results obtained with GROMACS.
 
 ## Primary GROMACS References
-- **GROMACS 4.5/5**: Abraham et al., SoftwareX, 1-2, 19-25 (2015) — main GROMACS citation
+- **GROMACS 5**: Abraham et al., SoftwareX, 1-2, 19-25 (2015) — main GROMACS citation
 - **GROMACS GPU acceleration**: Kutzner et al., J. Comput. Chem., 36, 1990-2008 (2015)
 - **GROMACS 2020+**: Páll et al., J. Chem. Phys., 153, 134110 (2020)
 
@@ -17,7 +17,7 @@ Key references cited throughout the GROMACS manual, organized by topic. Cite the
 - **Nose-Hoover**: Hoover, Phys. Rev. A, 31, 1695 (1985)
 - **BAR**: Bennett, J. Comput. Phys., 22, 245 (1976)
 - **MBAR**: Shirts & Chodera, J. Chem. Phys., 129, 124105 (2008)
-- **AWH**: Lindahl et al., J. Chem. Phys., 159, 234110 (2023)
+- **AWH**: Lindahl et al., J. Chem. Phys., 141, 044110 (2014)
 
 ## Force Field References
 - **AMBER ff99SB-ILDN**: Lindorff-Larsen et al., Proteins, 78, 1950 (2010)
@@ -46,7 +46,7 @@ Key references cited throughout the GROMACS manual, organized by topic. Cite the
 | Algorithm References | PME, LINCS, SETTLE, BAR, etc. |
 | Berendsen et al. (1995): original GROMACS paper | Comp. Phys. Comm. 91:43-56 |
 | Lindahl et al. (2001): GROMACS 3.0 | J. Mol. Model. 7:306-317 |
-| van der Spoel et al. (2005): development of GROMACS 4.0 | J. Comput. Chem. 26:1701-1718 |
+| van der Spoel et al. (2005): GROMACS: Fast, Flexible and Free | J. Comput. Chem. 26:1701-1718 |
 | Hess et al. (2008): algorithm and feature extensions | J. Chem. Theory Comput. 4:435-447 |
 | Pronk et al. (2013): GROMACS 4.5 | Bioinformatics 29:845-854 |
 | Páll et al. (2015): GPU acceleration | Proc. EASC 2015 LNCS 8759:3-27 |

@@ -18,7 +18,7 @@
 
 <br>
 
-**GROMACS 2026.2 Reference Manual (953 pages) + 9 hands-on tutorials by Justin Lemkul + the GROMACS 2019.6 manual: a practice-centered technical reference for molecular dynamics**
+**GROMACS 2026.2 Reference Manual (953 pages) + 8 hands-on tutorials by Justin Lemkul + the GROMACS 2019.6 manual: a practice-centered technical reference for molecular dynamics**
 
 The manual is the skeleton · The tutorials are the flesh · Everything is traceable
 
@@ -56,7 +56,7 @@ The manual is the skeleton · The tutorials are the flesh · Everything is trace
 
 ## Overview
 
-This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https://manual.gromacs.org/2026.2/manual-2026.2.pdf), [Justin Lemkul's 9 hands-on tutorials](http://www.mdtutorials.com/gmx/) and the [GROMACS 2019.6 manual](./books/gromacs-manual-2019.6/) into one **unified, structured** Claude Code Skill knowledge base. It covers the complete GROMACS workflow in **40 chapters**: PDB preparation, force field selection, system building, energy minimization, NVT/NPT equilibration, production MD, trajectory analysis, free energy calculations, enhanced sampling, ligand parametrization, membrane protein simulation and virtual sites.
+This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https://manual.gromacs.org/2026.2/manual-2026.2.pdf), [Justin Lemkul's 8 hands-on tutorials](http://www.mdtutorials.com/gmx/) and the [GROMACS 2019.6 manual](./books/gromacs-manual-2019.6/) into one **unified, structured** Claude Code Skill knowledge base. It covers the complete GROMACS workflow in **40 chapters**: PDB preparation, force field selection, system building, energy minimization, NVT/NPT equilibration, production MD, trajectory analysis, free energy calculations, enhanced sampling, ligand parametrization, membrane protein simulation and virtual sites.
 
 **Core design idea**: this is a **code-writing and hands-on skill**. Every chapter centers on "how to do it", down to the command line and the individual .mdp parameter. The practical workflows from the Lemkul tutorials are **integrated into** the corresponding manual chapters (not appended separately), and the theory in the 2019.6 manual is **mapped chapter by chapter** onto the corresponding chapters of the 2026.2 manual.
 
@@ -95,13 +95,13 @@ This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https
 │                          │ ch16 How-To [+tutorial]     │                               │
 │                          │   Membrane/biphasic builds  │                               │
 ├──────────────────────────┼─────────────────────────────┼───────────────────────────────┤
-│ Special methods (4)      │ Running & analysis (4)      │ Appendices (5)                │
+│ Special methods (3)      │ Running & analysis (5)      │ Appendices (5)                │
 ├──────────────────────────┼─────────────────────────────┼───────────────────────────────┤
 │ ch28 Free energy & pull  │ ch31 Run parameters         │ ch35 Bibliography             │
 │   [+tutorial]            │ ch32 Analysis [+tutorial]   │ ch36 Developer guide          │
-│   Umbrella, 4 steps      │ ch39 Advanced MDP           │ ch37 Doxygen                  │
-│ ch29 AWH                 │                             │ ch38 Release notes            │
-│ ch30 Advanced methods    │                             │ ch40 Tutorials & resources    │
+│   Umbrella, 4 steps      │ ch33 Implementation         │ ch37 Doxygen                  │
+│ ch29 AWH                 │ ch34 Averages               │ ch38 Release notes            │
+│ ch30 Advanced methods    │ ch39 Advanced MDP           │ ch40 Tutorials & resources    │
 │   QM/MM, PLUMED, NNP     │                             │                               │
 └──────────────────────────┴─────────────────────────────┴───────────────────────────────┘
 ```
@@ -114,18 +114,18 @@ This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https
 | **gmx editconf** | ch05, ch16 | Box definition, dodecahedron/cubic/octahedron, membrane system orientation |
 | **gmx solvate** | ch05, ch16 | Solvation, spc216.gro, non-water solvents, water deletion in membrane systems |
 | **gmx genion** | ch05, ch13 | Adding ions, -neutral, -conc, ion naming rules |
-| **gmx grompp** | ch05, ch09, ch12 | Preprocessing, .mdp validation, common errors, -maxwarn warnings |
+| **gmx grompp** | ch05, ch12, ch13 | Preprocessing, .mdp validation, common errors, -maxwarn warnings |
 | **gmx mdrun** | ch05, ch10, ch11 | Production MD, GPU acceleration, multi-simulation, checkpoint restarts |
 | **gmx energy** | ch32 | Extracting energy terms, monitoring temperature/pressure/density |
 | **gmx rms / rmsf** | ch32 | RMSD/RMSF calculation, fit selection, Backbone vs Cα |
 | **gmx gyrate / dssp / hbond** | ch32 | Compactness, secondary structure, hydrogen bonds (GROMACS-specific criteria) |
 | **gmx trjconv** | ch32 | Periodicity correction, -pbc mol -center |
-| **gmx bar** | ch21, ch44 (merged) | BAR free energy analysis |
+| **gmx bar** | ch21, ch13 | BAR free energy analysis |
 | **gmx wham** | ch28 | WHAM reconstruction of umbrella sampling PMFs |
 | **gmx order / density / msd** | ch16 | Membrane analysis (deuterium order parameters/density profiles/lateral diffusion) |
 | **gmx make_ndx** | ch16, ch32 | Custom index groups |
-| **gmx genrestr** | ch08 | Generating ligand position restraints |
-| **gmx insert-molecules** | ch16, ch47 (merged) | Biphasic systems/insertion of non-water solvents |
+| **gmx genrestr** | ch13 | Generating ligand position restraints |
+| **gmx insert-molecules** | ch16, ch13 | Biphasic systems/insertion of non-water solvents |
 
 ---
 
@@ -146,7 +146,7 @@ This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https
 │   ├── ch25-interactions-advanced.md  # Advanced interactions [+tutorial +terminology] virtual sites + soft-core theory
 │   ├── ch28-special-free-energy.md    # Free energy and pulling [+tutorial] 4-step umbrella sampling workflow
 │   ├── ch32-analysis.md               # Analysis [+tutorial +terminology] analysis workflow + terminology
-│   └── ... (40 files total, ~3,700 lines)
+│   └── ... (40 files total, ~4,700 lines)
 │
 ├── patterns.md                        # 20+ standard MD workflow patterns (including the Lemkul tutorial patterns)
 ├── cheatsheet.md                      # Quick reference: decision rules · thermostat/barostat matrix · tutorial commands · membrane parameters · parameter lookup
@@ -158,16 +158,16 @@ This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https
     ├── gromacs-manual-5.0.2-chinese.pdf  # GROMACS 5.0.2 manual, Chinese edition (PDF, not translated)
     └── mdtutorials/                   # Justin Lemkul's 8 hands-on tutorials (Markdown)
         ├── 02_Lysozyme_in_Water/      # Basic lysozyme tutorial (12 steps)
-        ├── 03_Membrane_Protein/       # Membrane protein, KALP15 in DPPC (11 steps)
+        ├── 03_Membrane_Protein:DKALP15_Din_DPPC/  # Membrane protein, KALP15 in DPPC (11 steps)
         ├── 04_Protein-Ligand_Complex/  # Protein-ligand complex (11 steps)
-        ├── 05_Methane_FE/             # Methane vdW free energy (10 steps)
-        ├── 06_Ethanol_FE/             # Ethanol hydration free energy (6 steps)
+        ├── 05_Free_Energy_Calculations:Methane_in_Water/  # Methane vdW free energy (10 steps)
+        ├── 06_Free_Energy_Calculations:Hydration_Free_Energy_of_Ethanol/  # Ethanol hydration free energy (6 steps)
         ├── 08_Umbrella_Sampling/      # Umbrella sampling (9 steps)
-        ├── 09_Biphasic_Systems/       # Biphasic systems (4 steps)
+        ├── 09_Building_Biphasic_Systems/  # Biphasic systems (4 steps)
         └── 10_Virtual_Sites/          # Virtual sites (5 steps)
 ```
 
-> **Note on `books/gromacs-manual-2019.6/`**: this text was converted by OCR from a Chinese edition of the GROMACS 2019.6 manual and then translated back into English, with the wording aligned to the official 2019.6 documentation. The section (§) and page (↪) numbers are those of the Chinese edition. Where it matters, check the official documentation.
+> **Note on `books/gromacs-manual-2019.6/`**: this text was converted by OCR from a Chinese edition of the GROMACS 2019.6 manual and then translated back into English, with the wording aligned to the official 2019.6 documentation and the errors found against that documentation, the man pages and the source code corrected. Most of §5.10.10-5.10.13 and a few short examples are missing. The section (§) and page (↪) numbers are those of the Chinese edition. Where it matters, check the official documentation.
 
 ---
 
@@ -211,31 +211,31 @@ For examples, see the [test case](./test_case.md)
 |----------|----------|----------|
 | Command lookup | `cheatsheet.md` | Thermostat/barostat matrix / integrator selection / tutorial command templates |
 | Command & flag syntax | `chapters/ch*-*.md` | Exact commands + complete .mdp parameters |
-| .mdp parameter lookup | `chapters/ch09-mdp-options.md` | All MDP parameters + default values |
+| .mdp parameter lookup | `chapters/ch09-mdp-options.md` | Main MDP parameters + default values (advanced ones in ch39) |
 | MD workflow templates | `patterns.md` | Standard 13-step workflow / FE / umbrella / vsites patterns |
 | Hands-on tutorial guides | `ch05, ch08, ch16, ch21, ch25, ch28` | Complete command sequences + key decision points + common errors |
 | Membrane protein simulation | `chapters/ch16-how-to-guides.md` | InflateGRO / membrane analysis / lipid Tm table |
 | Free energy methodology | `chapters/ch21-algorithms-free-energy.md` | TI/BAR theory + two-step decoupling workflow |
 | Troubleshooting | `chapters/ch12-common-errors.md` | 3-4 membrane/ligand/FE/umbrella failures + fixes |
 | Term definitions | `glossary.md` | Precise definition + home chapter |
-| Theory | All 40 chapters | Every chapter ends with a "Terminology" table |
+| Theory | All 40 chapters | Every chapter has a "Terminology" table |
 | Systematic study | `SKILL.md` → `chapters/*.md` | Core Frameworks → Chapter Index → Topic Index |
 
 ---
 
 ## Chapter Structure
 
-Every chapter follows the same template, so that you can find things quickly:
+Every chapter has Core Idea, Key Takeaways, Connects To and Terminology; the other sections appear only in some chapters:
 
 | Section | Content |
 |------|------|
 | **Core Idea** | The key point in 1-2 sentences |
 | **Frameworks Introduced** | Named frameworks/workflows, with "when to use" and "how to" |
 | **Key Concepts** | Precise definitions of 5-10 key terms |
-| **Mental Models** | Ways of thinking such as "use X as Y" and "think of X as Y" |
+| **Mental Models** (in `SKILL.md`) | Ways of thinking such as "use X as Y" and "think of X as Y" |
 | **Code Examples** | Exact command sequences + .mdp parameter settings |
 | **Practical Workflow** (tutorial chapters) | Complete end-to-end procedure (commands + decision points + validation criteria) |
-| **Anti-patterns** | Common mistakes and their causes |
+| **Common Mistakes / Common Pitfalls** (ch05, ch28) | Common mistakes and their causes |
 | **Terminology** (all chapters) | Terminology table, with sources for the formulas |
 | **Key Takeaways** | 3-7 points you must remember |
 | **Connects To** | Cross-references to other chapters |
@@ -251,7 +251,7 @@ Every chapter follows the same template, so that you can find things quickly:
 | **Content** | All gmx tools, .mdp parameters, detailed algorithms, mathematical formulas | Complete command sequences, reasons for parameter choices, pitfalls marked, executable workflows | Formula derivations, algorithm explanations, terminology tables, all 40 chapters covered |
 | **Coverage** | All topics across 40 chapters | 8 key scenarios (basics → membrane protein → ligand → free energy → umbrella → virtual sites) | Terms and concepts for all 40 chapters |
 | **Best for** | Looking up the exact meaning of command flags and .mdp variables | Working through a complete MD simulation once | Quickly looking up terms and definitions |
-| **How it is integrated** | One self-contained unit per chapter | **Integrated into** the corresponding manual chapters (ch05/08/16/21/25/28/32) | **Covered in full** by the terminology tables of all 40 chapters |
+| **How it is integrated** | One self-contained unit per chapter | **Integrated into** the corresponding manual chapters (ch05/08/12/16/21/25/28/32) | **Covered in full** by the terminology tables of all 40 chapters |
 
 ### Section-by-Section Mapping of the GROMACS 2019.6 Manual
 
@@ -259,13 +259,13 @@ Every chapter follows the same template, so that you can find things quickly:
 |---|---|---|
 | §5.1-5.2 Preface and Introduction | → ch17 | Computational chemistry/MD/energy minimization terms |
 | §5.3 Definitions and Units | → ch18 | Notation, MD unit system, reduced units |
-| §5.4 Algorithms (15 subsections) | → ch19-22 | Leap-frog/Verlet/Trotter, thermostats/barostats, TI/slow growth, domain decomposition |
+| §5.4 Algorithms (16 subsections) | → ch19-22 | Leap-frog/Verlet/Trotter, thermostats/barostats, TI/slow growth, domain decomposition |
 | §5.5 Interaction Functions (10 subsections) | → ch23-25, ch08 | LJ/Buckingham/Coulomb, bonded potentials, virtual site theory, force field families |
-| §5.6 Topologies (7 subsections) | → ch26-27 | Topology file structure, .itp/.rtp/.hdb/.tdb, full table of file types |
+| §5.6 Topologies (7 subsections) and §5.7 File Formats | → ch26-27 | Topology file structure, .itp/.rtp/.hdb/.tdb, full table of file types |
 | §5.8 Special Topics (17 subsections) | → ch28-30 | PMF/pulling/AWH/QM-MM/MiMiC/IMD/membrane embedding |
-| §5.9 Run Parameters and Programs | → ch09, ch31, ch39 | MDP parameter categories, file types, advanced parameters |
-| §3.1-3.2, §3.7 User Guide | → ch01-16 | Download, installation, getting started, system preparation, FAQ, command reference |
-| §3.3-3.10 Continuation and Error Handling | → ch06, ch12 | Continuing long simulations, diagnosing common errors |
+| §3.8 .mdp Options, §5.9 Run Parameters and Programs | → ch09, ch31, ch39 | MDP parameter categories, file types, advanced parameters |
+| §1-2 Download and Installation, §3.1-3.2, §3.4, §3.7 User Guide | → ch01-16 | Download, installation, getting started, system preparation, FAQ, command reference |
+| §3.3, §3.11 Continuation and Error Handling | → ch06, ch12 | Continuing long simulations, diagnosing common errors |
 
 ### Traceability
 
@@ -273,11 +273,11 @@ Every command and .mdp parameter can be traced back to the original manual, the 
 
 ```
 Query: "sc-alpha soft-core free energy"
-  → ch21 Free Energy [+tutorial +terminology] (Manual §21 + Lemkul FE tutorials)
-  → ch25 Advanced Interactions [+tutorial +terminology] (§4.5 soft-core interactions / §4.7 virtual interaction sites)
+  → ch21 Free Energy [+tutorial +terminology] (Manual §5.4.11 + Lemkul FE tutorials)
+  → ch25 Advanced Interactions [+tutorial +terminology] (§5.5.5 soft-core interactions / §5.5.7 virtual interaction sites)
   → cheatsheet.md Free Energy Quick Reference
   → Original tutorial: books/mdtutorials/05_Free_Energy_Calculations:Methane_in_Water/
-  → Theory: §3.12 Free energy calculations (slow-growth method + thermodynamic integration + λ vectors)
+  → Theory: §5.4.11 Free energy calculations (slow-growth method + thermodynamic integration + λ vectors)
 ```
 
 Three ways to trace something:
@@ -307,20 +307,20 @@ Three ways to trace something:
 
 ## Core Frameworks
 
-The skill has 10 built-in decision frameworks that cover the key decision points of a GROMACS simulation:
+The skill has 13 built-in decision frameworks that cover the key decision points of a GROMACS simulation; ten of them are:
 
 | # | Framework | Core content |
 |------|------|----------|
 | 1 | 6-phase Simulation Pipeline | The complete path of every simulation: system preparation → EM → NVT → NPT → MD → analysis |
 | 2 | Force Field Selection Heuristic | Protein? Membrane? Small molecule? Different choices for different scenarios (AMBER/CHARMM/GROMOS/OPLS) |
-| 3 | Thermostat/Barostat Decision Matrix | Different coupling for different phases: Berendsen (fast relaxation), V-rescale/Nose-Hoover (production), PR barostat |
+| 3 | Thermostat/Barostat Decision Matrix | Different coupling for different phases: Berendsen (fast relaxation), V-rescale/Nose-Hoover (production), C-rescale/PR barostats |
 | 4 | Timestep Selection | When 1 fs/2 fs/4 fs/5 fs is appropriate, together with the choice of constraint algorithm |
-| 5 | PME Tuning Rule | rcoulomb = rvdw = rlist, fourierspacing = 0.12, optimization for GPU-resident mode |
+| 5 | PME Tuning Rule | rcoulomb = rvdw, fourierspacing = 0.12, optimization for GPU-resident mode |
 | 6 | Box Selection Principle | Rhombic dodecahedron for spherical solutes, saves 29% of the solvent atoms |
 | 7 | Performance Optimization Priority | 8 optimizations in order of priority: GPU acceleration, MTS, PME rank tuning, etc. |
 | 8 | Free Energy Calculation Strategy | Comparison of when to use each of 5 methods (TI/FEP/BAR/AWH/Umbrella) |
 | 9 | Constraint Algorithm Selection | When to use LINCS/SHAKE/SETTLE, together with the choice of time step |
-| 10 | Error Diagnosis Heuristic | Quick diagnosis of 9 common errors (LINCS warnings, non-zero charge, PME load, etc.) |
+| 10 | Error Diagnosis Heuristic | Quick diagnosis of 8 common errors (LINCS warnings, non-zero charge, PME load, etc.) |
 
 ---
 

@@ -30,13 +30,13 @@ GROMACS supports multiple free energy methods: thermodynamic integration (TI), f
 
 ### Bennett's Acceptance Ratio (BAR)
 - Optimal combination of forward and reverse FEP
-- `gmx bar -f dhdl1.xvg dhdl2.xvg ... -g ener1.edr ener2.edr ... -temp 300`
+- `gmx bar -f dhdl1.xvg dhdl2.xvg ... -temp 300` (use `-g ener1.edr ener2.edr ...` instead if `separate-dhdl-file = no`)
 
 ### Alchemical Free Energy Workflow
 1. Set `free-energy = yes` in .mdp
 2. Define `couple-moltype` (which molecule decouples)
 3. Set `couple-lambda0 = vdw-q`, `couple-lambda1 = none`
-4. Define lambda schedule: `init-lambda`, `delta-lambda`
+4. Define lambda schedule: `init-lambda-state` with `coul-lambdas`, `vdw-lambdas` etc.
 5. Run 20+ lambda windows in parallel with `-multidir`
 6. Analyze with `gmx bar`
 
@@ -44,7 +44,7 @@ GROMACS supports multiple free energy methods: thermodynamic integration (TI), f
 
 ### Replica Exchange
 - Multiple replicas at different temperatures/hamiltonians
-- Exchanges attempted every `nst-replex` steps
+- Exchanges attempted every `n` steps, set with `gmx mdrun -replex n`
 - Temperature: enhances sampling of high-barrier regions
 - Hamiltonian: exchanges lambda values for alchemical transitions
 
@@ -54,7 +54,7 @@ GROMACS supports multiple free energy methods: thermodynamic integration (TI), f
 
 ### Expanded Ensemble
 - Single simulation samples multiple states (lambda, temperature)
-- Weight hopping or Wang-Landau for state weights
+- State weights updated with `lmc-stats`, e.g. `wang-landau`
 - Checkpoint issue: known problem in 2026.2
 
 ## Normal Mode Analysis
@@ -91,7 +91,7 @@ GROMACS supports multiple free energy methods: thermodynamic integration (TI), f
 | Helmholtz free energy A | A=−k_B T·lnQ, NVT ensemble |
 | Gibbs free energy G | G=−k_B T·lnΔ, G=A+pV, NPT ensemble |
 | Partition function (Q, Δ) | Integral over phase space; cannot be calculated directly from an MD simulation |
-| NVT→NPT correction | G(p)−G(p₀)=A(V)−A(V₀)−∫[V(p')−V]dp' |
+| NVT→NPT correction | G^B(p)−G^A(p)=A^B(V)−A^A(V)−∫_p^{p^B}[V^B(p')−V]dp' |
 | Kinetic mass contribution | −(3/2)k_B T·ln(m^B/m^A), applies only without constraints |
 | Replica Exchange MD (REMD) | Multiple replicas at different temperatures/Hamiltonians periodically exchange configurations |
 | Temperature REMD | Exchange probability P=min(1, exp[(1/k_B T₁−1/k_B T₂)(U₁−U₂)]) |
@@ -108,7 +108,7 @@ GROMACS supports multiple free energy methods: thermodynamic integration (TI), f
 4. **REMD exchange strategy**: Odd replica pairs (0-1, 2-3) are exchanged on odd attempts and even replica pairs (1-2) on even attempts, which avoids the problem of exchange dependencies
 
 **Key formulas**:
-- Thermodynamic integration: ΔG^{B→A}=∫₀¹ ⟨∂H/∂λ⟩_{NpT;λ} dλ
+- Thermodynamic integration: ΔG^{A→B}=∫₀¹ ⟨∂H/∂λ⟩_{NpT;λ} dλ
 - Free energy and partition function: A=−k_B T·lnQ, G=−k_B T·lnΔ, G=A+pV
 - Derivative as an ensemble average: dA/dλ=⟨∂H/∂λ⟩_{NVT;λ}, dG/dλ=⟨∂H/∂λ⟩_{NpT;λ}
 - REMD acceptance probability: P=min(1, exp[(1/k_B T₁−1/k_B T₂)(U₁−U₂)])
@@ -133,13 +133,14 @@ Lambda_20/{EM,NVT,NPT,Production_MD}
 ```ini
 free-energy          = yes
 couple-moltype       = Methane       ; must match [ moleculetype ] name
-couple-lambda0       = vdw-q
+couple-lambda0       = vdw
 couple-lambda1       = none
 couple-intramol      = no
 sc-alpha             = 0.5
 sc-power             = 1
 sc-sigma             = 0.3
 nstdhdl              = 10
+init-lambda-state    = 0             ; 0 to 20, one value per window
 ; 21 windows, Δλ=0.05
 vdw-lambdas          = 0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00
 ```
@@ -153,16 +154,16 @@ gmx bar -f Lambda_*/Production_MD/md*_dhdl.xvg -o bar.xvg
 ### Two-Stage Hydration Free Energy: Ethanol
 Computing complete ΔG_hydr requires sequential decoupling:
 
-1. **Stage 1 — Coulomb discharge** (20 windows, Δλ=0.05):
-   - `couple-lambda0 = q` (start charged)
-   - `couple-lambda1 = none` (end with zero charge)
+1. **Stage 1 — Coulomb discharge** (21 windows, Δλ=0.05):
+   - `couple-lambda0 = vdw-q` (start charged)
+   - `couple-lambda1 = vdw` (end with zero charge)
    - vdW stays ON throughout (prevents atomic overlap → infinite forces)
 
-2. **Stage 2 — vdW decoupling** (20 windows, Δλ=0.05):
+2. **Stage 2 — vdW decoupling** (21 windows, Δλ=0.05):
    - `couple-lambda0 = vdw` (start with full vdW, charges already zero)
    - `couple-lambda1 = none`
 
-3. **Result**: ΔG_hydr = ΔG_coul + ΔG_vdW
+3. **Result**: ΔG_hydr = −(ΔG_coul + ΔG_vdW), because both stages remove the interactions
    - Validate against experiment (ethanol ΔG_hydr ≈ −20 kJ/mol with OPLS)
 
 **Critical rule — always discharge BEFORE decoupling vdW:**

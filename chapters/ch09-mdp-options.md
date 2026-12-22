@@ -56,9 +56,9 @@ The .mdp file controls every aspect of a GROMACS simulation. Understanding the k
 ### Electrostatics
 | Parameter | Default | Description |
 |---|---|---|
-| `coulombtype` | `PME` | `Cut-off`, `PME`, `P3M-AD`, `Reaction-Field`, `Ewald` |
+| `coulombtype` | `Cut-off` | `Cut-off`, `PME`, `P3M-AD`, `Reaction-Field`, `Ewald` |
 | `rcoulomb` | 1.0 | Coulomb cutoff (nm) |
-| `rcoulomb-modifier` | `Potential-shift` | Modifier at cutoff |
+| `coulomb-modifier` | `Potential-shift` | Modifier at cutoff |
 | `fourierspacing` | 0.12 | PME grid spacing (nm) |
 | `pme-order` | 4 | PME interpolation order |
 | `ewald-rtol` | 1e-5 | Ewald relative tolerance |
@@ -68,13 +68,13 @@ The .mdp file controls every aspect of a GROMACS simulation. Understanding the k
 |---|---|---|
 | `vdwtype` | `Cut-off` | `Cut-off`, `PME`, `Shift`, `Switch` |
 | `rvdw` | 1.0 | VdW cutoff (nm) |
-| `rvdw-modifier` | `Potential-shift` | Modifier at cutoff |
-| `DispCorr` | `EnerPres` | Dispersion correction: `no`, `EnerPres`, `Ener` |
+| `vdw-modifier` | `Potential-shift` | Modifier at cutoff |
+| `DispCorr` | `no` | Dispersion correction: `no`, `EnerPres`, `Ener` |
 
 ### Temperature Coupling
 | Parameter | Default | Description |
 |---|---|---|
-| `tcoupl` | `no` | `no`, `berendsen`, `nose-hoover`, `v-rescale`, `andersen` |
+| `tcoupl` | `no` | `no`, `berendsen`, `nose-hoover`, `v-rescale`, `andersen`, `andersen-massive` |
 | `tc-grps` | — | Temperature coupling groups |
 | `tau-t` | — | Coupling time constant (ps) |
 | `ref-t` | — | Reference temperature (K) |
@@ -84,9 +84,9 @@ The .mdp file controls every aspect of a GROMACS simulation. Understanding the k
 ### Pressure Coupling
 | Parameter | Default | Description |
 |---|---|---|
-| `pcoupl` | `no` | `no`, `berendsen`, `Parrinello-Rahman`, `MTTK` |
+| `pcoupl` | `no` | `no`, `berendsen`, `C-rescale`, `Parrinello-Rahman`, `MTTK` |
 | `pcoupltype` | `isotropic` | `isotropic`, `semiisotropic`, `anisotropic`, `surface-tension` |
-| `tau-p` | — | Pressure coupling time constant (ps) |
+| `tau-p` | 5 | Pressure coupling time constant (ps) |
 | `ref-p` | — | Reference pressure (bar) |
 | `compressibility` | — | Compressibility (bar⁻¹, typically 4.5e-5 for water) |
 | `refcoord-scaling` | `no` | Coordinate scaling type: `no`, `all`, `com` |
@@ -95,8 +95,8 @@ The .mdp file controls every aspect of a GROMACS simulation. Understanding the k
 | Parameter | Default | Description |
 |---|---|---|
 | `gen-vel` | `no` | Generate velocities: `no`, `yes` |
-| `gen-temp` | — | Temperature for velocity generation (K) |
-| `gen-seed` | -1 | Random seed (-1 = from process ID) |
+| `gen-temp` | 300 | Temperature for velocity generation (K) |
+| `gen-seed` | -1 | Random seed (-1 = pseudo random seed) |
 
 ### Constraints
 | Parameter | Default | Description |
@@ -153,7 +153,7 @@ continuation        = yes
 
 ## Key Takeaways
 1. `dt=0.002` with `constraints=h-bonds` is the production standard
-2. Set `rlist = rcoulomb = rvdw` (all 1.0 nm) for simplicity
+2. Set `rcoulomb = rvdw` (e.g. 1.0 nm); `rlist` is set by the Verlet buffer
 3. Use `tc-grps = Protein Non-Protein` to couple protein and solvent separately
 4. V-rescale for thermostat, Parrinello-Rahman for barostat in production
 5. `continuation=yes` is critical for restarts from checkpoint

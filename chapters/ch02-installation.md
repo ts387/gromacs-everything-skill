@@ -10,9 +10,9 @@ GROMACS is built from source using CMake with extensive options for compilers, p
 ## Key Concepts
 
 ### Prerequisites
-- **Platform**: Linux, macOS, Windows (via WSL/MSYS2), Cray
+- **Platform**: Linux, macOS, Windows (native compilers, e.g. MSVC), Cray
 - **Compiler**: GCC recommended (newest version). Known issues with GCC 12-14 on POWER9. Clang works but check OpenMP support
-- **CMake**: Version 3.18 or newer required
+- **CMake**: Version 3.28 or newer required
 - **FFT library**: FFTW3 recommended. MKL or vkFFT (for GPU) alternatives. Compile FFTW yourself with correct x86 flags
 - **MPI**: OpenMPI recommended for multi-node. Thread-MPI included for single-node
 - **OpenMP**: Required for threading. Check compiler support
@@ -22,7 +22,7 @@ GROMACS is built from source using CMake with extensive options for compilers, p
 |---|---|---|
 | CUDA | `-DGMX_GPU=CUDA` | NVIDIA GPUs (recommended) |
 | OpenCL | `-DGMX_GPU=OpenCL` | Cross-vendor (legacy) |
-| SYCL/DPC++ | `-DGMX_GPU=SYCL -DGMX_SYCL=DPCPP` | Intel oneAPI for AMD/NVIDIA |
+| SYCL/DPC++ | `-DGMX_GPU=SYCL -DGMX_SYCL=DPCPP` | Intel GPUs (recommended); AMD/NVIDIA experimental |
 | SYCL/ACPP | `-DGMX_GPU=SYCL -DGMX_SYCL=ACPP` | AdaptiveCpp (AMD recommended) |
 | HIP | `-DGMX_GPU=HIP` | AMD GPUs |
 
@@ -40,8 +40,8 @@ GROMACS is built from source using CMake with extensive options for compilers, p
 | `-DBUILD_SHARED_LIBS` | Shared libraries | `ON` |
 | `-DGMX_PREFER_STATIC_LIBS` | Static linking | `OFF` |
 | `-DREGRESSIONTEST_PATH` | Test path | None |
-| `-DGMX_GPU_NB_CLUSTER_SIZE` | GPU cluster size | 4 (CUDA) / 8 (SYCL) |
-| `-DGMX_GPU_FFT_LIBRARY` | GPU FFT library | `vkfft` |
+| `-DGMX_GPU_NB_CLUSTER_SIZE` | GPU cluster size | 4 (SYCL/DPC++) / 8 (SYCL/ACPP) |
+| `-DGMX_GPU_FFT_LIBRARY` | GPU FFT library | cuFFT for CUDA, VkFFT for HIP and SYCL/ACPP |
 
 ### Build Types
 - **Release** (default): Optimized, no debug symbols
@@ -76,13 +76,13 @@ Building GROMACS 2026.2 on a Linux workstation with NVIDIA GPU:
 2. Extract: `tar xfz gromacs-2026.2.tar.gz && cd gromacs-2026.2`
 3. Configure: `mkdir build && cd build && cmake .. -DGMX_GPU=CUDA`
 4. Build: `make -j16` (adjust core count)
-5. Test: `make check` (requires regression tests downloaded and REGRESSIONTEST_PATH set)
+5. Test: `make check` (configure with -DREGRESSIONTEST_DOWNLOAD=ON, or download the regression tests and set REGRESSIONTEST_PATH)
 6. Install: `make install`
 7. Setup: `source /usr/local/gromacs/bin/GMXRC`
 
 ## Key Takeaways
-1. Always use single precision unless you specifically need double (normal mode analysis)
-2. Compile FFTW yourself with `--enable-sse2` on x86 for best performance
+1. Always use mixed precision (the default) unless you specifically need double (normal mode analysis)
+2. Compile FFTW yourself with `--enable-sse2 --enable-avx --enable-avx2` on x86 for best performance
 3. Use newest compiler and GPU driver versions
 4. GCC gives best performance on x86 and POWER
 5. AVX2 preferred over AVX512 in GPU or highly parallel MPI runs
@@ -113,6 +113,6 @@ Building GROMACS 2026.2 on a Linux workstation with NVIDIA GPU:
 | Debug build type | Used during development |
 | build mdrun only | Cluster back-end nodes |
 
-**Key concepts**: GROMACS uses the CMake build system (version 3.4.3+). The recommended procedure is an "out-of-source build": create a separate build directory outside the source directory. The most important build options include: -DGMX_GPU to select the GPU backend, -DGMX_MPI to enable MPI, and -DGMX_FFT_LIBRARY to select the FFT library. For most users FFTW3 provides the best performance, and -DGMX_BUILD_OWN_FFTW=ON can be used to have CMake download and build it automatically. Single precision (mixed precision by default) is sufficient for the vast majority of simulations. After the build completes, use make check to verify correctness and source GMXRC to set up the environment.
+**Key concepts**: GROMACS uses the CMake build system (version 3.4.3+). The recommended procedure is an "out-of-source build": create a separate build directory outside the source directory. The most important build options include: -DGMX_GPU=ON to enable GPU acceleration (CUDA, or OpenCL with -DGMX_USE_OPENCL=ON), -DGMX_MPI to enable MPI, and -DGMX_FFT_LIBRARY to select the FFT library. For most users FFTW3 provides the best performance, and -DGMX_BUILD_OWN_FFTW=ON can be used to have CMake download and build it automatically. Mixed precision (the default) is sufficient for the vast majority of simulations. After the build completes, use make check to verify correctness and source GMXRC to set up the environment.
 
 Sources: GROMACS 2019.6 manual (§2.1-2.3)

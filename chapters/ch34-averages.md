@@ -7,7 +7,7 @@ Thermodynamic properties from MD are ensemble averages with statistical errors. 
 - **Mean**: ⟨A⟩ = (1/N) Σ A_i
 - **Variance**: σ² = ⟨A²⟩ − ⟨A⟩²
 - **Standard error**: SEM = σ/√N_eff (corrected for correlation)
-- **Block averaging**: Divide trajectory into blocks, compute mean of block means, standard deviation of block means = standard error
+- **Block averaging**: Divide trajectory into blocks, compute mean of block means, standard deviation of block means divided by √(number of blocks) = standard error
 
 ## Key Fluctuation Formulas
 
@@ -22,12 +22,12 @@ C_V = (⟨E²⟩ − ⟨E⟩²) / (k_B T²)
 
 ## Implementation in GROMACS
 - Energy averages accumulated in blocks
-- `gmx energy -f ener.edr -fluct_props` computes fluctuation properties
+- `gmx energy -f ener.edr -fluct_props -nmol N` computes fluctuation properties
 - Block size affects error estimates — check convergence with block size
 
 ## Key Takeaways
 1. Block averaging is the standard method for error estimation
-2. Raw standard deviation underestimates error (correlated data)
+2. The naive standard error σ/√N underestimates the error (correlated data)
 3. Fluctuation properties converge slowly — need long trajectories
 4. Heat capacity from NVT, compressibility from NPT
 

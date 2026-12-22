@@ -11,7 +11,7 @@ GROMACS supports AMBER, CHARMM, GROMOS, and OPLS force field families. Each come
 
 ### AMBER
 - **Variants**: ff99SB, ff99SB-ILDN (improved side-chain torsions), ff14SB, ff19SB
-- **Water**: TIP3P (standard), TIP4P-Ew (alternative)
+- **Water**: TIP3P (standard), TIP4P-Ew (alternative), OPC or OPC3 (for ff19SB)
 - **Combination rules**: Lorentz-Berthelot (arithmetic sigma, geometric epsilon)
 - **Best for**: Proteins, nucleic acids
 - **Ion parameters**: Joung-Cheatham recommended
@@ -32,7 +32,7 @@ GROMACS supports AMBER, CHARMM, GROMOS, and OPLS force field families. Each come
 - **Features**: Aliphatic CHn groups as single particles, fewer interaction sites
 
 ### OPLS
-- **Variants**: OPLS-AA, OPLS-AA/L (improved liquids)
+- **Variants**: OPLS-AA, OPLS-AA/L (2001 amino acid dihedrals)
 - **Water**: TIP4P
 - **Combination rules**: Geometric for both sigma and epsilon (type 3)
 - **Best for**: Small organic molecules, liquid simulations
@@ -50,7 +50,7 @@ GROMACS supports AMBER, CHARMM, GROMOS, and OPLS force field families. Each come
 ## Code Examples
 ```bash
 # List available force fields
-ls $GMXLIB
+ls $GMXDATA/top
 
 # Generate topology with specific force field
 gmx pdb2gmx -f protein.pdb -o processed.gro -water tip3p -ff amber99sb-ildn -ignh

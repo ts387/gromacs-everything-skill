@@ -65,10 +65,10 @@ gmx cluster -s topol.tpr -f traj.xtc -method gromos -cutoff 0.2 -cl clusters.pdb
 
 ### Secondary Structure (DSSP)
 ```bash
-gmx dssp -f traj.xtc -s topol.tpr -o ss.xpm -sc scount.xvg
+gmx dssp -f traj.xtc -s topol.tpr -o ss.dat -num scount.xvg
 ```
 - Per-residue secondary structure over time
-- Requires DSSP binary installed
+- Native implementation, no external DSSP binary needed
 
 ## Other Analysis Methods
 
@@ -81,8 +81,8 @@ gmx energy -f ener.edr -o potential.xvg
 
 ### Covariance Analysis
 ```bash
-gmx covar -s topol.tpr -f traj.xtc -o eigenvec.trr -v eigenval.xvg
-gmx anaeig -s topol.tpr -f traj.xtc -v eigenvec.trr -2d proj.xvg
+gmx covar -s topol.tpr -f traj.xtc -o eigenval.xvg -v eigenvec.trr
+gmx anaeig -s topol.tpr -f traj.xtc -v eigenvec.trr -first 1 -last 2 -2d proj.xvg
 ```
 - Principal Component Analysis of atomic fluctuations
 - Essential dynamics: dominant collective motions
@@ -93,8 +93,8 @@ gmx anaeig -s topol.tpr -f traj.xtc -v eigenvec.trr -2d proj.xvg
 - Hydrogen bond lifetime, dipole relaxation
 
 ### Curve Fitting
-- Exponential, polynomial, user-defined functions
-- `gmx analyze -f data.xvg -fit`
+- A limited set of functions, mainly sums of exponentials (`exp`, `aexp`, `exp_exp`, `exp5`, `exp7`, `exp9`)
+- `gmx analyze -f data.xvg -g fit.log -fitfn exp`
 
 ### Dihedral Analysis
 ```bash
@@ -110,7 +110,7 @@ gmx chi -s topol.tpr -f traj.xtc -g chi.log
 3. Rg monitors folding/compaction state
 4. RDF reveals solvent/ion structure around solute
 5. MSD linear region gives diffusion coefficient
-6. Hydrogen bonds defined by D-A distance < 0.35 nm, angle > 150°
+6. Hydrogen bonds defined by D-A distance < 0.35 nm, hydrogen-donor-acceptor angle ≤ 30°
 
 ## Practical Analysis Workflow (Lemkul Tutorial)
 
@@ -148,12 +148,12 @@ Stable Rg ≈ stable fold. Drifting Rg → unfolding or compaction.
 ```bash
 gmx dssp -s md.tpr -f md_noPBC.xtc -tu ns -o dssp.dat -num dssp_num.xvg
 ```
-Requires `dssp` binary. Tracks α-helix/β-sheet/coil persistence per residue over time.
+Native implementation, no external `dssp` binary needed. Tracks α-helix/β-sheet/coil persistence per residue over time.
 
 ### Step 4: Hydrogen Bond Analysis
 GROMACS uses two criteria (NOT the conventional donor-H-acceptor angle):
-- Donor-H distance ≤ 0.35 nm (`-hbr` flag)
-- Donor-acceptor-H angle ≤ 30° (so donor-H-acceptor = 150°–180°)
+- Donor-acceptor distance ≤ 0.35 nm (`-hbr` flag)
+- Hydrogen-donor-acceptor angle ≤ 30° (`-hba` flag)
 
 ```bash
 # Backbone H-bonds (use MainChain+H, NOT Backbone — Backbone has no H!)
@@ -188,7 +188,7 @@ In XmGrace: Data → Transformations → Running Averages → select dataset →
 | Radius of gyration (Rg) | Rg² = Σ mi·ri² / Σ mi; measures compactness |
 | Radial distribution function (RDF, g(r)) | Pair correlation function; characterizes solvent/ion structure |
 | Mean square displacement (MSD) | D = MSD/(6t); diffusion coefficient from the Einstein relation |
-| Hydrogen bonds | Donor-acceptor distance ≤ 0.35 nm, donor-acceptor-H angle ≤ 30° |
+| Hydrogen bonds | Donor-acceptor distance ≤ 0.35 nm, hydrogen-donor-acceptor angle ≤ 30° |
 | Clustering | GROMOS method (RMSD-based, deterministic clustering) |
 | Secondary structure | DSSP algorithm; requires the dssp binary |
 | PCA / Essential dynamics | Diagonalization of the covariance matrix; the first 2-3 PCs capture >70% of the variance |
@@ -196,7 +196,7 @@ In XmGrace: Data → Transformations → Running Averages → select dataset →
 | Ramachandran plot | Distribution of φ/ψ backbone dihedral angles |
 | Chi (χ) angles | Side-chain rotamer analysis |
 | Correlation functions | Autocorrelation (hydrogen bond lifetime/dipole relaxation) and cross-correlation |
-| Curve fitting | Fitting to exponential/polynomial/user-defined functions |
+| Curve fitting | Fitting to a limited set of functions, mainly sums of exponentials |
 | PBC correction | trjconv -pbc mol -center makes molecules whole |
 | Running averages | Smoothing in XmGrace/data analysis; reduces noise while preserving trends |
 | Distance analysis | `gmx distance` computes the distance between two atoms/groups |
@@ -211,11 +211,11 @@ In XmGrace: Data → Transformations → Running Averages → select dataset →
 
 **Key concepts**:
 - PBC correction is mandatory before analysis: `gmx trjconv -pbc mol -center`; otherwise the protein may appear broken across the boundaries
-- RMSD is a degenerate metric and cannot be used alone to assess convergence; Cα RMSD of a stable protein is ~0.09±0.01 nm
-- Hydrogen bond criteria: GROMACS uses the donor-H distance (≤0.35 nm) and the donor-acceptor-H angle (≤30°), not the conventional DHA angle
+- RMSD is a degenerate metric and cannot be used alone to assess convergence; backbone RMSD of a stable ~15 kDa protein is ~0.09±0.01 nm
+- Hydrogen bond criteria: GROMACS uses the donor-acceptor distance (≤0.35 nm) and the hydrogen-donor-acceptor angle (≤30°), not the conventional DHA angle
 - With `gmx hbond`, use the MainChain+H group rather than Backbone (Backbone contains no H!)
 - Linear fitting of the MSD requires choosing a suitable region; the beginning and end are usually discarded
-- GROMOS clustering: RMSD cut-off 0.2 nm; a deterministic algorithm that picks representative structures by RMSD ranking
+- GROMOS clustering: RMSD cut-off 0.2 nm; a deterministic algorithm that repeatedly takes the structure with the most neighbors within the cut-off, with all its neighbors, as a cluster
 - PCA: covar computes the covariance and diagonalizes it; anaeig projects the trajectory onto the principal components
 
 Sources: GROMACS 2019.6 manual

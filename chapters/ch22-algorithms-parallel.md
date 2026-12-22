@@ -10,13 +10,13 @@ GROMACS achieves high performance through domain decomposition (spatial) + MPI (
 - Each MPI rank owns one domain
 - Atoms migrate between domains as they move
 - Communication: positions and forces at domain boundaries
-- Minimum: ~500 atoms per MPI rank for efficiency
+- Scaling limit: ~100 atoms/core or ~10000 atoms/GPU
 
 ### PME Parallelization
 - Real-space: domain decomposition across PP ranks
-- Reciprocal-space: slab decomposition across PME ranks
+- Reciprocal-space: 1-D (slab) or 2-D (pencil) decomposition across PME ranks
 - PP and PME ranks communicate via MPI
-- Optimal split: `gmx tune_pme -s topol.tpr`
+- Optimal split: `gmx tune_pme -mdrun 'gmx_mpi mdrun' -np <ranks> -s topol.tpr`
 
 ### MPI + OpenMP Hybrid
 - MPI for inter-node communication
@@ -47,7 +47,7 @@ GROMACS achieves high performance through domain decomposition (spatial) + MPI (
 ## Load Balancing
 - Dynamic load balancing for heterogeneous systems
 - Atoms redistributed when imbalance exceeds threshold
-- `dlb = auto` (default): enables dynamic load balancing
+- `gmx mdrun -dlb auto` (default): enables dynamic load balancing
 
 ## Communication Optimization
 - Constraints: `constraints=h-bonds` avoids constraint communication for heavy atoms
@@ -55,7 +55,7 @@ GROMACS achieves high performance through domain decomposition (spatial) + MPI (
 - Larger nstlist: fewer pair list communications
 
 ## Key Takeaways
-1. ~500 atoms/core minimum for efficient domain decomposition
+1. ~100 atoms/core is the approximate scaling limit of domain decomposition
 2. GPU-resident mode: `-nb gpu -pme gpu -bonded gpu -update gpu`
 3. `gmx tune_pme` for optimal PME rank count
 4. 1 OpenMP thread per MPI rank is typically optimal
@@ -76,12 +76,12 @@ GROMACS achieves high performance through domain decomposition (spatial) + MPI (
 | Update group | Minimum unit of partitioning, a group of atoms with dependencies (constraints/virtual sites) |
 | Coordinate communication | Moves data along the negative x,y,z directions to the neighboring domains |
 | Force communication | Force assignment in the opposite direction to the coordinate communication |
-| Dynamic load balancing (DLB) | Adjusts the volume of each cell independently, turned on automatically when the imbalance is ≥2% |
+| Dynamic load balancing (DLB) | Adjusts the volume of each cell independently, turned on automatically when the performance loss due to imbalance is ≥2% |
 | Staggered grid | The 2D/3D DD grids are staggered to achieve DLB, which requires two distance checks |
 | Load imbalance | Caused by differences in particle distribution/computation time/statistical fluctuation/communication |
 | Minimum scaling | ≥0.8 per dimension; in 3D the volume can shrink to a factor of 0.5 to compensate for an imbalance of 100% |
-| P-LINCS (Parallel LINCS) | Handles bond constraints that cross domain boundaries, communication of centers of geometry+iteration |
-| Interaction range | r_c=max(rlist,rvdW,rcoul), two-body r_mb, multi-body r_mb, constraints r_con |
+| P-LINCS (Parallel LINCS) | Handles bond constraints that cross domain boundaries, communication of the coordinates of atoms up to (lincs_order+1) bonds away+iteration |
+| Interaction range | r_c=max(rlist,rvdW,rcoul), two-body max(r_mb,r_c), multi-body r_mb, constraints r_con |
 | MPMD (Multiple Program Multiple Data) | Dedicated PME ranks calculate the long-range electrostatics separately |
 | Particle-Particle (PP) rank | Responsible for all calculations except PME |
 | PME rank | Does only the PME mesh calculation, PP:PME≈3:1 (rectangular box) or 2:1 (rhombic dodecahedron) |
@@ -93,13 +93,13 @@ GROMACS achieves high performance through domain decomposition (spatial) + MPI (
 **Key concepts**:
 1. **Domain decomposition essentials**: The triclinic unit cell is divided into 1D/2D/3D parallelepipeds. Coordinates are communicated in pulses along the negative direction, forces in the opposite direction. The eighth shell method always requires less communication than the half-shell method
 2. **Automatic DLB adjustment**: By default, DLB is turned on automatically when the performance loss due to the force calculation imbalance is ≥2%. The measurement does not include MPI communication. As of 2016.1, DLB is disabled automatically when measurement indicates that it deteriorates performance
-3. **How MPMD works**: PME requires global All-to-All communication but needs only 1/4 to 1/3 of the ranks. When the PP and PME ranks are separated, the amount of communication is reduced to ~1/16, allowing scaling to 4 times as many ranks or more
+3. **How MPMD works**: PME requires global All-to-All communication but needs only 1/4 to 1/3 of the ranks. When the PP and PME ranks are separated, the number of communication calls is reduced to ~1/16, allowing scaling to 4 times as many ranks or more
 4. **Constraint communication**: P-LINCS communicates the coordinates of atoms up to (lincs_order+1) bonds away, applies LINCS to these non-local bonds and performs iterative corrections
-5. **Minimum cell size**: L_C ≥ max(r_mb, r_con); for a rhombic dodecahedron the length along the x and y directions is √(3/2)
+5. **Minimum cell size**: L_C ≥ max(r_mb, r_con); for a rhombic dodecahedron L_C along x and y is a factor √(3/2) shorter than the box component divided by the number of cells
 
 **Key formulas**:
 - Minimum DD cell size: L_C ≥ max(r_mb, r_con)
-- Rhombic dodecahedron spacing in the xy directions: length×√(3/2)
+- Rhombic dodecahedron spacing in the xy directions: length/√(3/2)
 - Default DLB performance threshold: 2% (
   the performance loss is reported at the end of the log file)
 

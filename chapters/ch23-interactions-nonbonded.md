@@ -37,12 +37,12 @@ V_c(r) = f · q_i·q_j / (ε_r · r)
 ### Verlet Scheme (Only Option)
 - Pair list with buffer zone
 - Potential shifted to zero at cutoff
-- `rlist ≥ rcoulomb = rvdw`
-- Shift function: smooth transition to zero
+- `rlist ≥ rcoulomb ≥ rvdw` (`rcoulomb > rvdw` only with PME)
+- Potential-shift: subtracts a constant; the forces do not change
 
 ### Reaction Field
 - Continuum dielectric beyond cutoff
-- V_rf = f·q_i·q_j/(ε_r·r) · [1 + (ε_rf − ε_r)/(2ε_rf + ε_r) · r³/r_c³]
+- V_rf = f·q_i·q_j/(ε_r·r) · [1 + (ε_rf − ε_r)/(2ε_rf + ε_r) · r³/r_c³] − constant
 
 ## Long-Range Electrostatics
 
@@ -90,13 +90,13 @@ V_c(r) = f · q_i·q_j / (ε_r · r)
 | Dispersion term | −C₆/r⁶ (induced dipole) |
 | C-parameter form | V_LJ = C^(12)/r^12 − C^(6)/r^6 |
 | σ/ε form | V_LJ = 4ε[(σ/r)^12 − (σ/r)^6] |
-| Force constant | F_i = (12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij |
+| Lennard-Jones force | F_i = −(12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij |
 | Buckingham (exp-6) potential | V = A·exp(−Br) − C/r^6, more flexible repulsion but more expensive |
 | Coulomb interaction | V_c = f·q_i·q_j/(ε_r·r_ij), f=138.935458 |
 | Relative dielectric constant ε_r | Can be set in the grompp input |
 | Reaction field | Continuum with dielectric constant ε_rf beyond the cut-off r_c |
 | RF correction | V_crf= f·q_i·q_j/(ε_r·r)[1+(ε_rf−ε_r)/(2ε_rf+ε_r)·r³/r_c³]−constant |
-| Generalized RF | Includes the Debye screening length κ, corresponding to ionic strength I |
+| Generalized RF | Includes the inverse Debye screening length κ, corresponding to ionic strength I |
 | Combination rule type 1 | C^(6)_ij=√(C^(6)_ii·C^(6)_jj), C^(12)_ij=√(C^(12)_ii·C^(12)_jj) (GROMOS) |
 | Combination rule type 2 | σ_ij=½(σ_ii+σ_jj), ε_ij=√(ε_ii·ε_jj) (Lorentz-Berthelot, AMBER/CHARMM) |
 | Combination rule type 3 | σ_ij=√(σ_ii·σ_jj), ε_ij=√(ε_ii·ε_jj) (OPLS) |
@@ -123,7 +123,7 @@ V_c(r) = f · q_i·q_j / (ε_r · r)
 5. **PME parameters**: fourierspacing=0.12nm, pme-order=4 → electrostatic energies accurate to about 5×10⁻³. The energy error is usually smaller than the LJ error, so the spacing can be increased slightly
 
 **Key formulas**:
-- LJ force: F_i(r_ij) = (12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij
+- LJ force: F_i(r_ij) = −(12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij
 - Reaction-field constants: k_rf = r_c⁻³·(ε_rf−ε_r)/(2ε_rf+ε_r), c_rf = r_c⁻¹·3ε_rf/(2ε_rf+ε_r)
 - Switched force: F_s(r) = α/r^(α+1) + A(r−r₁)² + B(r−r₁)³
 - Switched potential: V_s(r) = 1/r^α − (A/3)(r−r₁)³ − (B/4)(r−r₁)⁴ − C

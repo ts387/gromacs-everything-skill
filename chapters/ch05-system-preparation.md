@@ -10,7 +10,7 @@ Proper system preparation is critical for simulation success. The key decisions 
 ## Key Concepts
 
 ### Force Field Selection
-- **AMBER family** (ff99SB, ff99SB-ILDN, ff14SB, ff19SB): Best for proteins. TIP3P water.
+- **AMBER family** (ff99SB, ff99SB-ILDN, ff14SB, ff19SB): Best for proteins. TIP3P water (OPC or OPC3 for ff19SB).
 - **CHARMM36** (charmm36, charmm36m): Best for proteins + lipids + nucleic acids. TIP3P water.
 - **GROMOS** (53a6, 54a7): United-atom, computationally lighter. SPC water.
 - **OPLS-AA/L**: Small molecules, organic solvents. TIP4P water.
@@ -35,7 +35,7 @@ Proper system preparation is critical for simulation success. The key decisions 
 ### Ion Placement
 - **Neutralize**: `-neutral` flag with genion — replace solvent with counterions
 - **Physiological**: ~0.15 M NaCl. Calculate: `gmx genion -conc 0.15`
-- **Ion naming**: Use `-pname NA -nname CL` (AMBER/CHARMM) or `-pname NA+ -nname CL-` (GROMOS/OPLS)
+- **Ion naming**: Use `-pname NA -nname CL` in all force fields (capitalized element names without sign)
 
 ## Code Examples
 ```bash
@@ -56,8 +56,8 @@ gmx genion -s ions.tpr -o solv_ions.gro -p topol.top -pname NA -nname CL -neutra
 ## Tips and Tricks
 1. Always remove crystallographic waters and unwanted ligands from PDB before pdb2gmx
 2. Use `-ignh` with pdb2gmx to ignore H atoms in PDB (they're added by the force field)
-3. Check protonation states match target pH (pdb2gmx uses pH 7 by default; use `-ph` to change)
-4. For membranes: use `-bt rectangular` or `-bt cubic`, not dodecahedron
+3. Check protonation states match target pH (pdb2gmx has no pH option; choose states with `-lys`, `-asp`, `-glu`, `-his`)
+4. For membranes: use `-bt triclinic` or `-bt cubic`, not dodecahedron
 5. Check `topol.top` after ion addition — verify correct number of molecules
 6. The `ions.mdp` file can be minimal: just needs `integrator = steep`, `nsteps = -1`, basic cutoffs
 
@@ -180,5 +180,5 @@ gmx trjconv -s md_0_10.tpr -f md_0_10.xtc -o md_0_10_noPBC.xtc -pbc mol -center
 
 ### Common Mistakes
 - **Forgetting `-r em.gro` in NVT grompp**: Without the reference, position restraints have no zero-point
-- **Not passing `-t nvt.cpt` to NPT grompp**: Velocities and coupling state are lost; you'd need `gen_vel=yes`
+- **Not passing `-t nvt.cpt` to NPT grompp**: Velocities then come only from the lower-precision .gro file, and the coupling state is lost
 - **Using `-bt dodecahedron` then wondering why the box looks triclinic**: This is normal — GROMACS uses the most efficient triclinic representation internally

@@ -28,7 +28,7 @@ GROMACS 2026.2 source code and regression tests are distributed via FTP/HTTPS fr
 | free software | LGPL license |
 | non-bonded interactions | The most time-consuming calculation in a simulation |
 | SIMD (Single Instruction Multiple Data) | Instruction-level parallelism |
-| GPU acceleration | Based on CUDA |
+| GPU acceleration | Based on CUDA or OpenCL |
 | C preprocessor (cpp) | #include mechanism of topology files |
 | endianness | Files are hardware independent |
 | lossy compression | Compressed storage of trajectory coordinates |

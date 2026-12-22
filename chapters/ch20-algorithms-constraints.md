@@ -1,7 +1,7 @@
 # Chapter 20: Algorithms — Constraints & Coupling
 
 ## Core Idea
-GROMACS provides multiple thermostat and barostat options for different simulation phases, plus three constraint algorithms (LINCS, SHAKE, SETTLE) for bond length constraints. The key principle: use V-rescale + Parrinello-Rahman for production, Berendsen for fast initial relaxation.
+GROMACS provides multiple thermostat and barostat options for different simulation phases, plus three constraint algorithms (LINCS, SHAKE, SETTLE) for bond length constraints. The key principle: use V-rescale + Parrinello-Rahman for production, C-rescale for fast initial box relaxation.
 
 ## Temperature Coupling
 
@@ -21,7 +21,7 @@ GROMACS provides multiple thermostat and barostat options for different simulati
 - **How**: Extended system with thermal reservoir, oscillatory relaxation
 - **When**: Production with velocity Verlet integrator
 - **Why**: Correct ensemble; can oscillate with poor settings
-- **nh-chain-length**: 10 (default), longer chain = better but more expensive
+- **nh-chain-length**: 10 (default, for velocity Verlet; `integrator=md` supports only 1), longer chain = better but more expensive
 
 ### Andersen
 - **How**: Stochastic velocity reassignment at random times
@@ -36,7 +36,7 @@ GROMACS provides multiple thermostat and barostat options for different simulati
 
 ### Berendsen Barostat
 - **How**: Coordinates and box vectors scaled toward target pressure
-- **When**: Fast initial box relaxation
+- **When**: Only to reproduce previous runs; use C-rescale for fast box relaxation
 - **Why not production**: Does NOT produce correct NPT ensemble
 - **tau_p**: 2 ps typical
 - **compressibility**: 4.5e-5 bar⁻¹ (water)
@@ -50,7 +50,7 @@ GROMACS provides multiple thermostat and barostat options for different simulati
 
 ### MTTK (Martyna-Tuckerman-Tobias-Klein)
 - **How**: Fully correct integration of NPT equations
-- **When**: When fully correct NPT ensemble is critical
+- **When**: Only with `md-vv` or `md-vv-avek`, isotropic scaling and no constraints; deprecated
 
 ## Constraint Algorithms
 
@@ -77,7 +77,7 @@ GROMACS provides multiple thermostat and barostat options for different simulati
 
 ## Key Takeaways
 1. V-rescale for thermostat, Parrinello-Rahman for barostat in production
-2. Berendsen methods are for equilibration only — wrong ensemble
+2. Berendsen methods give the wrong ensemble; use C-rescale instead of the Berendsen barostat, also for equilibration
 3. LINCS is the default and recommended constraint algorithm
 4. SETTLE is automatic for rigid water — no configuration needed
 5. SD integrator with tau_t=2 ps is a good Langevin thermostat
@@ -107,7 +107,7 @@ GROMACS provides multiple thermostat and barostat options for different simulati
 | MTTK (Martyna-Tuckerman-Tobias-Klein) pressure control | NPT method exclusive to velocity Verlet; since 5.1 only for systems without constraints |
 | Constraint algorithms | LINCS (default), SHAKE, SETTLE |
 | SHAKE | Iterative Lagrange multipliers, converges to a relative tolerance, parallelizes poorly |
-| SETTLE | Analytical solution for rigid water molecules, involved in more than 80% of simulation systems |
+| SETTLE | Analytical solution for rigid water molecules, which often make up more than 80% of the simulation system |
 | RATTLE | Second constraint step for velocity Verlet, removes the velocity component parallel to the bond vector |
 | LINCS | Non-iterative two-step method, inverts the matrix by a power expansion, faster and more stable than SHAKE |
 | P-LINCS | Parallel version of LINCS, handles bond constraints that cross cell boundaries |
@@ -133,7 +133,7 @@ GROMACS provides multiple thermostat and barostat options for different simulati
 **Key formulas**:
 - Berendsen scaling: λ = [1 + n_TC·Δt/τ_T·(T₀/T−1)]^½ (limited to the range 0.8≤λ≤1.25)
 - Nosé-Hoover equation of motion: d²r_i/dt² = F_i/m_i − (p_ξ/Q)·dr_i/dt
-- SD update: α = 1−e^(−γΔt), Δv = −α·v' + √(k_B T(1−α²)/m)·noise
+- SD update: α = 1−e^(−γΔt), Δv = −α·v' + √(k_B T·α(2−α)/m)·noise
 - Steepest descent: r_{n+1}=r_n + F_n·h_n/max(|F_n|), V↓→h×1.2, V↑→h×0.2
 - Hessian diagonalization: R^T·M^(−½)·H·M^(−½)·R = diag(λ_1,...,λ_3N), λ_i=(2πω_i)²
 

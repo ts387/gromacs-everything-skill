@@ -28,7 +28,7 @@ GROMACS has specific terminology for its components, algorithms, and file format
 - **Production**: Data collection phase after equilibration
 
 ### Force Field Terms
-- **Atom type**: Numeric code mapping chemical environment to parameters
+- **Atom type**: Name that maps chemical environment to parameters
 - **Combination rule**: Method to compute pair parameters from pure atom types
 - **Non-bonded**: Interactions between atoms not connected by bonds (LJ + Coulomb)
 - **Bonded**: Interactions defined by topology (bonds, angles, dihedrals)
@@ -68,8 +68,8 @@ GROMACS has specific terminology for its components, algorithms, and file format
 |------|-------|
 | periodic boundary conditions (PBC) | Eliminate surface effects |
 | pressure | A fluctuating property |
-| thermostat | Keeps the temperature constant |
-| barostat | Keeps the pressure constant |
+| thermostat | Keeps the average temperature correct, with fluctuations of the correct size |
+| barostat | Keeps the average pressure at the reference value; the instantaneous pressure fluctuates |
 | energy conservation | NVE ensemble |
 | average structure | Average over a trajectory |
 | system blow-up | Simulation crashes |
@@ -78,7 +78,7 @@ GROMACS has specific terminology for its components, algorithms, and file format
 | restraints | Restrict displacements |
 | environment variables | Control run-time behavior |
 | floating-point arithmetic | Limited precision |
-| particle type | Atom type/charge group |
+| particle type | Atom, shell or virtual site |
 | moleculetype | Definition in the topology |
 | center of mass (COM) | Weighted-average position |
 | default groups | System, Protein, Water, etc. |

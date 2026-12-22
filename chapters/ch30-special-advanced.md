@@ -7,22 +7,22 @@ GROMACS supports advanced simulation methods beyond classical MD: QM/MM (CP2K, M
 
 ### CP2K Interface
 - GROMACS handles MM, CP2K handles QM
-- QM atoms selected via `QMMM-grps` in index file
+- QM atoms selected via `qmmm-cp2k-qmgroup` (an index group)
 - Link atoms cap broken QM/MM bonds
-- Communication via socket-based interface
-- Requires CP2K compiled with GROMACS interface
+- CP2K is linked into GROMACS as a library (libcp2k)
+- Requires GROMACS built with `-DGMX_CP2K=ON` against CP2K 8.1 or later
 
 ### MiMiC QM/MM
 - Alternative QM/MM framework
-- CPMD (or other QM code) does integration
+- CPMD does the integration
 - `integrator = mimic` in .mdp
-- More flexible QM code selection
-- Experimental feature in 2026.2
+- Loose coupling: GROMACS and CPMD run as separate executables
+- Needs a double-precision GROMACS build with MPI and `-DGMX_MIMIC=ON`
 
 ## Collective Variable Modules
 
 ### PLUMED
-- External library patching via PLUMED plugin
+- PLUMED kernel loaded at run time through the `PLUMED_KERNEL` variable, no patching needed
 - Extensive CV library + enhanced sampling (metadynamics, OPES, VES)
 - PLUMED input file: `plumed.dat`
 - Use: `gmx mdrun -plumed plumed.dat`
@@ -37,29 +37,29 @@ GROMACS supports advanced simulation methods beyond classical MD: QM/MM (CP2K, M
 - Machine-learned force fields replacing classical potentials
 - QM-quality accuracy at near-classical cost
 - GROMACS interface to external NNP libraries
-- Experimental feature — validate carefully
+- Validation pending in 2026.2 — validate carefully
 
 ## Fast Multipole Method (FMM)
 - Alternative to PME for long-range electrostatics
 - O(N) scaling (vs O(N log N) for PME)
 - Better for very large systems (>1M atoms)
-- Experimental feature in 2026.2
+- Validation pending in 2026.2; needs a build with `-DGMX_USE_EXT_FMM`
 
 ## Additional Methods
 
 ### Removing Fastest Degrees of Freedom
 - Virtual sites for hydrogen atoms
-- Eliminates C-H, O-H bond vibrations
+- Eliminates bond-angle vibrations of hydrogen atoms
 - Enables 4-5 fs timestep
 
 ### Viscosity Calculation
-- Einstein relation from pressure tensor autocorrelation
+- Einstein relation from the time integral of off-diagonal pressure tensor elements
 - Non-equilibrium: cosine acceleration method
 - `gmx energy` extracts pressure tensor components
 
 ### Shear Simulations
-- Lees-Edwards boundary conditions
-- Cos(x) acceleration for shear flow
+- Deforming the triclinic unit cell with the `deform` option
+- Cosine acceleration profile along z (`cos-acceleration`) for shear flow
 - Used for rheology, non-Newtonian fluids
 
 ### Tabulated Interaction Functions
@@ -74,7 +74,7 @@ GROMACS supports advanced simulation methods beyond classical MD: QM/MM (CP2K, M
 
 ### Membrane Embedding
 - Automated insertion of proteins into membranes
-- `gmx membed` tool
+- `gmx mdrun -membed`
 - Minimizes unfavorable contacts
 
 ### 3D Density Forces
@@ -84,7 +84,7 @@ GROMACS supports advanced simulation methods beyond classical MD: QM/MM (CP2K, M
 ## Key Takeaways
 1. QM/MM with CP2K is the standard for reactive simulations
 2. PLUMED provides the most extensive enhanced sampling CV library
-3. Neural network potentials are experimental — validate thoroughly
+3. Neural network potentials have the status "validation pending" — validate thoroughly
 4. FMM may replace PME for million-atom systems
 5. Interactive MD is useful for exploration and education
 
@@ -113,7 +113,7 @@ GROMACS supports advanced simulation methods beyond classical MD: QM/MM (CP2K, M
 | Parallel motion potential | Removes the force component parallel to the rotation axis |
 | Radial motion potential | Removes/reduces the radial force component |
 | Rotation group angle θ_av | Fixed axis: distance-weighted mean of the angular deviations |
-| Torque τ | Torque from the rotation potential, N·m |
+| Torque τ | Torque from the rotation potential, kJ/mol |
 | Cubic spline interpolation | Vs(x)=A0+A1ε+A2ε²+A3ε³, h=x_{i+1}-x_i |
 | Shear viscosity (equilibrium) | Einstein relation: η=(V/2kBT)lim d/dt ⟨(∫Pxz)²⟩ |
 | Shear viscosity (non-equilibrium) | Cosine acceleration profile: ax(z)=Acos(2πz/lz) |
@@ -126,7 +126,7 @@ GROMACS supports advanced simulation methods beyond classical MD: QM/MM (CP2K, M
 **Key concepts**:
 - CompEL: double-membrane system, the imbalance Δq establishes ΔU; controls the reference values of the ion counts, detects channel flux and conductance
 - Electric field types: static (σ=0,ω=0), oscillating (σ=0), pulsed oscillating (σ>0)
-- Enforced rotation has a wide range of potential types: isotropic/parallel motion/radial motion/radial motion 2, each with fixed-axis and flexible-axis variants
+- Enforced rotation has a wide range of potential types: isotropic/parallel motion/radial motion/radial motion 2, each with a pivot-free variant, plus the flexible-axis types flex, flex-t, flex2 and flex2-t
 - Flexible axis: Gaussian-weighted sum over slabs (σ=0.7Δx, sum stays ≈1), the slab midplanes can be attached to the center of mass (tolerant to translation)
 - Non-equilibrium viscosity: cosine acceleration method, shear rate sh_max=Aρlz/(2πη); make sure the system does not deviate too far from equilibrium
 - Virtual site construction: hydroxyl groups use a constraint to fix the bond angle; amine groups use dummy masses to retain the rotational degree of freedom; aromatic rings use 3 constrained atoms

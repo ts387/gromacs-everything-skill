@@ -6,7 +6,7 @@ GROMACS implements the single sum virial for pressure calculation and various co
 ## Single Sum Virial
 - Pressure calculated from virial tensor: P = (2/V)(E_kin − Ξ)
 - Single sum virial: Ξ = −½ Σ_i<j r_ij ⊗ F_ij
-- Avoids double force calculation
+- Takes the virial calculation out of the inner force loop
 - Consistent with PME electrostatic forces
 
 ## Key Optimizations
@@ -23,15 +23,15 @@ GROMACS implements the single sum virial for pressure calculation and various co
 2. Compute short-range non-bonded forces (LJ + direct Coulomb)
 3. PME: spread charges to grid → FFT → solve Poisson → inverse FFT → interpolate forces
 4. Compute bonded forces
-5. Apply constraints (LINCS/SHAKE/SETTLE)
-6. Update positions and velocities (integrator)
+5. Update velocities and positions (integrator)
+6. Apply constraints (LINCS/SHAKE/SETTLE) to the new positions and correct the velocities
 7. Apply temperature/pressure coupling
 8. Write output if at output interval
 
 ## Key Takeaways
 1. Single sum virial is the standard pressure calculation method
 2. SIMD acceleration is critical for CPU performance
-3. Neighbor list buffering amortizes O(N²) pair search cost
+3. Neighbor list buffering amortizes the pair search cost
 4. PME is the computational bottleneck for large systems
 
 ## Connects To
@@ -59,7 +59,7 @@ GROMACS implements the single sum virial for pressure calculation and various co
 | Conjugate Gradient | Uses gradient information from previous steps to speed up convergence |
 | L-BFGS | Quasi-Newton minimization method |
 | SIMD | C intrinsics are compiled to SIMD machine instructions |
-| GPU Acceleration | Based on CUDA/OpenCL/SYCL/HIP |
+| GPU Acceleration | Based on CUDA/OpenCL |
 | Mixed Precision | State vectors in single precision, critical variables in double precision |
 | Double Precision | All variables in double precision; 20%-100% slower than mixed precision |
 | Free Software | LGPL 2.1 license |
@@ -67,9 +67,9 @@ GROMACS implements the single sum virial for pressure calculation and various co
 | Free Energy Calculation | Phase equilibria, binding constants, solubilities |
 | Ensemble Average | Macroscopic property = ensemble average |
 | Monte Carlo Simulation | Unlike MD, does not compute forces |
-| Single Sum Virial | Avoids double force calculation |
-| Neighbor List | Amortizes the O(N^2) pair search cost |
+| Single Sum Virial | Takes the virial calculation out of the inner force loop |
+| Neighbor List | Amortizes the pair search cost |
 | Domain Decomposition | Spatial parallelization scheme |
-| Multiple Time Stepping (MTS) | PME is evaluated less frequently than the direct-space forces |
+| Multiple Time Stepping (MTS) | Not implemented in 2019.6 (added in a later version) |
 
 Sources: GROMACS 2019.6 manual (Chapter 5 Reference manual, §5.1-5.3)

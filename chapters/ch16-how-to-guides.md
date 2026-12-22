@@ -18,8 +18,8 @@ Step-by-step guides for common advanced tasks: parameterizing novel molecules, s
 ## Membrane Simulations
 1. Use CHARMM36 force field (best lipid parameters)
 2. Align protein to membrane normal with editconf
-3. Use `gmx membed` or INSert membrane with `gmx insert-molecules`
-4. Semisotropic pressure coupling (`pcoupltype = semiisotropic`)
+3. Embed the protein in a pre-formed bilayer with `gmx mdrun -membed`
+4. Semiisotropic pressure coupling (`pcoupltype = semiisotropic`)
 5. Longer equilibration (100+ ns) for proper lipid packing
 6. Check area per lipid and thickness during equilibration
 
@@ -33,17 +33,17 @@ gmx solvate -cp box.gro -cs spc216.gro -o solv.gro -p topol.top
 ```bash
 # Create solvent box first
 gmx insert-molecules -ci solvent.pdb -nmol 1000 -box 5 5 5 -o solvent_box.gro
-# Then solvate as usual
+# Equilibrate this box, then solvate as usual
 gmx solvate -cp box.gro -cs solvent_box.gro -o solv.gro -p topol.top
 ```
 
 ## Mixed Solvent
 1. Create topology entries for each solvent species
 2. Specify numbers of each molecule in .top
-3. Use `gmx solvate` multiple times with different `-cs` files
+3. Add the co-solvent with `gmx insert-molecules -ci -nmol`, then fill the rest with `gmx solvate`
 
 ## Disulfide Bonds
-- Use `gmx pdb2gmx -ss` to auto-detect from CYS SG distances
+- `gmx pdb2gmx` detects them from CYS SG distances with `specbond.dat`; `-ss` selects them interactively
 - Or manually specify in `specbond.dat`
 
 ## PMF Calculations
@@ -53,7 +53,7 @@ gmx solvate -cp box.gro -cs solvent_box.gro -o solv.gro -p topol.top
 
 ## Key Takeaways
 1. CHARMM36 is the recommended force field for membrane simulations
-2. Semisotropic pressure coupling is required for membranes
+2. Semiisotropic pressure coupling is required for membranes
 3. External tools (ACPYPE, CGenFF) are needed for novel molecule parameters
 4. AWH is the easiest method for 1D PMF calculations
 
@@ -72,7 +72,7 @@ gmx solvate -cp box.gro -cs solvent_box.gro -o solv.gro -p topol.top
 | water solvation | gmx solvate |
 | non-water solvent | Build your own solvent box |
 | mixed solvent | Several kinds of solvent molecules |
-| disulfide bonds | Detected automatically with -ss |
+| disulfide bonds | Detected automatically with specbond.dat; -ss selects them interactively |
 | membrane simulations | CHARMM36 recommended |
 | semi-isotropic | pcoupltype option |
 | order parameter | Orientation of the carbon chain tails |
@@ -149,11 +149,11 @@ For liquid-liquid interfaces (e.g., water/cyclohexane):
 
 1. Build each phase separately (homogeneous solvent boxes)
 2. Combine with `editconf -translate` or manual coordinate concatenation
-3. Use `gmx insert-molecules` (not `solvate`) for non-aqueous solvents
+3. Use `gmx insert-molecules` to build a box of a non-aqueous solvent; `gmx solvate -cs` needs a pre-equilibrated box
 4. Gentle EM at the interface (steep, small `emstep`)
 5. Semi-isotropic pressure coupling during equilibration
 
 `gmx insert-molecules -f system.gro -ci solvent.gro -nmol 500 -try 50 -radius 0.12`
 - `-try`: attempts per molecule (increase if placement fails in crowded box)
-- `-radius`: vdW clash detection threshold
+- `-radius`: vdW radius (nm) for atoms not found in `vdwradii.dat`
 

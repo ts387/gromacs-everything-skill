@@ -10,9 +10,9 @@
 5. `gmx genion -s ions.tpr -o solv_ions.gro -p topol.top -pname NA -nname CL -neutral` — Add ions
 6. `gmx grompp -f em.mdp -c solv_ions.gro -p topol.top -o em.tpr` — Energy minimization input
 7. `gmx mdrun -v -deffnm em` — Run EM
-8. `gmx grompp -f nvt.mdp -c em.gro -p topol.top -o nvt.tpr` — NVT equilibration
+8. `gmx grompp -f nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr` — NVT equilibration
 9. `gmx mdrun -v -deffnm nvt` — Run NVT
-10. `gmx grompp -f npt.mdp -c nvt.gro -p topol.top -o npt.tpr` — NPT equilibration
+10. `gmx grompp -f npt.mdp -c nvt.gro -r nvt.gro -p topol.top -o npt.tpr` — NPT equilibration
 11. `gmx mdrun -v -deffnm npt` — Run NPT
 12. `gmx grompp -f md.mdp -c npt.gro -p topol.top -o md.tpr` — Production
 13. `gmx mdrun -v -deffnm md` — Run production
@@ -58,10 +58,10 @@
 **How**:
 | Barostat | When | tau-p | compressibility |
 |---|---|---|---|
-| Berendsen | Fast box equilibration | 2.0 ps | 4.5e-5 bar⁻¹ |
+| C-rescale | Fast box equilibration | 2.0 ps | 4.5e-5 bar⁻¹ |
 | Parrinello-Rahman | Production NPT | 5.0 ps | 4.5e-5 bar⁻¹ |
 
-**Why it works**: PR barostat requires stable box first. Always couple semisotropically for membranes (xy separate from z).
+**Why it works**: PR barostat requires stable box first. Always couple semiisotropically for membranes (xy separate from z).
 
 ## Constraint Algorithms
 **When to use**: Constraining bond lengths for larger timestep
@@ -72,7 +72,7 @@
 | SHAKE | Special cases | Slower | Iterative, not well parallelized |
 | SETTLE | 3-atom water only | Fastest (analytical) | Auto-applied for rigid water |
 
-**Decision**: Use `constraints=h-bonds` with 2 fs dt. Use `constraints=all-bonds` for >2 fs dt or virtual sites.
+**Decision**: Use `constraints=h-bonds` with 2 fs dt, or with 4 fs dt and `mass-repartition-factor=3`. Use `constraints=all-bonds` for virtual sites.
 
 ## PME Parameter Tuning
 **When to use**: Setting electrostatic parameters
@@ -87,16 +87,16 @@
 ## Performance Optimization
 **When to use**: Slow simulation
 **How**:
-1. Use single precision unless you need double
+1. Use mixed precision (the default) unless you need double
 2. Use newest compiler (GCC recommended)
 3. Enable GPU: `-DGMX_GPU=CUDA` (NVIDIA), `HIP` (AMD), `SYCL` (Intel)
 4. Use `constraints=h-bonds` (not all-bonds) for GPU-resident mode
 5. Rhombic dodecahedron box for spherical solutes
 6. Enable MTS for PME-heavy systems
-7. Tune PME ranks: `gmx tune_pme -s topol.tpr`
+7. Tune PME ranks: `gmx tune_pme -mdrun 'gmx_mpi mdrun' -np <ranks> -s topol.tpr`
 8. For multi-GPU: assign separate PP and PME ranks
 
-**Threshold**: ~500 atoms/core minimum for efficient parallelization.
+**Threshold**: the scaling limit is ~100 atoms/core or ~10000 atoms/GPU.
 
 ## Free Energy Calculation
 **When to use**: Computing binding free energies, solvation free energies
@@ -104,10 +104,10 @@
 1. Set `free-energy = yes` in .mdp
 2. Define `couple-moltype`, `couple-lambda0/1` for which molecule couples
 3. Choose `couple-intramol` for internal interactions
-4. Set lambda schedule: `calc-lambda-neighbors = 1`, `nstdhdl = 10`
+4. Set the foreign lambda output: `calc-lambda-neighbors = 1`, `nstdhdl = 10`
 5. Use soft-core potentials: `sc-alpha = 0.5`, `sc-power = 1`, `sc-sigma = 0.3`
-6. Run multiple lambda windows: `init-lambda = 0.0`, `delta-lambda = 0.05`
-7. Analyze with `gmx bar` for MBAR free energy
+6. Run multiple lambda windows: one `init-lambda-state` (0, 1, 2, ...) per window, with `coul-lambdas` and `vdw-lambdas`
+7. Analyze with `gmx bar` for the BAR free energy (MBAR needs external tools such as pymbar)
 **Trade-offs**: 20+ lambda windows needed for convergence. BAR/MBAR more efficient than TI.
 
 ## Enhanced Sampling Decision Tree
@@ -115,8 +115,8 @@
 |---|---|---|
 | Umbrella sampling | Along 1-2 reaction coordinates | `pull = yes`, define pull groups |
 | AWH | Automatic adaptive sampling | `awh = yes`, define coordinate |
-| Replica exchange | Temperature/Hamiltonian | `replica-exchange = yes` |
-| Expanded ensemble | Multiple lambda states | `expanded-ensemble = yes` |
+| Replica exchange | Temperature/Hamiltonian | `gmx_mpi mdrun -multidir ... -replex n` |
+| Expanded ensemble | Multiple lambda states | `free-energy = expanded` |
 | Metadynamics (PLUMED) | Complex CV space | PLUMED input file |
 | Colvars | Standard CV library | Colvars config file |
 
@@ -130,7 +130,7 @@
 5. Ions: neutralize system + physiological concentration (~0.15 M NaCl)
 6. EM: `emtol = 1000 kJ/mol/nm` (loose) then `10.0 kJ/mol/nm` (tight)
 7. NVT: 100 ps, `tcoupl = v-rescale`, `ref-t = 300K`
-8. NPT: 100-500 ps, `pcoupl = Parrinello-Rahman`, check density stabilizes
+8. NPT: 100-500 ps, `pcoupl = C-rescale`, check density stabilizes
 9. Production: remove position restraints, use appropriate thermostat
 
 ## Common Error Diagnosis
@@ -139,7 +139,7 @@
 | LINCS warnings | Bad geometry, too large timestep | Reduce dt, check starting structure |
 | PME load imbalance | Wrong PME rank count | `gmx tune_pme` |
 | "System has non-zero total charge" | Missing ions | Add counterions with `gmx genion -neutral` |
-| "Atom ... not found in ..." | Wrong topology | Check force field directory, `GMXLIB` env var |
+| "Atom ... not found in ..." | Atom names do not match the force field's `.rtp` entry | Rename the atoms in the coordinate file |
 | Temperature coupling groups | Wrong tc-grps | Use `tc-grps = Protein Water_and_ions` |
 
 ---
@@ -180,7 +180,7 @@
 **When to use**: Computing the vdW contribution to solvation free energy
 **How**:
 1. Prepare system with molecule to be decoupled
-2. Set `free-energy=yes`, `couple-moltype`, `couple-lambda0=vdw-q`, `couple-lambda1=none`
+2. Set `free-energy=yes`, `couple-moltype`, `couple-lambda0=vdw`, `couple-lambda1=none`
 3. Define 20+ lambda windows (vdw-lambdas = 0.00 0.05 ... 1.00)
 4. Set soft-core: sc-alpha=0.5, sc-power=1, sc-sigma=0.3
 5. For each lambda: EM → NVT → NPT → Production MD
@@ -191,9 +191,9 @@
 ### Free Energy: Hydration (Two-Stage Decoupling)
 **When to use**: Computing complete ΔG_hydr (Coulomb + vdW)
 **How**:
-1. Stage 1 — Coulomb discharge: `couple-lambda0=q`, keep vdW on, 20+ windows
+1. Stage 1 — Coulomb discharge: `couple-lambda0=vdw-q`, `couple-lambda1=vdw` (keeps vdW on), 20+ windows
 2. Stage 2 — vdW decoupling: charges already zero, 20+ windows
-3. ΔG_hydr = ΔG_coulomb + ΔG_vdW
+3. ΔG_hydr = −(ΔG_coulomb + ΔG_vdW), because both stages remove the interactions
 4. Each window starts from previous window's equilibrated output
 **Trade-offs**: Order is mandatory (charge first, vdW second). Reversing causes simulation blow-up. 42 total simulation sets for complete calculation.
 
@@ -205,18 +205,18 @@
 3. Umbrella windows: `pull-coord1-rate=0.0`, `pull-coord1-k=1000` (fixed restraint per window)
 4. Run 5–20 ns production per window
 5. WHAM analysis: `gmx wham` reconstructs unbiased PMF
-6. ΔG_bind = PMF_plateau − PMF_minimum
+6. ΔG_bind = PMF_minimum − PMF_plateau
 **Trade-offs**: Window spacing must allow histogram overlap. Force constant trades localization vs. sampling width.
 
 ### Virtual Site Construction (Manual Topology)
-**When to use**: Enabling dt ≥ 4 fs by eliminating high-frequency bond vibrations
+**When to use**: Enabling dt ≥ 4 fs by eliminating bond-angle vibrations of hydrogen atoms
 **How**:
 1. Define real atoms (parent atoms) in topology
-2. Construct virtual sites via function types (2=linear, 3=planar, 4=tetrahedral)
+2. Construct virtual sites via `[ virtual_sites2 ]` (linear), `[ virtual_sites3 ]` (planar or out of plane) or `[ virtual_sites4 ]` (tetrahedral)
 3. Transfer mass from vsites to parent atoms
 4. Set `constraints=all-bonds` in .mdp
 5. Use dt = 0.004 or 0.005 ps
-**Trade-offs**: HMR (mass repartitioning) is simpler but only reaches 4 fs. Virtual sites reach 5 fs but require manual topology editing.
+**Trade-offs**: HMR (mass repartitioning) is simpler but only reaches 4 fs. Virtual sites reach 5 fs but need `pdb2gmx -vsite hydrogens` or manual topology editing.
 
 ---
 
@@ -229,7 +229,7 @@ _Sources: GROMACS 2019.6 manual_
 **How**:
 1. Prepare the system: define the molecule type to be decoupled (couple-moltype)
 2. Set `free-energy = yes` in the .mdp
-3. Define the lambda schedule: `couple-lambda0 = vdw-q`, `couple-lambda1 = none`
+3. Define the end states: `couple-lambda0 = vdw-q`, `couple-lambda1 = none`
 4. Two-stage decoupling: discharge first (Coulomb→0), then decouple vdW (LJ→0)
 5. Use soft-core potentials: `sc-alpha = 0.5`, `sc-power = 1`, `sc-sigma = 0.3`
 6. For each lambda window: EM → NVT → NPT → production MD
@@ -246,7 +246,7 @@ _Sources: GROMACS 2019.6 manual_
 3. Umbrella windows: `pull-coord1-rate = 0.0`, `pull-coord1-k = 1000` (fixed position in each window)
 4. Run 5-20 ns of production MD per window
 5. WHAM analysis: `gmx wham` reconstructs the unbiased PMF
-6. ΔG_bind = PMF plateau value - PMF minimum
+6. ΔG_bind = PMF minimum - PMF plateau value
 **Trade-offs**: The window spacing must give overlapping histograms. The force constant trades localization accuracy against sampling width
 **Key parameters**: pulling simulation, umbrella sampling, potential of mean force (PMF), weighted histogram analysis (WHAM), reaction coordinate
 
@@ -265,7 +265,7 @@ _Sources: GROMACS 2019.6 manual_
 10. Equilibrate with semi-isotropic pressure coupling (`pcoupltype = semiisotropic`)
 **membed method** (ProtSqueeze technique): shrink the protein in the xy plane → delete overlapping lipids → gradually restore the protein atoms → at the same time run normal dynamics on the rest of the system
 **Trade-offs**: InflateGRO is no longer recommended for CHARMM36 systems; use CHARMM-GUI instead. The manual approach teaches force field internals
-**Key parameters**: membrane protein embedding (memed), semi-isotropic pressure coupling, area per lipid (~62-64 Å² for DPPC), lipid bilayer, Berger lipids
+**Key parameters**: membrane protein embedding (membed), semi-isotropic pressure coupling, area per lipid (~62-64 Å² for DPPC), lipid bilayer, Berger lipids
 
 ### Ligand Parametrization Workflow (2019.6 manual)
 **When to use**: Simulating a protein with a non-standard small-molecule ligand (ch08)

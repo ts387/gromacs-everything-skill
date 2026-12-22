@@ -10,7 +10,7 @@ The pull code applies external forces to defined groups, enabling umbrella sampl
 - Lambda schedule: `init-lambda` + `delta-lambda` or explicit `init-lambda-state`
 - `calc-lambda-neighbors = 1` for BAR analysis
 - `nstdhdl = 10` for dH/dλ output frequency
-- Separate VdW and Coulomb coupling: `couple-lambda0 = vdw-q`, `couple-lambda1 = none`
+- Separate VdW and Coulomb coupling: `couple-lambda0 = vdw-q`, `couple-lambda1 = none`, with separate `coul-lambdas` and `vdw-lambdas`
 
 ## Potential of Mean Force
 
@@ -18,11 +18,12 @@ The pull code applies external forces to defined groups, enabling umbrella sampl
 ```ini
 pull                    = yes
 pull-ncoords            = 1
-pull-ngroups            = 1
+pull-ngroups            = 2
 pull-group1-name        = Chain_A
 pull-group2-name        = Chain_B
-pull-coord1-type        = umbrella      ; or constant-force, constant-rate
+pull-coord1-type        = umbrella      ; or constraint, constant-force
 pull-coord1-geometry    = distance      ; direction, direction-periodic, cylinder
+pull-coord1-groups      = 1 2
 pull-coord1-dim         = N N Y
 pull-coord1-rate        = 0.0
 pull-coord1-k           = 1000          ; force constant (kJ/mol/nm²)
@@ -35,19 +36,19 @@ pull-coord1-start       = yes
 | `umbrella` | Harmonic restraint along coordinate | `pull-coord1-k` |
 | `constraint` | Fixed distance (SHAKE-like) | No force constant needed |
 | `constant-force` | Constant pulling force | `pull-coord1-k` as force magnitude |
-| `flat-bottom` | Harmonic only outside range | `pull-coord1-tol` |
-| `flat-bottom-high` | Harmonic only above range | Upper wall restraint |
+| `flat-bottom` | Harmonic only above `pull-coord1-init` | `pull-coord1-init`, `pull-coord1-k` |
+| `flat-bottom-high` | Harmonic only below `pull-coord1-init` | Lower wall restraint |
 
 ### Pull Geometries
 | Geometry | Description |
 |---|---|
 | `distance` | Center-of-mass distance |
 | `direction` | Projection onto a vector |
-| `direction-periodic` | Direction with periodic component |
-| `cylinder` | Radial distance from axis |
+| `direction-periodic` | As `direction`, but without periodic box corrections, for distances over half the box |
+| `cylinder` | Along a vector, relative to a local cylindrical part of the reference group |
 | `angle` | Angle between groups |
 | `dihedral` | Dihedral angle |
-| `position` | Absolute position |
+| `direction-relative` | Along the vector between a third and a fourth pull group |
 
 ## Non-Equilibrium Pulling
 - Constant velocity: `pull-coord1-rate > 0`
@@ -59,12 +60,13 @@ pull-coord1-start       = yes
 ```bash
 # Generate umbrella windows
 for i in $(seq 0 0.1 3.0); do
-    # Set pull-coord1-init = $i in each window
-    gmx grompp -f umbrella.mdp -c npt.gro -p topol.top -o window_${i}.tpr
+    # Set pull-coord1-init = $i and pull-coord1-start = no in each window
+    mkdir -p window_${i}
+    gmx grompp -f umbrella.mdp -c npt.gro -p topol.top -n index.ndx -o window_${i}/topol.tpr
 done
 
 # Run all windows
-gmx mdrun -multidir window_*
+mpirun -np 31 gmx_mpi mdrun -multidir window_*
 
 # Analyze with WHAM
 gmx wham -it tpr_files.dat -if pullf_files.dat -o profile.xvg -hist histo.xvg
@@ -96,6 +98,7 @@ pull-group2-name        = Chain_B      ; immobile reference
 pull-coord1-type        = umbrella
 pull-coord1-geometry    = distance
 pull-coord1-groups      = 1 2
+pull-coord1-start       = yes          ; reference starts at the initial COM distance
 pull-coord1-rate        = 0.01         ; nm/ps — SLOW for near-equilibrium
 pull-coord1-k           = 1000         ; kJ/mol/nm²
 ```
@@ -125,13 +128,13 @@ pull-coord1-k           = 1000
 gmx wham -it tpr-files.dat -if pullf-files.dat -o profile.xvg -hist histo.xvg
 ```
 - **Check histogram overlap before WHAM**: visualize position distributions from each window
-- Gaps = windows too far apart or force constant too weak → WHAM fails
-- ΔG_bind = PMF_plateau − PMF_minimum
+- Gaps = windows too far apart or force constant too strong → WHAM fails
+- ΔG_bind = PMF_minimum − PMF_plateau
 
 ### Common Pitfalls
 | Issue | Cause | Fix |
 |---|---|---|
-| WHAM fails to converge | No histogram overlap | Decrease window spacing or increase k |
+| WHAM fails to converge | No histogram overlap | Decrease window spacing or decrease k |
 | PMF not smooth | Insufficient sampling | Longer production per window (> 10 ns) |
 | Unphysical PMF shape | Pull rate too high in Step 1 | Reduce `pull-coord1-rate` to ≤ 0.005 |
 | Reference drifts | Chain_B too small | Apply position restraints to reference group |
@@ -154,11 +157,11 @@ gmx wham -it tpr-files.dat -if pullf-files.dat -o profile.xvg -hist histo.xvg
 | constant-force pulling | Pulling with a constant force |
 | flat-bottom pulling | No force within the interval |
 | pull geometry | distance/direction/cylinder/angle/dihedral |
-| direction-relative | Geometry for direction pulling relative to a reference group |
+| direction-relative | As direction, but the pull vector points from the COM of a third to the COM of a fourth pull group |
 | cylinder geometry | Suitable for lipid bilayer PMFs |
 | cosine weighting | Cosine weighting profile, defines the reference position in periodic systems |
 | WHAM analysis | Weighted histogram analysis method |
 
-**Key concepts**: Free energy calculations in GROMACS are implemented through λ vector coupling. Since version 4.6, the Coulomb, van der Waals, bonded, restraint, and mass components can be adjusted independently, which allows gradual free energy paths where the Coulomb terms are turned off first and the van der Waals terms afterwards. There are several methods for calculating a PMF: the pull code (between the centers of mass of molecules/groups of molecules), AWH (adaptive biasing), and the free energy code combined with harmonic bonds/constraints. The Jarzynski relation can be used to calculate equilibrium free energy changes from the work of non-equilibrium pulling. The pull code supports several geometry types, of which the cylinder geometry is particularly suitable for lipid bilayer PMFs. Note the correction for the entropic effect: halving the distance contributes about 3.5 kJ/mol at 300 K. Strictly speaking, constraint pulling only applies to whole molecules/groups that contain no constraints, but the error is negligible for large groups with small forces.
+**Key concepts**: Free energy calculations in GROMACS are implemented through λ vector coupling. Since version 4.6, the Coulomb, van der Waals, bonded, restraint, and mass components can be adjusted independently, which allows gradual free energy paths where the Coulomb terms are turned off first and the van der Waals terms afterwards. There are several methods for calculating a PMF: the pull code (between the centers of mass of molecules/groups of molecules), AWH (adaptive biasing), and the free energy code combined with harmonic bonds/constraints. The Jarzynski relation can be used to calculate equilibrium free energy changes from the work of non-equilibrium pulling. The pull code supports several geometry types, of which the cylinder geometry is particularly suitable for lipid bilayer PMFs. Note the correction for the entropic effect: halving the distance contributes about 3.5 kJ/mol at 300 K. Strictly speaking, constraint pulling only applies to groups that are not connected by constraints to the rest of the system (with constraints = all-bonds: whole molecules or groups of molecules), but the error is negligible for large groups with small forces.
 
 Sources: GROMACS 2019.6 manual (§5.8.1-5.8.4)

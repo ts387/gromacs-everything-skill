@@ -20,7 +20,7 @@ Only the nearest image of each particle is considered for short-range interactio
 ## Neighbor Searching
 
 ### Verlet Scheme
-- **Pair list**: Buffer of all atom pairs within rlist + buffer
+- **Pair list**: All atom pairs within rlist, which is the interaction cutoff + buffer
 - **Update frequency**: Every nstlist steps (default 10)
 - **Buffer**: Accounts for atom movement between updates
 - **Grid search**: Atoms binned into cells; only neighboring cells searched
@@ -32,7 +32,7 @@ Only the nearest image of each particle is considered for short-range interactio
 - Positions at integer steps: r(t + Δt) = r(t) + v(t + ½Δt)·Δt
 - Velocities at half-integer steps: v(t + ½Δt) = v(t − ½Δt) + F(t)/m · Δt
 - Symplectic, time-reversible, numerically stable
-- Kinetic energy from half-step velocities (slightly low)
+- Kinetic energy from half-step velocities (average of the two half steps, more accurate than from full-step velocities)
 
 ### Velocity Verlet (`integrator=md-vv`)
 - Positions: r(t + Δt) = r(t) + v(t)·Δt + F(t)/(2m)·Δt²
@@ -48,7 +48,7 @@ Only the nearest image of each particle is considered for short-range interactio
 Atoms are organized into groups for:
 - Temperature coupling (tc-grps)
 - Freezing (freezegrps)
-- Acceleration (accelerate)
+- Acceleration (acc-grps)
 - Energy monitoring (energygrps)
 
 ## Key Takeaways

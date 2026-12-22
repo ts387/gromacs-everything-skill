@@ -24,16 +24,16 @@ Massless sites constructed from real atom positions:
 
 | Type | Construction | Use |
 |---|---|---|
-| 2 | Linear combination of 2 atoms | CH₂ groups |
+| 2 | Linear combination of 2 atoms | Sites on the line through both atoms |
 | 3 | Linear combination of 3 atoms | CH₃ groups, water |
 | 3fd | Fixed distance from 3 atoms | Aromatic H |
-| 3fad | Fixed angle + distance | Lone pairs |
-| 3out | Out-of-plane from 3 atoms | Out-of-plane H |
-| 4fdn | Fixed distance from 4 atoms | TIP5P water |
+| 3fad | Fixed angle + distance | Planar -NH₂ H |
+| 3out | Out-of-plane from 3 atoms | Out-of-plane H, TIP5P lone pairs |
+| 4fdn | Fixed distance from 4 atoms | H on tetrahedral CH |
 | N | Linear from N atoms | General |
 
 - Enable 5 fs timestep with `constraints=all-bonds`
-- Eliminate fastest C-H vibrations
+- Eliminate bond-angle vibrations of hydrogen atoms
 - Required for TIP4P and TIP5P water models
 
 ## Long-Range Electrostatics
@@ -42,7 +42,7 @@ Massless sites constructed from real atom positions:
 1. Real-space sum: short-range Coulomb + correction
 2. Reciprocal sum: charge grid → FFT → potential → gradient → forces
 3. Self-energy correction
-4. Dipole correction for charged systems
+4. Optional surface dipole correction (`epsilon-surface`), not for systems with free mobile charges
 
 ### Ewald Sum
 - Direct: erfc(βr)/r
@@ -59,7 +59,7 @@ Massless sites constructed from real atom positions:
 GROMACS force fields in `share/gromacs/top/`:
 ```
 amber99sb-ildn.ff/
-├── forcefield.itp       # [defaults], [atomtypes], combination rules
+├── forcefield.itp       # [defaults], combination rule, #include of ffnonbonded.itp and ffbonded.itp
 ├── forcefield.doc       # Documentation
 ├── atomtypes.atp        # Atom type definitions
 ├── ffnonbonded.itp      # Non-bonded parameters
@@ -74,7 +74,7 @@ amber99sb-ildn.ff/
 
 ## Key Takeaways
 1. Soft-core is essential for alchemical free energy — prevents λ=0,1 singularities
-2. Virtual sites enable 5 fs timesteps by eliminating C-H vibrations
+2. Virtual sites enable 5 fs timesteps by eliminating bond-angle vibrations of hydrogen atoms
 3. LJ-PME provides better long-range dispersion than cutoff + correction
 4. Force fields are self-contained .ff directories
 5. sc-alpha=0.5, sc-power=1, sc-sigma=0.3 are standard soft-core values
@@ -111,8 +111,8 @@ amber99sb-ildn.ff/
 | Force redistribution | F_i'=F_i^(direct)+(∂r_s/∂r_i)ᵀ·F_s, tensor form |
 | 2-atom linear (type 2) | r_s=w_i·r_i+w_j·r_j, w_i=1−a, w_j=a |
 | 3-atom linear (type 3) | r_s=w_i·r_i+w_j·r_j+w_k·r_k, w_i=1−a−b |
-| 3fd (fixed dist in-plane) | r_s=r_i+b·(r_ij+a·r_jk)/|r_ij+a·r_jk| |
-| 3fad (fixed angle+dist) | r_s=r_i+dcosθ·r_ij/|r_ij|+dsinθ·r_⊥/|r_⊥| |
+| 3fd (fixed dist in-plane) | r_s=r_i+b·(r_ij+a·r_jk)/\|r_ij+a·r_jk\| |
+| 3fad (fixed angle+dist) | r_s=r_i+dcosθ·r_ij/\|r_ij\|+dsinθ·r_⊥/\|r_⊥\| |
 | 3out (out-of-plane) | r_s=r_i+a·r_ij+b·r_ik+c·(r_ij×r_ik) |
 | 4fdn (new 4-atom fixed dist) | The topology type value is 2, replaces the unstable old 4fd (type=1) |
 | N-atom linear (geometric/COM/COW) | w_i=a_i/(Σa_j), three choices of weights |
@@ -157,12 +157,12 @@ Sources: GROMACS 2019.6 manual, §5.5.4-5.5.9
 Manual construction of a linear triatomic molecule (CO₂) with virtual sites. CC-BY 4.0.
 
 ### Concept
-Replace two real O atoms with massless virtual sites (νO) constructed from the central C atom. This removes the C=O bond vibration (the fastest degree of freedom), enabling dt = 5 fs.
+Replace C and both O atoms with massless virtual sites (νC, νO) constructed from two mass centers M1 and M2, which one constraint keeps at a fixed distance. This removes the C=O bond vibration (the fastest degree of freedom), enabling dt = 5 fs.
 
 ### Mass Redistribution
 | Atom | Original mass | Mass with vsites |
 |---|---|---|
-| C (parent) | 12.011 | **43.010** (12.011 + 15.999 + 15.999) |
+| νC (virtual) | 12.011 | **0.000** (M1 and M2 get 22.0045 each, half of 12.011 + 15.999 + 15.999 = 44.009) |
 | νO1 (virtual) | 15.999 | **0.000** |
 | νO2 (virtual) | 15.999 | **0.000** |
 
@@ -174,21 +174,29 @@ CO2     3
 
 [ atoms ]
 ; nr  type   resnr  residue  atom  cgnr  charge    mass
-  1   C      1      CO2      C     1     0.70      43.010
-  2   MW     1      CO2     vO1    1    -0.35       0.000   ; ν-site
-  3   MW     1      CO2     vO2    1    -0.35       0.000   ; ν-site
+  1   MNH3   1      CO2      M1    1     0.00      22.0045 ; mass center, type without LJ
+  2   MNH3   1      CO2      M2    1     0.00      22.0045 ; mass center, type without LJ
+  3   C      1      CO2      vC    1     0.70       0.000   ; ν-site
+  4   O      1      CO2     vO1    1    -0.35       0.000   ; ν-site
+  5   O      1      CO2     vO2    1    -0.35       0.000   ; ν-site
 
-[ virtual_sitesn ]
-; Site  funct  a       parents
-   2     2     1.0     1       ; vO1 at distance from C (a=1.0 forward)
-   3     2    -1.0     1       ; vO2 opposite direction (a=-1.0)
+[ virtual_sites2 ]
+; Site  from   funct  a
+   3    1  2   1      0.5       ; C, midpoint
+   4    1  2   1     -0.0864    ; O, 0.116 nm from C
+   5    1  2   1      1.0864    ; O, 0.116 nm from C
 
 [ constraints ]
 ; ai  aj  funct  b0
-   1   2   1      0.116       ; C=O bond length
-   1   3   1      0.116
+   1   2   1      0.1978      ; M1-M2, same moment of inertia as CO2
+
+[ exclusions ]
+1  2  3  4  5
+2  3  4  5
+3  4  5
+4  5
 ```
-- Function type 2 = linear construction: r_ν = (1−a)·r_parent1 + a·r_parent2
+- `[ virtual_sites2 ]` function type 1 = linear construction: r_ν = (1−a)·r_parent1 + a·r_parent2
 - Use `constraints = all-bonds` in .mdp, dt = 5 fs
 
 ### HMR vs Virtual Sites
@@ -196,7 +204,7 @@ CO2     3
 |---|---|---|---|
 | Standard | 2 fs | `h-bonds` | None |
 | HMR | 4 fs | `h-bonds` | Low (MDP flag) |
-| Virtual sites | 5 fs | `all-bonds` | High (manual topology) |
+| Virtual sites | 5 fs | `all-bonds` | High for a manual topology; `pdb2gmx -vsite hydrogens` automates proteins |
 
 HMR is the pragmatic choice for most users; virtual sites give maximum performance.
 

@@ -29,9 +29,9 @@ Use this **6-phase mental model** for every simulation project:
 1. **System Preparation** — `pdb2gmx` (topology) → `editconf` (box) → `solvate` (solvent) → `genion` (ions)
 2. **Energy Minimization** — Remove steric clashes with `steep` integrator before any dynamics
 3. **NVT Equilibration** — Stabilize temperature with `v-rescale` thermostat, position restraints on solute
-4. **NPT Equilibration** — Stabilize density with `Parrinello-Rahman` barostat, release restraints gradually
+4. **NPT Equilibration** — Stabilize density with `C-rescale` barostat, release restraints gradually
 5. **Production MD** — Remove restraints, run with appropriate thermostat/barostat
-6. **Analysis** — `trjconv -pbc mol -center` first, then `rmsd`, `rmsf`, `gyrate`, `hbond`, `energy`, `cluster`, `rdf`, `msd`
+6. **Analysis** — `trjconv -pbc mol -center` first, then `rms`, `rmsf`, `gyrate`, `hbond`, `energy`, `cluster`, `rdf`, `msd`
 
 ### Force Field Selection Heuristic
 - **Proteins (general)**: AMBER99SB-ILDN with TIP3P water — most validated
@@ -46,9 +46,9 @@ Use this **6-phase mental model** for every simulation project:
 | EM | none | none | Minimization, no dynamics |
 | NVT (initial) | Berendsen, tau-t=0.1 | none | Fast convergence, wrong ensemble OK |
 | NVT (equilibration) | V-rescale, tau-t=0.1 | none | Correct NVT ensemble |
-| NPT (equilibration) | V-rescale, tau-t=0.1 | Berendsen, tau-p=2.0 | Fast box relaxation |
+| NPT (equilibration) | V-rescale, tau-t=0.1 | C-rescale, tau-p=2.0 | Fast box relaxation |
 | NPT (production) | V-rescale or Nose-Hoover | Parrinello-Rahman, tau-p=5.0 | Correct NPT ensemble |
-| SD production | SD integrator, tau-t=2.0 | Parrinello-Rahman | Langevin, correct NVT |
+| SD production | SD integrator, tau-t=2.0 | Parrinello-Rahman | Langevin, correct NPT |
 
 ### Timestep Selection
 - **1 fs**: No constraints, flexible water — rarely needed
@@ -57,7 +57,7 @@ Use this **6-phase mental model** for every simulation project:
 - **5 fs**: Virtual sites, `constraints=all-bonds` — specialized
 
 ### PME Tuning Rule
-**Set rcoulomb = rvdw = rlist, fourierspacing = 0.12 nm, pme-order = 4.**
+**Set rcoulomb = rvdw, fourierspacing = 0.12 nm, pme-order = 4 (rlist is set by the Verlet buffer).**
 - This is the standard that works for 99% of simulations.
 - For GPU-resident mode: use `constraints=h-bonds` (not all-bonds).
 - For PME-heavy systems: enable MTS (`mts=yes`, `mts-level2-forces=longrange-nonbonded`, `mts-level2-factor=2`).
@@ -69,17 +69,17 @@ Use this **6-phase mental model** for every simulation project:
 - Use `-c -d 1.0` (center molecule, 1.0 nm minimum distance to box edge).
 
 ### Performance Optimization Priority
-1. **Single precision** (default) — double only for normal mode analysis
+1. **Mixed precision** (default) — double only for normal mode analysis
 2. **New GCC compiler** — use latest version
 3. **GPU acceleration** — `-DGMX_GPU=CUDA` (NVIDIA) or `HIP` (AMD)
 4. **GPU-resident mode** — requires `constraints=h-bonds`, verlet scheme
 5. **Rhombic dodecahedron box** — 29% fewer solvent atoms
 6. **MTS** — evaluate PME every 2nd step
-7. **PME rank tuning** — `gmx tune_pme -s topol.tpr`
-8. **Domain decomposition** — ~500 atoms/core minimum
+7. **PME rank tuning** — `gmx tune_pme -mdrun 'gmx_mpi mdrun' -np 16 -s topol.tpr`
+8. **Domain decomposition** — scaling limit ~100 atoms/core or ~10000 atoms/GPU
 
 ### Free Energy Calculation Strategy
-- **Alchemical (TI/FEP)**: For binding/solvation free energies. Always **discharge Coulomb first**, then decouple vdW. Use soft-core (`sc-alpha=0.5`, `sc-power=1`, `sc-sigma=0.3`), 20+ lambda windows (Δλ≈0.05), analyze with BAR/MBAR. Two-stage hydration FE: ΔG_hydr = ΔG_coul + ΔG_vdW.
+- **Alchemical (TI/FEP)**: For binding/solvation free energies. Always **discharge Coulomb first**, then decouple vdW. Use soft-core (`sc-alpha=0.5`, `sc-power=1`, `sc-sigma=0.3`), 20+ lambda windows (Δλ≈0.05), analyze with BAR/MBAR. Two-stage hydration FE: ΔG_hydr = −(ΔG_coul + ΔG_vdW), because both stages remove the interactions.
 - **Umbrella sampling (pull code)**: For PMF along 1-2 coordinates. Pulling→extract frames→umbrella windows→WHAM. Verify histogram overlap. `pull-coord1-k ≈ 1000`, window spacing ~0.1 nm.
 - **AWH**: Adaptive, automatic. Best for 1-3 CVs. No post-processing needed.
 - **Expanded ensemble**: For sampling multiple lambda states in one simulation.
@@ -101,7 +101,7 @@ Use this **6-phase mental model** for every simulation project:
 
 ### Virtual Sites for Large Timesteps
 - Transfer mass from eliminated atoms to parent atoms
-- Function types: 2=linear, 3=planar, 4=tetrahedral
+- Directives: `[ virtual_sites2 ]` (linear), `[ virtual_sites3 ]` (planar or out of plane), `[ virtual_sites4 ]` (tetrahedral)
 - With vsites: `constraints=all-bonds`, dt=5 fs
 - HMR (easier alternative): dt=4 fs with `constraints=h-bonds`
 
@@ -113,12 +113,12 @@ Use this **6-phase mental model** for every simulation project:
 ### Error Diagnosis Heuristic
 - **"LINCS warnings"** → Bad geometry or too large dt. Check starting structure, reduce dt.
 - **"non-zero total charge"** → Missing counterions. Use `gmx genion -neutral`.
-- **"Atom ... not found in ..."** → Wrong topology/force field. Check `GMXLIB`.
+- **"Atom ... not found in ..."** → Atom names do not match the force field's `.rtp` entry. Rename the atoms in the coordinate file.
 - **Temperature drifting** → Check thermostat (PR barostat + Nose-Hoover need proper coupling).
 - **PME load imbalance** → Wrong PME rank count. Use `gmx tune_pme`.
-- **Neighbor list overflow** → Increase rlist buffer or set `verlet-buffer-tolerance=-1`.
+- **"Atoms moved too far between two domain decomposition steps"** → System is blowing up. Minimize and equilibrate better, reduce dt.
 - **Segfault at start** → Wrong `GMX_SIMD` for CPU architecture.
-- **WHAM fails to converge** → No histogram overlap between umbrella windows. Decrease spacing or increase k.
+- **WHAM fails to converge** → No histogram overlap between umbrella windows. Decrease spacing or decrease k.
 
 ---
 
@@ -140,7 +140,7 @@ Use this **6-phase mental model** for every simulation project:
 | [ch10](chapters/ch10-mdrun-features.md) | Useful mdrun Features | Re-run, multi-sim, reproducibility |
 | [ch11](chapters/ch11-performance-tuning.md) | Performance Tuning | GPU, MPI, domain decomposition, MTS |
 | [ch12](chapters/ch12-common-errors.md) | Common Errors [+tutorial] | pdb2gmx/grompp/mdrun diagnostics, **membrane/ligand/FE/umbrella troubleshooting** |
-| [ch13](chapters/ch13-command-reference.md) | Command-Line Reference | All gmx tools with flags and usage |
+| [ch13](chapters/ch13-command-reference.md) | Command-Line Reference | Commonly used gmx tools with flags and usage |
 | [ch14](chapters/ch14-terminology.md) | Terminology | MDP option glossary, GROMACS terms |
 | [ch15](chapters/ch15-validation.md) | Validation | Experimental features, pending validation |
 | [ch16](chapters/ch16-how-to-guides.md) | How-To Guides [+tutorial] | Solvation, **membrane protein (InflateGRO)**, parameterization, **biphasic systems** |
@@ -173,12 +173,12 @@ Use this **6-phase mental model** for every simulation project:
 
 - **Area per lipid** → ch16
 - **AWH** → ch29, ch39
-- **BAR** → ch21, ch32
+- **BAR** → ch21, ch13
 - **Berendsen** → ch20
 - **Biphasic systems** → ch16
 - **Box types** → ch19
 - **CGenFF / Ligand parametrization** → ch08
-- **CHARMM** → ch8, ch26
+- **CHARMM** → ch8, ch24
 - **Checkpoint (.cpt)** → ch6, ch27
 - **CGenFF penalty scores** → ch08
 - **CMake** → ch2
@@ -232,7 +232,7 @@ Use this **6-phase mental model** for every simulation project:
 - **PLUMED** → ch30
 - **PME** → ch25, ch9, ch19
 - **PMF (potential of mean force)** → ch28
-- **Protein-ligand complex** → ch08, ch05
+- **Protein-ligand complex** → ch08, ch12
 - **Pull code** → ch28, ch39
 - **QM/MM** → ch30
 - **Reaction coordinate** → ch28
@@ -262,7 +262,7 @@ Use this **6-phase mental model** for every simulation project:
 
 ## Supporting Files
 
-- [glossary.md](glossary.md) — all key GROMACS terms (~130 terms, with tutorial + 2019.6 manual additions)
+- [glossary.md](glossary.md) — all key GROMACS terms (~150 terms, with tutorial + 2019.6 manual additions)
 - [patterns.md](patterns.md) — all workflows and design patterns (20+ patterns, including tutorial workflows)
 - [cheatsheet.md](cheatsheet.md) — quick reference: decision rules, tutorial commands, analysis commands, troubleshooting
 
@@ -271,7 +271,7 @@ Use this **6-phase mental model** for every simulation project:
 ## Scope & Limits
 
 This skill covers the GROMACS 2026.2 manual content, enriched with:
-- **Justin A. Lemkul's practical tutorials**  — workflow examples integrated into relevant chapters (ch05, ch08, ch16, ch21, ch25, ch28, ch32)
+- **Justin A. Lemkul's practical tutorials**  — workflow examples integrated into relevant chapters (ch05, ch08, ch12, ch16, ch21, ch25, ch28, ch32)
 - **GROMACS 2019.6 manual** — comprehensive terminology, theoretical exposition, formulas, and concepts integrated into all 40 chapters
 
 For hands-on implementation, combine with actual GROMACS command execution (Bash). For force field-specific details beyond what's covered, consult the force field's original publications. Tutorial content from mdtutorials.com is provided under CC-BY 4.0 by Justin A. Lemkul. For topics beyond this skill, check the GROMACS website (https://www.gromacs.org) or the GROMACS user forum (https://gromacs.bioexcel.eu).

@@ -6,7 +6,7 @@ The GROMACS developer guide covers coding standards, contribution workflow, and 
 ## Key Concepts
 
 ### Contribution Workflow
-1. Discuss changes on the GROMACS developer mailing list (gmx-developers)
+1. Discuss changes on the GROMACS developer discussion forum
 2. Fork the GROMACS GitLab repository
 3. Create a feature branch
 4. Follow GROMACS coding standards (see Doxygen docs)
@@ -47,16 +47,16 @@ The GROMACS developer guide covers coding standards, contribution workflow, and 
 |------|-------|
 | Developer Guide | Explains the GROMACS code development model |
 | Contribution | Helping GROMACS develop |
-| Coding Standards | C++17 standard, clang-format |
-| Merge Request | Submits changes via GitLab |
+| Coding Standards | C++11 standard, uncrustify |
+| Merge Request | GitLab workflow of later versions; in 2019.6 changes are submitted via Gerrit |
 | Code Review | Changes are reviewed by core developers |
 | Continuous Integration / Deployment (CI/CD) | Automated testing on multiple platforms |
 | Regression Tests | make check verifies correctness |
 | Unit Tests | Google Test framework |
-| Performance Tests | gmx nonbonded-benchmark |
+| Performance Tests | gmx tune_pme (gmx nonbonded-benchmark came in a later version) |
 | Build System | CMake-based option system |
 | SIMD Intrinsics | C intrinsics are compiled to SIMD instructions |
-| GPU Acceleration | CUDA/OpenCL/SYCL/HIP backends |
+| GPU Acceleration | CUDA/OpenCL backends |
 | Domain Decomposition | Spatial parallelization with communication between cells |
 | Cross-Compiling | Building for a different architecture |
 | Gerrit | GROMACS code review system |

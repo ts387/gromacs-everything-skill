@@ -146,7 +146,7 @@
 ## X
 **xtc file (.xtc)** — Compressed trajectory format using reduced precision; much smaller than .trr, suitable for analysis (Ch 27)
 
-**xvg file (.xvg)** — Xmgrace plot data format; used for all GROMACS analysis tool output (Ch 27)
+**xvg file (.xvg)** — Xmgrace plot data format; used for almost all GROMACS analysis tool output (Ch 27)
 
 ---
 
@@ -163,7 +163,7 @@
 
 **Decoupling (alchemical)** — Systematic removal of solute-solvent interactions via lambda scaling; discharge first (Coulomb → 0) then decouple vdW (LJ → 0) (ch21)
 
-**Hydrogen bonds (GROMACS criteria)** — Donor-H distance ≤ 0.35 nm and donor-acceptor-H angle ≤ 30° (not donor-H-acceptor) (ch05)
+**Hydrogen bonds (GROMACS criteria)** — Donor-acceptor distance ≤ 0.35 nm and hydrogen-donor-acceptor angle ≤ 30° (not donor-H-acceptor) (ch05)
 
 ### I-L
 **InflateGRO** — Perl script for embedding proteins into lipid bilayers; inflates lipids (scale factor >1), deletes overlapping lipids, then iteratively shrinks (scale factor <1) until area per lipid converges (ch16)
@@ -190,7 +190,7 @@
 
 **Umbrella sampling** — Biased MD method: run multiple independent simulations with harmonic restraints at fixed positions along a reaction coordinate; WHAM reconstructs the unbiased PMF (ch28)
 
-**Virtual sites** — Massless interaction centers constructed from real atoms; eliminate high-frequency bond vibrations → enable dt = 4–5 fs with constraints=all-bonds (ch25)
+**Virtual sites** — Massless interaction centers constructed from real atoms; eliminate bond-angle vibrations of hydrogen atoms → enable dt = 4–5 fs with constraints=all-bonds (ch25)
 
 **Water deletor** — Custom Perl script for removing water molecules from the hydrophobic core of lipid bilayers after `gmx solvate` (ch16)
 
@@ -210,11 +210,11 @@ _Source: GROMACS 2019.6 manual_
 
 **Periodic Boundary Conditions (PBC)** — Minimum image convention; the cut-off radius cannot exceed half the box size (ch19)
 
-**Neighbor List** — Spreads the O(N^2) pair search over nstlist steps, reducing the computational cost (ch33)
+**Neighbor List** — Spreads the cost of the pair search over nstlist steps, reducing the computational cost (ch33)
 
 **Domain Decomposition** — Spatially divides the simulation box into multiple domains that are assigned to different MPI ranks (ch22/ch33)
 
-**Virial** — Physical quantity used in the pressure calculation, a sum over all forces; in mixed precision its fluctuations may be two orders of magnitude larger than the average (ch33)
+**Virial** — Physical quantity used in the pressure calculation, a sum over all forces; its fluctuations can be two orders of magnitude larger than the average, so its lower accuracy in mixed precision rarely matters (ch33)
 
 **Steepest Descent** — Energy minimization method that moves along the negative gradient; simple and robust, but convergence may be slow (ch21)
 
@@ -264,9 +264,9 @@ _Source: GROMACS 2019.6 manual_
 
 **Ligand Parametrization** — Process of generating topology/parameters for non-standard residues; requires external tools/servers specific to the force field family (ch08)
 
-**Virtual Sites** — Massless interaction centers constructed from real atoms; eliminate high-frequency bond vibrations, allowing dt=4-5 fs (ch25)
+**Virtual Sites** — Massless interaction centers constructed from real atoms; eliminate bond-angle vibrations of hydrogen atoms, allowing dt=4-5 fs (ch25)
 
-**Hydrogen Bond Criteria (GROMACS)** — Donor-H distance ≤ 0.35 nm and donor-acceptor-H angle ≤ 30° (ch05)
+**Hydrogen Bond Criteria (GROMACS)** — Donor-acceptor distance ≤ 0.35 nm and hydrogen-donor-acceptor angle ≤ 30° (ch05)
 
 **InflateGRO** — Perl script: inflate lipids (scale>1) → delete overlapping lipids → shrink step by step (scale<1) to the target area per lipid (ch16)
 
@@ -274,7 +274,7 @@ _Source: GROMACS 2019.6 manual_
 
 **gmx insert-molecules** — Adds molecules to the simulation box with steric clash detection; used for adding non-water solvents (ch16)
 
-**pdb2gmx** — Converts a PDB file to a GROMACS topology (.top) and structure (.gro), automatically selecting the force field and water model (ch13)
+**pdb2gmx** — Converts a PDB file to a GROMACS topology (.top) and structure (.gro), with the force field and water model chosen from a menu or with -ff and -water (ch13)
 
 **Charge Neutralization** — gmx genion replaces solvent molecules with ions to neutralize the total charge or set the salt concentration (ch05/ch16)
 
@@ -326,7 +326,7 @@ _Source: GROMACS 2019.6 manual_
 
 **Free Energy Calculation** — Binding free energy/solvation free energy calculations (ch21/ch28)
 
-**Transferable Intermolecular Potential** — Water models such as TIP3P/TIP4P/SPC (ch05)
+**Transferable Intermolecular Potential** — Water models such as TIP3P/TIP4P/TIP5P (ch05)
 
 **Topology File (.top/.itp)** — System composition, force field parameters, chemical structure (ch26)
 

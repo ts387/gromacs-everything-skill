@@ -11,11 +11,11 @@ GROMACS supports robust checkpoint-based restart for long simulations. The .cpt 
 
 ### Appending vs New Output
 - By default, mdrun appends to existing output files (trajectory, energy, log)
-- Use `-noappend` to start fresh output files (deletes previous output)
+- Use `-noappend` to start fresh output files with a `.partXXXX` suffix (previous output is kept)
 - Appending preserves the full simulation history in a single set of files
 
 ### Checkpoint Files (.cpt)
-- Binary files containing full-precision coordinates, velocities, forces, and simulation state
+- Binary files containing full-precision coordinates, velocities, and simulation state
 - Named `state.cpt` by default; rename with `-cpo`
 - Can be queried with `gmx check -f state.cpt`
 - Required for exact continuation
@@ -32,8 +32,8 @@ GROMACS supports robust checkpoint-based restart for long simulations. The .cpt 
 
 ### Restarts Without Checkpoint Files
 - If .cpt is lost, use last .gro frame: `gmx grompp -f new.mdp -c lastframe.gro -p topol.top -o new.tpr`
-- Velocities are generated from Maxwell-Boltzmann distribution at `gen-temp`
-- This is NOT an exact continuation — velocities are random
+- Velocities are read from the .gro file if present; they are generated from a Maxwell-Boltzmann distribution at `gen-temp` only with `gen-vel = yes`
+- This is NOT an exact continuation — the .gro file has less precision and the coupling state is lost
 
 ### Are Continuations Exact?
 - **Exact binary reproducibility**: Requires same .tpr, same .cpt, same executable, same hardware, same number of MPI ranks, same OpenMP threads, same `-reprod` flag
@@ -93,7 +93,7 @@ gmx mdrun -s topol.tpr -reprod
 | reproducibility | Same hardware + same input |
 | chaotic nature of MD | Trajectories diverge rapidly |
 | dynamic load balancing | Affects reproducibility |
-| termination signals | SIGTERM, SIGUSR1, Ctrl-C |
+| termination signals | SIGTERM, SIGINT (Ctrl-C) |
 | file truncation | When output is not contiguous |
 
 **Key concepts**: GROMACS supports exact continuation of simulations by means of checkpoint files. A checkpoint file stores full-precision positions, velocities, and algorithm state information, so that a restart can be fully equivalent to an uninterrupted continuous run. By default a restart appends to the existing output files; use -noappend to force writing to new files. The checkpoint file maintains a checksum of each output file, and appending will not work if any output files have been modified or removed after mdrun wrote them. Exact reproduction of a simulation requires the same executable + the same hardware + the same shared libraries + the same input files + the same command-line arguments. Because floating-point arithmetic is not associative and because of dynamic load balancing, the long-term trajectories of parallel simulations will diverge even when continuing from a checkpoint.

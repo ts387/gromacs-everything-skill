@@ -11,7 +11,7 @@ GROMACS uses a combination of text and binary file formats. .gro, .top, .itp, .m
 | **.gro** | Text | Coordinates, velocities, box vectors | Default GROMACS structure format |
 | **.pdb** | Text | Coordinates (ATOM/HETATM records) | Standard input from PDB database |
 | **.g96** | Text | GROMOS-96 format coordinates | Legacy GROMOS compatibility |
-| **.xyz** | Text | Element + xyz coordinates | Simple, widely supported |
+| **.xyz** | Text | Element + xyz coordinates | Used by other programs; not a GROMACS structure format |
 
 ### Topology Files
 | Format | Type | Content | Usage |
@@ -42,7 +42,7 @@ GROMACS uses a combination of text and binary file formats. .gro, .top, .itp, .m
 | **.edr** | Binary XDR | Energy terms over time | Input to `gmx energy` |
 | **.cpt** | Binary | Full-precision simulation state | Exact restart checkpoint |
 | **.log** | Text | Simulation log, performance data | Human-readable output from mdrun |
-| **.xvg** | Text | Xmgrace plot data | Output from all analysis tools |
+| **.xvg** | Text | Xmgrace plot data | Output from almost all analysis tools |
 
 ## File Format Details
 
@@ -112,12 +112,12 @@ MD of 2 waters, t= 0.0
 | Energy file (.ene) | Legacy energy file, binary, must be converted with eneconv |
 | Checkpoint file (.cpt) | Full state (thermostat/barostat variables + random numbers + time averages) |
 | Log file (.log) | Human-readable, contains performance data |
-| Xmgrace/XVG (.xvg) | Output format of all analysis tools |
+| Xmgrace/XVG (.xvg) | Output format of almost all analysis tools |
 | XPM matrix (.xpm) | Matrix data, compatible with XPixMap |
 | Generic data (.dat) | No fixed format |
 | Generic output (.out) | No fixed format |
 | XDR format | Cross-platform portable binary protocol |
-| Atom name to type (.n2t) | nm2t file, preliminary conversion of atom names→atom types |
+| Atom name to type (.n2t) | n2t file, preliminary conversion of atom names→atom types |
 
 **Key concepts**:
 - The .gro file format is fixed: residue number (5 positions) + residue name (5 characters) + atom name (5 characters) + atom number (5 positions) + position (3×8.3) + velocity (3×8.4)

@@ -10,7 +10,7 @@ When publishing results obtained with GROMACS, cite the relevant reference paper
 GROMACS is distributed under the GNU Lesser General Public License (LGPL). This means:
 - Free to use, modify, and distribute
 - Can be linked with proprietary code
-- Modifications to GROMACS itself must be shared
+- Modified versions of GROMACS that you distribute must stay under the LGPL
 
 ## Computational Chemistry Background
 - **Molecular Modeling**: Representing molecules with force fields (potential energy functions)
@@ -56,7 +56,7 @@ GROMACS is distributed under the GNU Lesser General Public License (LGPL). This 
 
 **Key concepts**:
 1. **Unified framework for the potential energy function**: V(r₁,...,r_N) = non-bonded terms (LJ+Coulomb) + bonded terms (bond stretching+angles+dihedrals) + restraint terms (position/angle/distance/orientation/dihedral restraints)
-2. **Five approximations of classical MD**: (a) classical mechanics is used (high-frequency vibrations need correction); (b) electrons are always in the ground state (BO approximation); (c) force fields are approximate; (d) the force field is pair-additive (polarization is neglected); (e) long-range interactions are cut off
+2. **Six approximations of classical MD**: (a) classical mechanics is used (high-frequency vibrations need correction); (b) electrons are always in the ground state (BO approximation); (c) force fields are approximate; (d) the force field is pair-additive (polarization is neglected); (e) long-range interactions are cut off; (f) boundary conditions are unnatural
 3. **Quantum correction formula**: U^QM = U^cl + kT(x/2 − 1 + x/(e^x−1)), where x = hν/kT. At room temperature, frequencies higher than 100 cm⁻¹ may misbehave
 4. **Periodic boundary conditions** eliminate surface effects but introduce periodicity artifacts; for non-periodic systems, the artifacts of periodic boundaries are much smaller than those of vacuum boundaries
 5. **Three classes of energy minimization methods**: those that require only function values (simplex), those that require derivatives (steepest descent/CG), and those that require second derivatives (Hessian matrix); GROMACS uses the second class
@@ -64,6 +64,6 @@ GROMACS is distributed under the GNU Lesser General Public License (LGPL). This 
 **Key formulas**:
 - Newton's equation: m_i·d²r_i/dt² = −∂V/∂r_i = F_i
 - Quantum energy correction: U^QM = U^cl + kT(½x − 1 + x/(e^x−1))
-- Annealing strategy: high-temperature simulation→slow cooling→repeat; the hydrogen mass can be increased (up to 10 times) to allow a larger time step
+- Annealing strategy: high-temperature simulation→slow cooling→repeat; the hydrogen mass can be increased (to about 10 u) to allow a larger time step
 
 Sources: GROMACS 2019.6 manual, §5.1-5.2

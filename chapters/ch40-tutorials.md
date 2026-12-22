@@ -35,8 +35,8 @@ GROMACS provides official tutorials and there are many third-party resources for
 
 ## Where to Find Help
 - **GROMACS website**: https://www.gromacs.org
-- **User mailing list**: gmx-users@gromacs.org
-- **Developer list**: gmx-developers@gromacs.org
+- **User discussion forum**: https://gromacs.bioexcel.eu
+- **Developer discussion forum**: https://gromacs.bioexcel.eu
 - **GitLab**: https://gitlab.com/gromacs/gromacs
 - **Online manual**: https://manual.gromacs.org
 
@@ -45,7 +45,7 @@ GROMACS provides official tutorials and there are many third-party resources for
 2. Justin Lemkul's tutorials are the best third-party resource
 3. CHARMM-GUI simplifies membrane system construction
 4. Allen & Tildesley is the essential MD theory reference
-5. Use the gmx-users mailing list for community support
+5. Use the GROMACS user discussion forum for community support
 
 ## Connects To
 - **Ch 4**: Getting started with GROMACS
@@ -89,7 +89,7 @@ GROMACS provides official tutorials and there are many third-party resources for
 | `gmx hbond` (Hydrogen Bond Analysis) | Number and dynamics of hydrogen bonds |
 | `gmx energy` (Energy Analysis) | Extraction of energy terms and averages |
 | `gmx wham` (WHAM Analysis) | PMF reconstruction from umbrella sampling |
-| `gmx bar` (BAR/MBAR Analysis) | Free energy calculations |
+| `gmx bar` (BAR Analysis; MBAR needs the external pymbar package) | Free energy calculations |
 | `gmx cluster` (Clustering) | Structure clustering analysis |
 | Membrane Protein Simulation | Embedding in a lipid bilayer |
 | Umbrella Sampling | Calculating the PMF along a reaction coordinate |

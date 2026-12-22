@@ -19,11 +19,11 @@ awh-nstout              = 100000
 awh-nstsample           = 10
 awh-nbias               = 1
 awh1-ndim               = 1
-awh1-dim1-coord-provider = pull
+awh1-dim1-coord-provider = pull        ; needs pull-coord1-type = external-potential and pull-coord1-potential-provider = awh
 awh1-dim1-coord-index   = 1
 awh1-dim1-start         = 0.0
 awh1-dim1-end           = 3.0
-awh1-dim1-force-constant = 0.0
+awh1-dim1-force-constant = 10000        ; kJ/mol/nm^2, must be > 0
 awh1-dim1-cover-diameter = 0.2
 awh1-dim1-diffusion     = 1e-5
 awh1-share-group        = 0
@@ -36,12 +36,12 @@ awh1-equilibrate-histogram = no
 ### AWH Key Parameters
 | Parameter | Purpose |
 |---|---|
-| `awh1-dim1-cover-diameter` | Gaussian width for sampling |
+| `awh1-dim1-cover-diameter` | Diameter one simulation must sample around a point before it counts as covered |
 | `awh1-dim1-diffusion` | Estimated diffusion constant (controls update rate) |
 | `awh1-error-init` | Initial bias uncertainty (kJ/mol) |
 | `awh1-growth` | Bias growth strategy |
-| `awh-share-group` | Share bias across multiple walkers |
-| `awh-target` | Target distribution shape |
+| `awh1-share-group` | Share bias across multiple walkers |
+| `awh1-target` | Target distribution shape |
 
 ### AWH vs Umbrella Sampling
 | Feature | AWH | Umbrella |
@@ -58,8 +58,8 @@ awh1-equilibrate-histogram = no
 - `rotation = yes` in .mdp
 
 ## Electric Fields
-- Apply external electric field: `E-x`, `E-y`, `E-z` (V/nm)
-- Pulsed/oscillating: `E-xt = E0 * cos(omega * t)`
+- Apply external electric field: `electric-field-x`, `electric-field-y`, `electric-field-z` (V/nm)
+- Pulsed/oscillating: `electric-field-x = E0 omega t0 sigma`
 - Used for: ion transport, electroporation, dielectric response
 
 ## Computational Electrophysiology (CompEL)
@@ -70,7 +70,7 @@ awh1-equilibrate-histogram = no
 
 ## PMF Using Free Energy Code
 - Alternative to pulling: use alchemical code for PMF
-- Decouple molecule from environment along coordinate
+- Connect two atoms by a harmonic potential or constraint whose length differs between states A and B; ∂H/∂λ gives the force
 - Can be more accurate for complex transformations
 
 ## Key Takeaways
@@ -94,7 +94,7 @@ awh1-equilibrate-histogram = no
 | Reaction coordinate ξ(x) | The actual physical coordinate (e.g. a distance) |
 | Bias function g(λ) | Free variable that adjusts the distribution along λ |
 | Target distribution ρ(λ) | Predefined sampling distribution (usually uniform) |
-| Probability weight ω(λ|x) | The central sample weight of the AWH method |
+| Probability weight ω(λ\|x) | The central sample weight of the AWH method |
 | Reference weight histogram W(λ) | Represents the "ideal" history of previous samples |
 | Free energy estimate Fn(λ) | Approximate free energy after each update |
 | Harmonic coupling Q(ξ,λ) | ½βk(ξ-λ)², a large k gives tight coupling |
@@ -117,7 +117,7 @@ awh1-equilibrate-histogram = no
 - Core AWH equation: P(λ) = (1/Z)·exp(g(λ)-F(λ)); when g(λ)=lnρ(λ)+F(λ), P(λ)=ρ(λ)
 - Free energy update: ΔFn = -ln[ (Wn+∑ω) / (Wn+∑ρ) ], the update size ∝1/Nn decays with sampling
 - Initial stage: Nn is kept constant until a covering occurs and is then multiplied by γ=3; the exit condition is that the weight of new samples ≥ the weight of old samples
-- Covering criterion: in the multidimensional case, every λ point in each dimension must satisfy ΔW(λ*)≥w_peak = Π(Δλμ/√(2π)·σk)
+- Covering criterion: in the multidimensional case, every λ point in each dimension must satisfy ΔW(λ*)≥w_peak = Π(Δλμ/(√(2π)·σk))
 - Available target distributions: uniform ρ_const / cut-off ρ_cut / Boltzmann-scaled ρ_Boltz / local Boltzmann ρ_Boltz,loc
 - The PMF Φ(ξ) is computed by reweighting samples on the fly and converges at the same rate as F(λ)
 - Regions with high friction tensor η(λ) need longer sampling times
