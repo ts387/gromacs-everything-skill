@@ -85,72 +85,72 @@ amber99sb-ildn.ff/
 - **Ch 26**: Topology structure
 - **Ch 30**: QM/MM, NNP
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 极化 | Polarization | 壳层(Drude)粒子附着到原子/虚拟位点 |
-| 简单极化 | Simple polarization | 平衡距离为0的简谐势，k_cs = q_s²/α |
-| 极化率 | Polarizability α | 拓扑输入，GROMACS单位nm³ (1 Å³=0.001 nm³) |
-| 过极化 | Over-polarization | 非简谐极化修正: 四阶项k_hyp(r_cs−δ)⁴ |
-| Thole极化 | Thole polarization | 壳层粒子间相互作用屏蔽，V_thole=(q_i·q_j/r)[1−(1+¯r/2)e^(−¯r)] |
-| Thole魔数a | Thole magic number a | 通常取2.6，无量纲参数 |
-| 自由能相互作用 | Free energy interactions | λ从A→B的(非)线性插值 |
-| λ向量 | Lambda vector | 自4.6起独立控制Coulomb/LJ/成键/约束分量的λ转变 |
-| 简谐键λ插值 | Harmonic bond λ interpolation | V=½[(1−λ)k^A+λk^B][b−(1−λ)b₀^A−λb₀^B]² |
-| 二面角λ插值 | Dihedral λ interpolation | V=[(1−λ)k^A+λk^B](1+cos[nφ−(1−λ)φ_s^A−λφ_s^B]) |
-| 库仑λ插值 | Coulomb λ interpolation | V_c=(f/ε_r·r)[(1−λ)q_i^A·q_j^A+λq_i^B·q_j^B] |
-| LJ λ插值 | LJ λ interpolation | V_LJ=[(1−λ)C₁₂^A+λC₁₂^B]/r^12 − [(1−λ)C₆^A+λC₆^B]/r^6 |
-| 动能λ贡献 | Kinetic λ contribution | ∂E_k/∂λ=−½v²(m^B−m^A)，质量变化时有贡献 |
-| 约束λ贡献 | Constraint λ contribution | ∂G/∂λ=−Σλ_k(d_k^B−d_k^A)，LINCS; SHAKE乘2因子 |
-| 软核相互作用 | Soft-core interactions | r_A=(α·σ_A⁶·λ^p+r⁶)^(1/6)，r_B=(α·σ_B⁶·(1−λ)^p+r⁶)^(1/6) |
-| 标准软核 | Standard soft-core (6-exp) | sc-alpha≈0.5, sc-power=1或2, p=1得更平滑∂H/∂λ |
-| 新型软核(1-1-48) | New soft-core 1-1-48 protocol | 48指数替代6，sc-alpha=0.001-0.003，统计方差更低 |
-| 虚拟相互作用位点 | Virtual interaction sites | 曾称"哑原子"(dummy atoms)，无质量 |
-| 构建原子 | Constructing atoms (parents) | 决定虚拟位点位置的真实原子 |
-| 力的重新分配 | Force redistribution | F_i'=F_i^(direct)+(∂r_s/∂r_i)ᵀ·F_s，张量形式 |
-| 2原子线性(类型2) | 2-atom linear (type 2) | r_s=w_i·r_i+w_j·r_j, w_i=1−a, w_j=a |
-| 3原子线性(类型3) | 3-atom linear (type 3) | r_s=w_i·r_i+w_j·r_j+w_k·r_k, w_i=1−a−b |
-| 3fd(固定距离平面内) | 3fd (fixed dist in-plane) | r_s=r_i+b·(r_ij+a·r_jk)/|r_ij+a·r_jk| |
-| 3fad(固定角度距离) | 3fad (fixed angle+dist) | r_s=r_i+dcosθ·r_ij/|r_ij|+dsinθ·r_⊥/|r_⊥| |
-| 3out(平面外) | 3out (out-of-plane) | r_s=r_i+a·r_ij+b·r_ik+c·(r_ij×r_ik) |
-| 4fdn(四原子固定距离) | 4fdn (new 4-atom fixed dist) | 拓扑type值为2，替代不稳定旧4fd(type=1) |
-| N原子线性(几何/质量/权重中心) | N-atom linear (geometric/COM/COW) | w_i=a_i/(Σa_j)，三种权重选择 |
-| 维里修正 | Virial correction | 使用虚拟位点时必须**先**分配力再计算维里 |
-| Ewald加和 | Ewald summation | 直接空间(erfc)+倒易空间(exp)+自能校正 |
-| Ewald参数β | Ewald β | 决定直接/倒易空间划分，平衡两者计算成本 |
-| 直接空间加和 | Direct space sum | V_dir=f/2·Σ q_i·q_j·erfc(βr)/r |
-| 倒易空间加和 | Reciprocal space sum | V_rec=f/(2πV)·Σ q_i·q_j·Σ exp(−(πm/β)²+2πi·m·r_ij)/m² |
-| 自能校正 | Self-energy correction | V₀=−(fβ/√π)·Σ q_i² |
-| 色散长程校正 | Long-range dispersion correction | 假定r>r_c后g(r)=1，解析积分 |
-| 能量长程校正 | Energy LR correction | V_lr=−⅔πNρ·C₆·r_c⁻³ (简单截断) |
-| 压力长程校正 | Pressure LR correction | P_lr=−(4/3)π⟨C₆⟩·ρ²·r_c⁻³，S PC水~−280 bar |
-| 平均色散常数 | ⟨C₆⟩ average | ⟨C₆⟩=2/[N(N−1)]·Σ_i Σ_{j>i} C₆(i,j) |
-| LJ-PME | Lennard-Jones PME | 网格基长程色散，类PME但7次FFT(L-B规则需优化) |
-| 几何组合近似 | Geometric combination approximation | LJ-PME用几何组合≈L-B组合，误差<0.5%但显著提速 |
-| LJ直接空间修正 | LJ direct space correction | V_dir=C₆^dir·r^(−6)−C₆^recip[1−g(βr)]·r^(−6) |
-| 力场 | Force field | 势函数(方程集) + 参数(同类函数多套参数) |
-| 电荷组 | Charge group | 保持净电荷为零，使用PME后不再需要但保留 |
+| Term | Notes |
+|------|-------|
+| Polarization | Shell (Drude) particle attached to an atom/virtual site |
+| Simple polarization | Harmonic potential with equilibrium distance 0, k_cs = q_s²/α |
+| Polarizability α | Topology input, GROMACS units nm³ (1 Å³=0.001 nm³) |
+| Over-polarization | Anharmonic polarization correction: fourth-order term k_hyp(r_cs−δ)⁴ |
+| Thole polarization | Screening of the interactions between shell particles, V_thole=(q_i·q_j/r)[1−(1+¯r/2)e^(−¯r)] |
+| Thole magic number a | Usually 2.6, dimensionless parameter |
+| Free energy interactions | (Non-)linear interpolation from A→B with λ |
+| Lambda vector | Since 4.6, independent control of the λ transitions of the Coulomb/LJ/bonded/restraint components |
+| Harmonic bond λ interpolation | V=½[(1−λ)k^A+λk^B][b−(1−λ)b₀^A−λb₀^B]² |
+| Dihedral λ interpolation | V=[(1−λ)k^A+λk^B](1+cos[nφ−(1−λ)φ_s^A−λφ_s^B]) |
+| Coulomb λ interpolation | V_c=(f/ε_r·r)[(1−λ)q_i^A·q_j^A+λq_i^B·q_j^B] |
+| LJ λ interpolation | V_LJ=[(1−λ)C₁₂^A+λC₁₂^B]/r^12 − [(1−λ)C₆^A+λC₆^B]/r^6 |
+| Kinetic λ contribution | ∂E_k/∂λ=−½v²(m^B−m^A), contributes when the masses change |
+| Constraint λ contribution | ∂G/∂λ=−Σλ_k(d_k^B−d_k^A), LINCS; multiplied by a factor of 2 for SHAKE |
+| Soft-core interactions | r_A=(α·σ_A⁶·λ^p+r⁶)^(1/6), r_B=(α·σ_B⁶·(1−λ)^p+r⁶)^(1/6) |
+| Standard soft-core (6-exp) | sc-alpha≈0.5, sc-power=1 or 2, p=1 gives a smoother ∂H/∂λ |
+| New soft-core 1-1-48 protocol | Exponent 48 replaces 6, sc-alpha=0.001-0.003, lower statistical variance |
+| Virtual interaction sites | Formerly called "dummy atoms", massless |
+| Constructing atoms (parents) | Real atoms that determine the position of the virtual site |
+| Force redistribution | F_i'=F_i^(direct)+(∂r_s/∂r_i)ᵀ·F_s, tensor form |
+| 2-atom linear (type 2) | r_s=w_i·r_i+w_j·r_j, w_i=1−a, w_j=a |
+| 3-atom linear (type 3) | r_s=w_i·r_i+w_j·r_j+w_k·r_k, w_i=1−a−b |
+| 3fd (fixed dist in-plane) | r_s=r_i+b·(r_ij+a·r_jk)/|r_ij+a·r_jk| |
+| 3fad (fixed angle+dist) | r_s=r_i+dcosθ·r_ij/|r_ij|+dsinθ·r_⊥/|r_⊥| |
+| 3out (out-of-plane) | r_s=r_i+a·r_ij+b·r_ik+c·(r_ij×r_ik) |
+| 4fdn (new 4-atom fixed dist) | The topology type value is 2, replaces the unstable old 4fd (type=1) |
+| N-atom linear (geometric/COM/COW) | w_i=a_i/(Σa_j), three choices of weights |
+| Virial correction | With virtual sites, the forces must be redistributed **before** the virial is computed |
+| Ewald summation | Direct space (erfc) + reciprocal space (exp) + self-energy correction |
+| Ewald β | Determines the division between direct/reciprocal space, balancing the computational cost of the two |
+| Direct space sum | V_dir=f/2·Σ q_i·q_j·erfc(βr)/r |
+| Reciprocal space sum | V_rec=f/(2πV)·Σ q_i·q_j·Σ exp(−(πm/β)²+2πi·m·r_ij)/m² |
+| Self-energy correction | V₀=−(fβ/√π)·Σ q_i² |
+| Long-range dispersion correction | Assumes g(r)=1 for r>r_c, analytical integration |
+| Energy LR correction | V_lr=−⅔πNρ·C₆·r_c⁻³ (plain cut-off) |
+| Pressure LR correction | P_lr=−(4/3)π⟨C₆⟩·ρ²·r_c⁻³, SPC water ~−280 bar |
+| ⟨C₆⟩ average | Average dispersion constant: ⟨C₆⟩=2/[N(N−1)]·Σ_i Σ_{j>i} C₆(i,j) |
+| LJ-PME (Lennard-Jones PME) | Grid-based long-range dispersion, similar to PME but with 7 FFTs (optimization needed for L-B rules) |
+| Geometric combination approximation | LJ-PME uses the geometric combination ≈ L-B combination, error <0.5% but significantly faster |
+| LJ direct space correction | V_dir=C₆^dir·r^(−6)−C₆^recip[1−g(βr)]·r^(−6) |
+| Force field | Potential functions (set of equations) + parameters (multiple parameter sets for the same kind of functions) |
+| Charge group | Keeps the net charge at zero, no longer needed with PME but retained |
 
-**关键概念**:
-1. **软核原理**: 防止λ=0/1处粒子消失/出现时因距离→0导致奇点。标准公式r_A=(α·σ_A⁶·λ^p+r⁶)^(1/6)，p=1比p=2给出更平滑的∂H/∂λ。新型1-1-48使用48指数替代6，α取0.001-0.003
-2. **虚拟位点构造**: 六种类型按构建原子数分。线性组合最简单(力也用相同权重分配)。3fd/3fad/3out需要更复杂的力分配。使用虚位点时可做到dt=5 fs
-3. **Ewald→PME**: Ewald倒易空间O(N²)或O(N^(3/2))，PME用3D FFT降至O(N·logN)。PME默认pme-order=4(立方)，fourierspacing=0.12nm，ewald-rtol=1e-5
-4. **色散校正重要性**: 能量校正通常小但在自由能计算中很重要。压力校正非常大约−280 bar(SPC水，r_c=0.9nm)，任何NPT模拟不可忽略
-5. **LJ-PME**: 用几何组合近似Lorentz-Berthelot规则(仅倒易空间部分)，误差<0.5%总色散能但性能显著提升。倒易组合规则由lj-pme-comb-rule决定
+**Key concepts**:
+1. **Soft-core principle**: Prevents the singularities caused by distance→0 when particles disappear/appear at λ=0/1. Standard formula r_A=(α·σ_A⁶·λ^p+r⁶)^(1/6), p=1 gives a smoother ∂H/∂λ than p=2. The new 1-1-48 protocol uses exponent 48 in place of 6, with α of 0.001-0.003
+2. **Virtual site construction**: Six types, classified by the number of constructing atoms. Linear combinations are the simplest (the forces are distributed with the same weights). 3fd/3fad/3out require a more complex force distribution. dt=5 fs is achievable with virtual sites
+3. **Ewald→PME**: The reciprocal space part of Ewald is O(N²) or O(N^(3/2)); PME reduces it to O(N·logN) with 3D FFT. PME defaults: pme-order=4 (cubic), fourierspacing=0.12nm, ewald-rtol=1e-5
+4. **Importance of the dispersion correction**: The energy correction is usually small but is important in free energy calculations. The pressure correction is very large, about −280 bar (SPC water, r_c=0.9nm), and must not be neglected in any NPT simulation
+5. **LJ-PME**: Approximates the Lorentz-Berthelot rules with the geometric combination (reciprocal space part only), with an error of <0.5% of the total dispersion energy but a significant performance improvement. The reciprocal combination rule is set by lj-pme-comb-rule
 
-**重要公式**:
-- 简单极化: k_cs = q_s²/α
-- Thole屏蔽: V_thole = (q_i·q_j/r)·[1−(1+¯r/2)e^(−¯r)], ¯r = a·r_ij/(α_i·α_j)^(1/6)
-- 软核r_A: r_A = (α·σ_A⁶·λ^p + r⁶)^(1/6)
-- 软核力: F_sc = (1−λ)·F^A(r_A)·(r/r_A)⁵ + λ·F^B(r_B)·(r/r_B)⁵
+**Key formulas**:
+- Simple polarization: k_cs = q_s²/α
+- Thole screening: V_thole = (q_i·q_j/r)·[1−(1+¯r/2)e^(−¯r)], ¯r = a·r_ij/(α_i·α_j)^(1/6)
+- Soft-core r_A: r_A = (α·σ_A⁶·λ^p + r⁶)^(1/6)
+- Soft-core force: F_sc = (1−λ)·F^A(r_A)·(r/r_A)⁵ + λ·F^B(r_B)·(r/r_B)⁵
 - Ewald: V=V_dir+V_rec+V₀, V_dir=f/2·Σq_i·q_j·erfc(βr)/r
-- 能量LR校正(简单截断): V_lr = −⅔πNρ·C₆·r_c⁻³
-- 压力LR校正: P_lr = −(4/3)π⟨C₆⟩·ρ²·r_c⁻³
-- 虚拟位点力分配: F_i' = F_i^(direct) + (∂r_s/∂r_i)ᵀ·F_s
-- 虚拟位点线性组合: r_s = Σ_i w_i·r_i, F_i = w_i·F_s
+- Energy LR correction (plain cut-off): V_lr = −⅔πNρ·C₆·r_c⁻³
+- Pressure LR correction: P_lr = −(4/3)π⟨C₆⟩·ρ²·r_c⁻³
+- Virtual site force distribution: F_i' = F_i^(direct) + (∂r_s/∂r_i)ᵀ·F_s
+- Virtual site linear combination: r_s = Σ_i w_i·r_i, F_i = w_i·F_s
 
-Sources: GROMACS 2019.6 中文译版, §5.5.4-5.5.9
+Sources: GROMACS 2019.6 manual, §5.5.4-5.5.9
 
 ## Practical Virtual Site Construction (Lemkul Tutorial)
 

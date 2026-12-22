@@ -1,12 +1,12 @@
 ---
 name: gromacs
-description: "Knowledge base from \"GROMACS Documentation Release 2026.2\" by the GROMACS development team, enriched with Justin A. Lemkul's practical tutorial workflows and Chinese manual theory notes. Use when applying GROMACS for molecular dynamics simulations: system preparation, force field selection, ligand parametrization, .mdp parameter tuning, mdrun performance optimization, free energy calculations (alchemical + umbrella sampling), membrane protein simulation, virtual sites, trajectory analysis, and troubleshooting."
+description: "Knowledge base from \"GROMACS Documentation Release 2026.2\" by the GROMACS development team, enriched with Justin A. Lemkul's practical tutorial workflows and theory notes from the GROMACS 2019.6 manual. Use when applying GROMACS for molecular dynamics simulations: system preparation, force field selection, ligand parametrization, .mdp parameter tuning, mdrun performance optimization, free energy calculations (alchemical + umbrella sampling), membrane protein simulation, virtual sites, trajectory analysis, and troubleshooting."
 ---
 
 <!-- argument-hint: [topic, framework name, or chapter number] -->
 
 # GROMACS Documentation Release 2026.2
-**Author**: GROMACS development team | **Enriched with**: Justin A. Lemkul tutorials , Chinese manual (GROMACS 2019.6 中文译版) | **Chapters**: 40 | **Generated**: 2026-07-13
+**Author**: GROMACS development team | **Enriched with**: Justin A. Lemkul tutorials , GROMACS 2019.6 manual | **Chapters**: 40 | **Generated**: 2026-07-13
 
 ## How to Use This Skill
 
@@ -124,7 +124,7 @@ Use this **6-phase mental model** for every simulation project:
 
 ## Chapter Index
 
-**All 40 chapters include comprehensive Chinese terminology, concepts, and formulas from GROMACS 2019.6 中文译版.**
+**All 40 chapters include comprehensive terminology, concepts, and formulas from the GROMACS 2019.6 manual.**
 
 | # | Title | Key Content |
 |---|-------|-------------|
@@ -144,7 +144,7 @@ Use this **6-phase mental model** for every simulation project:
 | [ch14](chapters/ch14-terminology.md) | Terminology | MDP option glossary, GROMACS terms |
 | [ch15](chapters/ch15-validation.md) | Validation | Experimental features, pending validation |
 | [ch16](chapters/ch16-how-to-guides.md) | How-To Guides [+tutorial] | Solvation, **membrane protein (InflateGRO)**, parameterization, **biphasic systems** |
-| [ch17](chapters/ch17-preface-introduction.md) | Preface & Introduction | Citation, free software, MD intro, Chinese terminology |
+| [ch17](chapters/ch17-preface-introduction.md) | Preface & Introduction | Citation, free software, MD intro, terminology |
 | [ch18](chapters/ch18-definitions-units.md) | Definitions & Units | Notation, MD units, precision |
 | [ch19](chapters/ch19-algorithms-pbc.md) | Algorithms: PBC & MD | Box types, neighbor searching, integrators |
 | [ch20](chapters/ch20-algorithms-constraints.md) | Algorithms: Constraints & Coupling | LINCS/SHAKE/SETTLE, thermostats, barostats |
@@ -180,9 +180,6 @@ Use this **6-phase mental model** for every simulation project:
 - **CGenFF / Ligand parametrization** → ch08
 - **CHARMM** → ch8, ch26
 - **Checkpoint (.cpt)** → ch6, ch27
-- **Chinese terminology / 中文术语** → all 40 chapters
-- **Chinese theory / 中文理论** → ch17-ch32, ch39 (comprehensive theory chapters)
-- **中文关键词** → 参见各章中文术语对照表
 - **CGenFF penalty scores** → ch08
 - **CMake** → ch2
 - **Colvars** → ch30
@@ -247,6 +244,8 @@ Use this **6-phase mental model** for every simulation project:
 - **Solvation** → ch16
 - **System preparation** → ch05 (includes full Lysozyme workflow)
 - **Temperature coupling** → ch20, ch9
+- **Terminology / keywords** → all 40 chapters (see the "Terminology" table in each chapter)
+- **Theory (GROMACS 2019.6 manual)** → ch17-ch32, ch39 (comprehensive theory chapters)
 - **Thermodynamic Integration** → ch21
 - **Timestep** → ch9, ch25
 - **Topology (.top/.itp)** → ch26
@@ -263,7 +262,7 @@ Use this **6-phase mental model** for every simulation project:
 
 ## Supporting Files
 
-- [glossary.md](glossary.md) — all key GROMACS terms (~130 terms, with tutorial + Chinese additions)
+- [glossary.md](glossary.md) — all key GROMACS terms (~130 terms, with tutorial + 2019.6 manual additions)
 - [patterns.md](patterns.md) — all workflows and design patterns (20+ patterns, including tutorial workflows)
 - [cheatsheet.md](cheatsheet.md) — quick reference: decision rules, tutorial commands, analysis commands, troubleshooting
 
@@ -273,6 +272,6 @@ Use this **6-phase mental model** for every simulation project:
 
 This skill covers the GROMACS 2026.2 manual content, enriched with:
 - **Justin A. Lemkul's practical tutorials**  — workflow examples integrated into relevant chapters (ch05, ch08, ch16, ch21, ch25, ch28, ch32)
-- **Chinese manual** (GROMACS 2019.6 中文译版) — comprehensive Chinese terminology, theoretical exposition, formulas, and concepts integrated into all 40 chapters
+- **GROMACS 2019.6 manual** — comprehensive terminology, theoretical exposition, formulas, and concepts integrated into all 40 chapters
 
 For hands-on implementation, combine with actual GROMACS command execution (Bash). For force field-specific details beyond what's covered, consult the force field's original publications. Tutorial content from mdtutorials.com is provided under CC-BY 4.0 by Justin A. Lemkul. For topics beyond this skill, check the GROMACS website (https://www.gromacs.org) or the GROMACS user forum (https://gromacs.bioexcel.eu).

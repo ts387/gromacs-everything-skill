@@ -81,53 +81,53 @@ V_c(r) = f · q_i·q_j / (ε_r · r)
 - **Ch 24**: Bonded interactions
 - **Ch 25**: Advanced interactions
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 非键相互作用 | Non-bonded interactions | 配对累加Σ_{i<j}V_ij(r_ij)，中心对称，F_j=−F_i |
-| 排斥项 | Repulsion term | C₁₂/r¹² (Pauli排斥) |
-| 色散项 | Dispersion term | −C₆/r⁶ (诱导偶极) |
-| C-参数形式 | C-parameter form | V_LJ = C^(12)/r^12 − C^(6)/r^6 |
-| σ/ε形式 | σ/ε form | V_LJ = 4ε[(σ/r)^12 − (σ/r)^6] |
-| 力常数 | Force constant | F_i = (12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij |
-| Buckingham势 | Buckingham (exp-6) potential | V = A·exp(−Br) − C/r^6，排斥更柔性但更昂贵 |
-| 库仑相互作用 | Coulomb interaction | V_c = f·q_i·q_j/(ε_r·r_ij), f=138.935458 |
-| 相对介电常数 | Relative dielectric constant ε_r | 可在grompp输入中设置 |
-| 反应场 | Reaction field | 截断r_c外为介电常数ε_rf的连续介质 |
-| 反应场校正 | RF correction | V_crf= f·q_i·q_j/(ε_r·r)[1+(ε_rf−ε_r)/(2ε_rf+ε_r)·r³/r_c³]−常数 |
-| 广义反应场 | Generalized RF | 含Debye屏蔽长度κ，对应离子强度I |
-| 组合规则类型1 | Combination rule type 1 | C^(6)_ij=√(C^(6)_ii·C^(6)_jj), C^(12)_ij=√(C^(12)_ii·C^(12)_jj) (GROMOS) |
-| 组合规则类型2 | Combination rule type 2 | σ_ij=½(σ_ii+σ_jj), ε_ij=√(ε_ii·ε_jj) (Lorentz-Berthelot, AMBER/CHARMM) |
-| 组合规则类型3 | Combination rule type 3 | σ_ij=√(σ_ii·σ_jj), ε_ij=√(ε_ii·ε_jj) (OPLS) |
-| 移位函数 | Shift function | 将势能或力移动特定函数，使截断处光滑过渡 |
-| 力切换函数 | Force switch function | S_F(r)=A(r−r₁)²+B(r−r₁)³，三次多项式 |
-| 势能切换函数 | Potential switch function | 五次多项式S_V(r)，使势和力在边界连续 |
-| 移位vs切换 | Shift vs Switch | 无本质区别，切换是移位的特例 |
-| Ewald直接空间修正 | Ewald modified short-range | V(r)=f·erfc(βr_ij)/r_ij·q_i·q_j |
-| 余误差函数 | erfc(βr) | 控制直接/倒易空间划分 |
-| PME | Particle-Mesh Ewald | Cardinal B样条插值(SPME)，3D FFT加速 |
-| SPME | Smooth PME | GROMACS的PME实现，用样条插值 |
-| P3M-AD | P3M with analytical differentiation | 优化Green影响函数，比PME精度略高(<10%) |
-| 傅里叶格点间距 | Fourier spacing | 默认0.12 nm，控制FFT格点密度 |
-| 插值阶数 | PME order | 默认4阶(立方)，控制B样条插值精度 |
-| 容差 | ewald-rtol | 默认1e-5，直接空间静电相对强度 |
-| 色散校正 | Dispersion correction (DispCorr) | 能量+压力校正，解析积分均匀分布假设 |
-| 平均色散常数 | Average dispersion constant ⟨C₆⟩ | 均匀混合物N(N−1)/2对平均 |
+| Term | Notes |
+|------|-------|
+| Non-bonded interactions | Pair-additive Σ_{i<j}V_ij(r_ij), centro-symmetric, F_j=−F_i |
+| Repulsion term | C₁₂/r¹² (Pauli repulsion) |
+| Dispersion term | −C₆/r⁶ (induced dipole) |
+| C-parameter form | V_LJ = C^(12)/r^12 − C^(6)/r^6 |
+| σ/ε form | V_LJ = 4ε[(σ/r)^12 − (σ/r)^6] |
+| Force constant | F_i = (12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij |
+| Buckingham (exp-6) potential | V = A·exp(−Br) − C/r^6, more flexible repulsion but more expensive |
+| Coulomb interaction | V_c = f·q_i·q_j/(ε_r·r_ij), f=138.935458 |
+| Relative dielectric constant ε_r | Can be set in the grompp input |
+| Reaction field | Continuum with dielectric constant ε_rf beyond the cut-off r_c |
+| RF correction | V_crf= f·q_i·q_j/(ε_r·r)[1+(ε_rf−ε_r)/(2ε_rf+ε_r)·r³/r_c³]−constant |
+| Generalized RF | Includes the Debye screening length κ, corresponding to ionic strength I |
+| Combination rule type 1 | C^(6)_ij=√(C^(6)_ii·C^(6)_jj), C^(12)_ij=√(C^(12)_ii·C^(12)_jj) (GROMOS) |
+| Combination rule type 2 | σ_ij=½(σ_ii+σ_jj), ε_ij=√(ε_ii·ε_jj) (Lorentz-Berthelot, AMBER/CHARMM) |
+| Combination rule type 3 | σ_ij=√(σ_ii·σ_jj), ε_ij=√(ε_ii·ε_jj) (OPLS) |
+| Shift function | Shifts the potential or force by a specific function so that the transition at the cut-off is smooth |
+| Force switch function | S_F(r)=A(r−r₁)²+B(r−r₁)³, third-degree polynomial |
+| Potential switch function | Fifth-degree polynomial S_V(r) that makes the potential and force continuous at the boundaries |
+| Shift vs Switch | No fundamental difference; a switch is a special case of a shift |
+| Ewald modified short-range (direct space) | V(r)=f·erfc(βr_ij)/r_ij·q_i·q_j |
+| erfc(βr) (complementary error function) | Controls the division between direct and reciprocal space |
+| PME (Particle-Mesh Ewald) | Cardinal B-spline interpolation (SPME), accelerated by 3D FFT |
+| SPME (Smooth PME) | The PME implementation in GROMACS, using spline interpolation |
+| P3M-AD (P3M with analytical differentiation) | Optimized Green influence function, slightly more accurate than PME (<10%) |
+| Fourier spacing | Default 0.12 nm, controls the density of the FFT grid |
+| PME order (interpolation order) | Default 4th order (cubic), controls the accuracy of the B-spline interpolation |
+| ewald-rtol (tolerance) | Default 1e-5, relative strength of the direct-space electrostatics |
+| Dispersion correction (DispCorr) | Energy + pressure correction, analytical integration assuming a uniform distribution |
+| Average dispersion constant ⟨C₆⟩ | Average over the N(N−1)/2 pairs of a homogeneous mixture |
 
-**关键概念**:
-1. **势能函数三部分**: (a) 非键项—LJ/Buckingham+Coulomb/修正Coulomb(动态原子对列表); (b) 键合项—键伸缩+键角+二面角(固定原子列表); (c) 约束项—位置/角度/距离/方向/二面角约束
-2. **Verlet截断方案**: 将势能移动一常数使截断处为零，势能=力的精确积分。组方案中势能截断为零才能保证相等
-3. **切换函数vs移位函数**: 切换是乘函数，移位是加函数，无本质区别。切换势能可导致虚高力，不推荐用于Coulomb；用于LJ可接受
-4. **电荷组起源**: 引入电荷组是为了减少Coulomb截断假象，将效应从电荷-电荷降至偶极-偶极水平。使用PME后不再需要但保留用于性能优化
-5. **PME参数**: fourierspacing=0.12nm, pme-order=4 → 静电能精度约5×10⁻³。能量误差通常小于LJ误差，可略微增大间距
+**Key concepts**:
+1. **Three parts of the potential function**: (a) non-bonded terms – LJ/Buckingham + Coulomb/modified Coulomb (dynamic list of atom pairs); (b) bonded terms – bond stretching + angles + dihedrals (fixed list of atoms); (c) restraint terms – position/angle/distance/orientation/dihedral restraints
+2. **Verlet cut-off scheme**: The potential is shifted by a constant so that it is zero at the cut-off, and the potential is then the exact integral of the force. In the group scheme this equality holds only if the potential is zero at the cut-off
+3. **Switch function vs shift function**: A switch multiplies by a function and a shift adds a function; there is no fundamental difference. Switching the potential can lead to artificially large forces, so it is not recommended for Coulomb; it is acceptable for LJ
+4. **Origin of charge groups**: Charge groups were introduced to reduce Coulomb cut-off artifacts, by reducing the effect from the charge-charge level to the dipole-dipole level. They are no longer needed with PME, but are kept for performance optimization
+5. **PME parameters**: fourierspacing=0.12nm, pme-order=4 → electrostatic energies accurate to about 5×10⁻³. The energy error is usually smaller than the LJ error, so the spacing can be increased slightly
 
-**重要公式**:
-- LJ力: F_i(r_ij) = (12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij
-- 反应场常数: k_rf = r_c⁻³·(ε_rf−ε_r)/(2ε_rf+ε_r), c_rf = r_c⁻¹·3ε_rf/(2ε_rf+ε_r)
-- 切换力: F_s(r) = α/r^(α+1) + A(r−r₁)² + B(r−r₁)³
-- 切换势: V_s(r) = 1/r^α − (A/3)(r−r₁)³ − (B/4)(r−r₁)⁴ − C
-- Ewald短程: V(r)=f·erfc(βr_ij)/r_ij·q_i·q_j
-- 广义RF常数: k_rf = r_c⁻³·[(ε_rf−ε_r)(1+κr_c)+½ε_rf(κr_c)²]/[(2ε_rf+ε_r)(1+κr_c)+ε_rf(κr_c)²]
+**Key formulas**:
+- LJ force: F_i(r_ij) = (12C^(12)/r^13 − 6C^(6)/r^7)·r_ij/r_ij
+- Reaction-field constants: k_rf = r_c⁻³·(ε_rf−ε_r)/(2ε_rf+ε_r), c_rf = r_c⁻¹·3ε_rf/(2ε_rf+ε_r)
+- Switched force: F_s(r) = α/r^(α+1) + A(r−r₁)² + B(r−r₁)³
+- Switched potential: V_s(r) = 1/r^α − (A/3)(r−r₁)³ − (B/4)(r−r₁)⁴ − C
+- Ewald short-range: V(r)=f·erfc(βr_ij)/r_ij·q_i·q_j
+- Generalized RF constant: k_rf = r_c⁻³·[(ε_rf−ε_r)(1+κr_c)+½ε_rf(κr_c)²]/[(2ε_rf+ε_r)(1+κr_c)+ε_rf(κr_c)²]
 
-Sources: GROMACS 2019.6 中文译版, §5.5.1
+Sources: GROMACS 2019.6 manual, §5.5.1

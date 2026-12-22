@@ -93,26 +93,26 @@ Building GROMACS 2026.2 on a Linux workstation with NVIDIA GPU:
 - **Ch 3**: Known issues with specific compiler/platform combinations
 - **Ch 12**: Common build errors
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 源外构建 | out-of-source build | CMake 推荐方式 |
-| 构建目录 | build directory | 独立于源码目录 |
-| 编译器 | compiler | 推荐 gcc 最新版本 |
-| 快速傅里叶变换 | Fast Fourier Transform (FFT) | 必需库，推荐 FFTW3 |
-| 单精度/双精度 | single/double precision | 默认混合精度模式 |
-| SIMD 指令集 | SIMD instruction set | SSE2, AVX, AVX2, AVX-512 等 |
-| MPI 并行 | MPI parallelization | 多节点运行需要 MPI |
-| OpenMP 线程 | OpenMP threading | 单节点内并行 |
-| CUDA GPU 加速 | CUDA GPU acceleration | NVIDIA GPU |
-| OpenCL GPU 加速 | OpenCL GPU acceleration | 跨厂商 GPU |
-| 共享库/静态库 | shared/static libraries | 链接方式 |
-| 回归测试路径 | regression test path | 验证构建正确性 |
-| 安装前缀 | install prefix | CMAKE_INSTALL_PREFIX |
-| 调试模式 | Debug build type | 开发时使用 |
-| 只构建 mdrun | build mdrun only | 集群后端节点 |
+| Term | Notes |
+|------|-------|
+| out-of-source build | Approach recommended with CMake |
+| build directory | Separate from the source directory |
+| compiler | Latest version of gcc recommended |
+| Fast Fourier Transform (FFT) | Required library, FFTW3 recommended |
+| single/double precision | Mixed-precision mode is the default |
+| SIMD instruction set | SSE2, AVX, AVX2, AVX-512, etc. |
+| MPI parallelization | MPI is needed for multi-node runs |
+| OpenMP threading | Parallelization within a single node |
+| CUDA GPU acceleration | NVIDIA GPUs |
+| OpenCL GPU acceleration | Cross-vendor GPUs |
+| shared/static libraries | Linking method |
+| regression test path | Verifies that the build is correct |
+| install prefix | CMAKE_INSTALL_PREFIX |
+| Debug build type | Used during development |
+| build mdrun only | Cluster back-end nodes |
 
-**关键概念**: GROMACS 使用 CMake 构建系统（版本 3.4.3+）。推荐流程是"源外构建" -- 在源代码目录外创建独立的构建目录。最重要的构建选项包括：-DGMX_GPU 选择 GPU 后端，-DGMX_MPI 启用 MPI，-DGMX_FFT_LIBRARY 选择 FFT 库。对多数用户，FFTW3 提供最佳性能，可使用 -DGMX_BUILD_OWN_FFTW=ON 让 CMake 自动下载构建。单精度（默认混合精度）即可满足绝大多数模拟需求。构建完成后使用 make check 验证正确性，source GMXRC 设置环境。
+**Key concepts**: GROMACS uses the CMake build system (version 3.4.3+). The recommended procedure is an "out-of-source build": create a separate build directory outside the source directory. The most important build options include: -DGMX_GPU to select the GPU backend, -DGMX_MPI to enable MPI, and -DGMX_FFT_LIBRARY to select the FFT library. For most users FFTW3 provides the best performance, and -DGMX_BUILD_OWN_FFTW=ON can be used to have CMake download and build it automatically. Single precision (mixed precision by default) is sufficient for the vast majority of simulations. After the build completes, use make check to verify correctness and source GMXRC to set up the environment.
 
-Sources: GROMACS 2019.6 中文译版 (§2.1-2.3)
+Sources: GROMACS 2019.6 manual (§2.1-2.3)

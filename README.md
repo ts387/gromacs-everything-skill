@@ -2,15 +2,15 @@
 
 # GROMACS 2026.2 · Code-Writing Skill
 
-> *官方手册蒸馏 · 40 章结构化知识库 · Lemkul 教程融合 · 中文全译版映射*
+> *Official manual, distilled · 40-chapter structured knowledge base · Lemkul tutorials integrated · GROMACS 2019.6 manual mapped in full*
 >
-> `GROMACS 2026.2` · `分子动力学模拟` · `实操优先` · `全量可溯源`
+> `GROMACS 2026.2` · `Molecular dynamics` · `Practice first` · `Fully traceable`
 
 [![Manual](https://img.shields.io/badge/Reference%20Manual-953%20pages-00A86B)](https://manual.gromacs.org/2026.2/manual-2026.2.pdf)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-6C47FF)](https://claude.ai/code)
 [![Chapters](https://img.shields.io/badge/Chapters-40-6495ED)](chapters/)
 [![Tutorials](https://img.shields.io/badge/Lemkul%20Tutorials-8%20integrated-FF6B6B)](https://www.mdtutorials.com/gmx/)
-[![Chinese](https://img.shields.io/badge/中文术语-40%20chapters-FFA500)](#知识体系)
+[![Terminology](https://img.shields.io/badge/Terminology-40%20chapters-FFA500)](#knowledge-system)
 [![License](https://img.shields.io/badge/License-LGPL%202.1%2B-blue)](https://www.gnu.org/licenses/lgpl-2.1.html)
 
 | <img src="image-1.png" width="350"> | <img src="image.png" width="320"> |
@@ -18,17 +18,17 @@
 
 <br>
 
-**GROMACS 2026.2 Reference Manual (953 页) + Justin Lemkul 9 个实操教程 + GROMACS 2019.6 中文教程 —— 以实操为中心的分子动力学技术参考**
+**GROMACS 2026.2 Reference Manual (953 pages) + 9 hands-on tutorials by Justin Lemkul + the GROMACS 2019.6 manual: a practice-centered technical reference for molecular dynamics**
 
-手册为骨 · 教程为肉 · 全量可溯源
+The manual is the skeleton · The tutorials are the flesh · Everything is traceable
 
-`本项目不替代官方文档，而是将其组织为 AI 可直接使用的结构化知识`
+`This project does not replace the official documentation; it organizes it into structured knowledge that an AI can use directly`
 
 
 >
 > [Official 2026.2 Manual](./books/manual-2026.2.pdf) | [Online Version](https://manual.gromacs.org/2026.2/manual-2026.2.pdf) 
 >
-> [Justin Lemkul Tutorials](http://www.mdtutorials.com/gmx/) | [中文手册](./books/gromacs中文手册/)
+> [Justin Lemkul Tutorials](http://www.mdtutorials.com/gmx/) | [GROMACS 2019.6 Manual](./books/gromacs-manual-2019.6/)
 > 
 > [Skill](./SKILL.md) | [Cheatsheet](./cheatsheet.md) | [Glossary](./glossary.md) | [Patterns](./patterns.md)
 
@@ -36,376 +36,381 @@
 
 ---
 
-## 目录
+## Contents
 
-- [概述](#概述)
-- [知识体系](#知识体系)
-- [仓库结构](#仓库结构)
-- [安装与使用](#安装与使用)
-- [查询路由](#查询路由)
-- [每章结构](#每章结构)
-- [三大知识源](#三大知识源)
-- [可溯源性](#可溯源性)
-- [核心框架](#核心框架)
-- [工作流模式](#工作流模式)
-- [核心能力](#核心能力)
-- [相关资源](#相关资源)
-- [使用路线](#使用路线)
-- [Skill更新说明](#skill更新说明)
+- [Overview](#overview)
+- [Knowledge System](#knowledge-system)
+- [Repository Structure](#repository-structure)
+- [Installation and Usage](#installation-and-usage)
+- [Query Routing](#query-routing)
+- [Chapter Structure](#chapter-structure)
+- [Three Knowledge Sources](#three-knowledge-sources)
+- [Traceability](#traceability)
+- [Core Frameworks](#core-frameworks)
+- [Workflow Patterns](#workflow-patterns)
+- [Core Capabilities](#core-capabilities)
+- [Related Resources](#related-resources)
+- [Recommended Route](#recommended-route)
+- [Skill Changelog](#skill-changelog)
 ---
 
-## 概述
+## Overview
 
-本仓库将 [GROMACS 2026.2 Reference Manual (953 页)](https://manual.gromacs.org/2026.2/manual-2026.2.pdf) 与 [Justin Lemkul 的 9 个实操教程](http://www.mdtutorials.com/gmx/) 以及 [GROMACS 2019.6 中文教程](./books/gromacs中文手册/) 蒸馏为一个**统一的、结构化的** Claude Code Skill 知识库，覆盖从 PDB 准备、力场选择、系统构建，到能量最小化、NVT/NPT 平衡、生产 MD、轨迹分析、自由能计算、增强采样、配体参数化、膜蛋白模拟、虚拟位点的完整 GROMACS 工作流 —— 共 **40 章**。
+This repository distills the [GROMACS 2026.2 Reference Manual (953 pages)](https://manual.gromacs.org/2026.2/manual-2026.2.pdf), [Justin Lemkul's 9 hands-on tutorials](http://www.mdtutorials.com/gmx/) and the [GROMACS 2019.6 manual](./books/gromacs-manual-2019.6/) into one **unified, structured** Claude Code Skill knowledge base. It covers the complete GROMACS workflow in **40 chapters**: PDB preparation, force field selection, system building, energy minimization, NVT/NPT equilibration, production MD, trajectory analysis, free energy calculations, enhanced sampling, ligand parametrization, membrane protein simulation and virtual sites.
 
-**核心设计理念**：这是一个**代码编写与实操技能**。每章以「怎么做」为核心，精确到命令行和 .mdp 参数级别。Lemkul 教程的实操工作流**已融入**对应的官方手册章节中（而非独立追加），中文手册的理论内容已**逐章映射**到英文手册对应章节。
+**Core design idea**: this is a **code-writing and hands-on skill**. Every chapter centers on "how to do it", down to the command line and the individual .mdp parameter. The practical workflows from the Lemkul tutorials are **integrated into** the corresponding manual chapters (not appended separately), and the theory in the 2019.6 manual is **mapped chapter by chapter** onto the corresponding chapters of the 2026.2 manual.
 
-| 数据源 | 角色 | 规模 | 特色 |
+| Source | Role | Size | Characteristics |
 |--------|------|------|------|
-| GROMACS 2026.2 Reference Manual | 骨架 —— 完整命令参考、.mdp 参数全表、算法方法论 | 953 页 | 按主题组织，涵盖所有 gmx 工具和理论背景 |
-| Justin Lemkul 实操教程 | 血肉 —— 可复用的端到端 MD 工作流 | 8 个教程 (68 个步骤文件) | 分步实操, 完整命令序列, 常见陷阱标注 |
-| GROMACS 2019.6 中文教程 | 脉络 —— 全量中文术语与理论推导 | 全手册翻译 | 中英术语对照, 公式推导, 算法详述, 40 章全覆盖 |
+| GROMACS 2026.2 Reference Manual | Skeleton: complete command reference, full .mdp parameter tables, algorithms and methodology | 953 pages | Organized by topic; covers all gmx tools and the theoretical background |
+| Justin Lemkul's hands-on tutorials | Flesh: reusable end-to-end MD workflows | 8 tutorials (68 step files) | Step-by-step practice, complete command sequences, common pitfalls marked |
+| GROMACS 2019.6 manual | Connective tissue: full terminology and theoretical derivations | Full manual | Terminology tables, formula derivations, detailed algorithm descriptions, all 40 chapters covered |
 
 ---
 
-## 知识体系
+## Knowledge System
 
-### 全景图
+### Overview Map
 
 ```
-┌──────────────────────────────────────────────────────────────────────────┐
-│                 GROMACS 2026.2 · Code-Writing Skill                       │
-│              40 章 · Lemkul 教程融合 · 40 章中文术语全覆盖                   │
-├────────────────────┬───────────────────────┬──────────────────────────────┤
-│  实用指南 (7 章)     │  参考手册 (9 章)        │  理论背景 (11 章)              │
-├────────────────────┼───────────────────────┼──────────────────────────────┤
-│ ch01 下载与安装       │ ch08 力场 [+tutorial]   │ ch17 引言                     │
-│ ch02 安装指南         │   CGenFF 配体参数化      │ ch18 定义与单位               │
-│ ch03 已知问题         │ ch09 MDP 参数            │ ch19 PBC & MD                 │
-│ ch04 快速入门         │ ch10 mdrun 特性          │ ch20 约束与耦合               │
-│ ch05 体系准备 [+tutorial]│ ch11 性能调优            │ ch21 自由能 [+tutorial]        │
-│   Lysozyme 12步工作流 │ ch12 常见错误 [+tutorial] │ ch22 并行化                   │
-│ ch06 长时模拟         │   膜/配体/FE/伞形故障排查  │ ch23 非键相互作用             │
-│ ch07 FAQs            │ ch13 命令参考             │ ch24 键合相互作用             │
-│                      │ ch14 术语表               │ ch25 高级相互作用 [+tutorial]  │
-│                      │ ch15 验证                 │ ch26 拓扑                    │
-│                      │ ch16 How-To [+tutorial]   │ ch27 文件格式                 │
-│                      │   膜蛋白/双相系统构建       │                             │
-├────────────────────┼───────────────────────┼──────────────────────────────┤
-│  专项方法 (4 章)     │  运行与分析 (4 章)       │  附录 (5 章)                   │
-├────────────────────┼───────────────────────┼──────────────────────────────┤
-│ ch28 自由能与牵引     │ ch31 运行参数              │ ch35 参考文献                   │
-│   [+tutorial]       │ ch32 分析 [+tutorial]    │ ch36 开发者指南                │
-│   伞形采样 4 步工作流  │ ch39 高级 MDP            │ ch37 Doxygen                  │
-│ ch29 AWH             │                          │ ch38 发布说明                   │
-│ ch30 高级方法         │                          │ ch40 教程资源                   │
-│   QM/MM/PLUMED/NNP  │                          │ ch40 教程资源                   │
-└────────────────────┴───────────────────────┴──────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                          GROMACS 2026.2 · Code-Writing Skill                           │
+│       40 chapters · Lemkul tutorials integrated · terminology in all 40 chapters       │
+├──────────────────────────┬─────────────────────────────┬───────────────────────────────┤
+│ Practical guides (7)     │ Reference (9)               │ Theory (11)                   │
+├──────────────────────────┼─────────────────────────────┼───────────────────────────────┤
+│ ch01 Downloads           │ ch08 Force fields           │ ch17 Introduction             │
+│ ch02 Installation        │   [+tutorial]               │ ch18 Definitions & units      │
+│ ch03 Known issues        │   CGenFF ligand params      │ ch19 PBC & MD                 │
+│ ch04 Getting started     │ ch09 MDP parameters         │ ch20 Constraints & coupling   │
+│ ch05 System prep         │ ch10 mdrun features         │ ch21 Free energy [+tutorial]  │
+│   [+tutorial]            │ ch11 Performance tuning     │ ch22 Parallelization          │
+│   Lysozyme, 12 steps     │ ch12 Common errors          │ ch23 Non-bonded               │
+│ ch06 Long simulations    │   [+tutorial]               │ ch24 Bonded                   │
+│ ch07 FAQs                │   Membrane/ligand/FE/       │ ch25 Advanced interactions    │
+│                          │   umbrella fixes            │   [+tutorial]                 │
+│                          │ ch13 Command reference      │ ch26 Topologies               │
+│                          │ ch14 Terminology            │ ch27 File formats             │
+│                          │ ch15 Validation             │                               │
+│                          │ ch16 How-To [+tutorial]     │                               │
+│                          │   Membrane/biphasic builds  │                               │
+├──────────────────────────┼─────────────────────────────┼───────────────────────────────┤
+│ Special methods (4)      │ Running & analysis (4)      │ Appendices (5)                │
+├──────────────────────────┼─────────────────────────────┼───────────────────────────────┤
+│ ch28 Free energy & pull  │ ch31 Run parameters         │ ch35 Bibliography             │
+│   [+tutorial]            │ ch32 Analysis [+tutorial]   │ ch36 Developer guide          │
+│   Umbrella, 4 steps      │ ch39 Advanced MDP           │ ch37 Doxygen                  │
+│ ch29 AWH                 │                             │ ch38 Release notes            │
+│ ch30 Advanced methods    │                             │ ch40 Tutorials & resources    │
+│   QM/MM, PLUMED, NNP     │                             │                               │
+└──────────────────────────┴─────────────────────────────┴───────────────────────────────┘
 ```
 
-### 核心命令覆盖
+### Core Command Coverage
 
-| 命令 | 章节 | 覆盖内容 |
+| Command | Chapters | Covers |
 |------|:---:|------|
-| **gmx pdb2gmx** | ch05, ch08, ch13, ch26 | 拓扑生成、力场选择、端基处理、H原子处理 |
-| **gmx editconf** | ch05, ch16 | 盒子定义、dodecahedron/cubic/octahedron、膜系统定向 |
-| **gmx solvate** | ch05, ch16 | 溶剂化、spc216.gro、非水溶剂、膜系统水删除 |
-| **gmx genion** | ch05, ch13 | 离子添加、-neutral、-conc、离子命名规则 |
-| **gmx grompp** | ch05, ch09, ch12 | 预处理、.mdp 验证、常见错误、-maxwarn 警告 |
-| **gmx mdrun** | ch05, ch10, ch11 | 生产 MD、GPU 加速、多模拟、checkpoint 重启 |
-| **gmx energy** | ch32 | 能量项提取、温度/压力/密度监控 |
-| **gmx rms / rmsf** | ch32 | RMSD/RMSF 计算、拟合选择、Backbone vs Cα |
-| **gmx gyrate / dssp / hbond** | ch32 | 紧致度、二级结构、氢键 (GROMACS 特定判据) |
-| **gmx trjconv** | ch32 | 周期性校正、-pbc mol -center |
-| **gmx bar** | ch21, ch44(已融合) | BAR 自由能分析 |
-| **gmx wham** | ch28 | WHAM 伞形采样 PMF 重建 |
-| **gmx order / density / msd** | ch16 | 膜分析 (氘序参数/密度剖面/侧向扩散) |
-| **gmx make_ndx** | ch16, ch32 | 自定义索引组 |
-| **gmx genrestr** | ch08 | 配体位置限制生成 |
-| **gmx insert-molecules** | ch16, ch47(已融合) | 双相系统/非水溶剂插入 |
+| **gmx pdb2gmx** | ch05, ch08, ch13, ch26 | Topology generation, force field selection, terminus handling, hydrogen handling |
+| **gmx editconf** | ch05, ch16 | Box definition, dodecahedron/cubic/octahedron, membrane system orientation |
+| **gmx solvate** | ch05, ch16 | Solvation, spc216.gro, non-water solvents, water deletion in membrane systems |
+| **gmx genion** | ch05, ch13 | Adding ions, -neutral, -conc, ion naming rules |
+| **gmx grompp** | ch05, ch09, ch12 | Preprocessing, .mdp validation, common errors, -maxwarn warnings |
+| **gmx mdrun** | ch05, ch10, ch11 | Production MD, GPU acceleration, multi-simulation, checkpoint restarts |
+| **gmx energy** | ch32 | Extracting energy terms, monitoring temperature/pressure/density |
+| **gmx rms / rmsf** | ch32 | RMSD/RMSF calculation, fit selection, Backbone vs Cα |
+| **gmx gyrate / dssp / hbond** | ch32 | Compactness, secondary structure, hydrogen bonds (GROMACS-specific criteria) |
+| **gmx trjconv** | ch32 | Periodicity correction, -pbc mol -center |
+| **gmx bar** | ch21, ch44 (merged) | BAR free energy analysis |
+| **gmx wham** | ch28 | WHAM reconstruction of umbrella sampling PMFs |
+| **gmx order / density / msd** | ch16 | Membrane analysis (deuterium order parameters/density profiles/lateral diffusion) |
+| **gmx make_ndx** | ch16, ch32 | Custom index groups |
+| **gmx genrestr** | ch08 | Generating ligand position restraints |
+| **gmx insert-molecules** | ch16, ch47 (merged) | Biphasic systems/insertion of non-water solvents |
 
 ---
 
-## 仓库结构
+## Repository Structure
 
 ```
 .
-├── SKILL.md                           # 主索引 —— Core Frameworks · 40 章索引 · 主题索引 · 溯源指南
-├── README.md                          # 本文件
+├── SKILL.md                           # Main index: Core Frameworks · 40-chapter index · topic index · tracing guide
+├── README.md                          # This file
 │
-├── chapters/                          # 核心产出 —— 40 章独立知识单元
-│   ├── ch05-system-preparation.md     # 体系准备 [+tutorial] Lysozyme 12步完整工作流
-│   ├── ch08-force-fields-overview.md  # 力场 [+tutorial] CGenFF 配体参数化 + 力场修改
-│   ├── ch09-mdp-options.md            # MDP 参数 [+中文] 积分器/耦合/约束/静电参数
-│   ├── ch12-common-errors.md          # 常见错误 [+tutorial] 膜/配体/FE/伞形故障排查
-│   ├── ch16-how-to-guides.md          # How-To [+tutorial] 膜蛋白 InflateGRO + 双相系统
-│   ├── ch21-algorithms-free-energy.md # 自由能 [+tutorial +中文] TI/FEP/BAR + 实操工作流
-│   ├── ch25-interactions-advanced.md  # 高级相互作用 [+tutorial +中文] 虚拟位点 + 软核理论
-│   ├── ch28-special-free-energy.md    # 自由能与牵引 [+tutorial] 伞形采样 4 步工作流
-│   ├── ch32-analysis.md               # 分析 [+tutorial +中文] 分析工作流 + 中文术语
+├── chapters/                          # Core output: 40 self-contained chapters
+│   ├── ch05-system-preparation.md     # System preparation [+tutorial] complete 12-step lysozyme workflow
+│   ├── ch08-force-fields-overview.md  # Force fields [+tutorial] CGenFF ligand parametrization + force field modification
+│   ├── ch09-mdp-options.md            # MDP parameters [+terminology] integrators/coupling/constraints/electrostatics
+│   ├── ch12-common-errors.md          # Common errors [+tutorial] membrane/ligand/FE/umbrella troubleshooting
+│   ├── ch16-how-to-guides.md          # How-To [+tutorial] membrane proteins with InflateGRO + biphasic systems
+│   ├── ch21-algorithms-free-energy.md # Free energy [+tutorial +terminology] TI/FEP/BAR + practical workflows
+│   ├── ch25-interactions-advanced.md  # Advanced interactions [+tutorial +terminology] virtual sites + soft-core theory
+│   ├── ch28-special-free-energy.md    # Free energy and pulling [+tutorial] 4-step umbrella sampling workflow
+│   ├── ch32-analysis.md               # Analysis [+tutorial +terminology] analysis workflow + terminology
 │   └── ... (40 files total, ~3,700 lines)
 │
-├── patterns.md                        # 20+ 标准 MD 工作流模式 (含 Lemkul 教程模式)
-├── cheatsheet.md                      # 速查：决策规则 · 热浴/压浴矩阵 · 教程命令 · 膜参数 · 中文参数速查
-├── glossary.md                        # ~150 GROMACS 核心术语 (含中文扩展), 附章节引用
+├── patterns.md                        # 20+ standard MD workflow patterns (including the Lemkul tutorial patterns)
+├── cheatsheet.md                      # Quick reference: decision rules · thermostat/barostat matrix · tutorial commands · membrane parameters · parameter lookup
+├── glossary.md                        # ~150 core GROMACS terms (including the 2019.6 manual additions), with chapter references
 │
-└── books/                             # 原始资料
-    ├── manual-2026.2.pdf              # GROMACS 2026.2 Reference Manual (953 页)
-    ├── gromacs中文手册/                 # GROMACS 2019.6 中文教程（全手册翻译）
-    └── mdtutorials/                   # Justin Lemkul 8 个实操教程 (Markdown)
-        ├── 02_Lysozyme_in_Water/      # 溶菌酶基础教程 (12 步)
-        ├── 03_Membrane_Protein/       # 膜蛋白 KALP15 in DPPC (11 步)
-        ├── 04_Protein-Ligand_Complex/  # 蛋白-配体复合物 (11 步)
-        ├── 05_Methane_FE/             # 甲烷 vdW 自由能 (10 步)
-        ├── 06_Ethanol_FE/             # 乙醇水合自由能 (6 步)
-        ├── 08_Umbrella_Sampling/      # 伞形采样 (9 步)
-        ├── 09_Biphasic_Systems/       # 双相系统 (4 步)
-        └── 10_Virtual_Sites/          # 虚拟位点 (5 步)
+└── books/                             # Source material
+    ├── manual-2026.2.pdf              # GROMACS 2026.2 Reference Manual (953 pages)
+    ├── gromacs-manual-2019.6/         # GROMACS 2019.6 manual (full manual, see the note below)
+    ├── gromacs-manual-5.0.2-chinese.pdf  # GROMACS 5.0.2 manual, Chinese edition (PDF, not translated)
+    └── mdtutorials/                   # Justin Lemkul's 8 hands-on tutorials (Markdown)
+        ├── 02_Lysozyme_in_Water/      # Basic lysozyme tutorial (12 steps)
+        ├── 03_Membrane_Protein/       # Membrane protein, KALP15 in DPPC (11 steps)
+        ├── 04_Protein-Ligand_Complex/  # Protein-ligand complex (11 steps)
+        ├── 05_Methane_FE/             # Methane vdW free energy (10 steps)
+        ├── 06_Ethanol_FE/             # Ethanol hydration free energy (6 steps)
+        ├── 08_Umbrella_Sampling/      # Umbrella sampling (9 steps)
+        ├── 09_Biphasic_Systems/       # Biphasic systems (4 steps)
+        └── 10_Virtual_Sites/          # Virtual sites (5 steps)
 ```
+
+> **Note on `books/gromacs-manual-2019.6/`**: this text was converted by OCR from a Chinese edition of the GROMACS 2019.6 manual and then translated back into English, with the wording aligned to the official 2019.6 documentation. The section (§) and page (↪) numbers are those of the Chinese edition. Where it matters, check the official documentation.
 
 ---
 
-## 安装与使用
+## Installation and Usage
 
-### 安装
+### Installation
 
 ```bash
-# 方式 1: 手动克隆（推荐）
-# gromacs为skill名
+# Option 1: clone manually (recommended)
+# "gromacs" is the skill name
 git clone https://github.com/MaybeBio/Gromacs-Everything-Skill ~/.claude/skills/gromacs
 
-# 方式 2: 使用 npx
-# 同样文件夹名即skill名 gromacs，但只有SKILL.md文件，其余reference全无
+# Option 2: use npx
+# The folder name is again the skill name, gromacs, but you only get SKILL.md; all other reference files are missing
 npx skills add MaybeBio/Gromacs-Everything-Skill -a claude-code
 
 ```
 
-### 在 Claude Code 中调用
+### Calling the Skill in Claude Code
 
-Skill 加载后，可直接在对话中查询或手动触发 `/gromacs`：
+Once the skill is loaded, ask questions directly in the conversation or trigger it manually with `/gromacs`:
 
 ```
-▸ 我的蛋白质体系怎么选力场和水模型？
-▸ 写一个完整的显式水 MD 流程 (pdb2gmx → editconf → ... → mdrun → analysis)
-▸ 如何用 CGenFF 给一个非标准小分子做 CHARMM 力场参数化？
-▸ 膜蛋白模拟的 .mdp 参数应该怎么设？semi-isotropic 是什么意思？
-▸ 自由能计算中 lambda 窗口怎么排？放电和 vdW 解耦哪个先做？
-▸ umbrella sampling 的 pull-coord1-k 设多少合适？
-▸ 虚拟位点怎么手动构建？HMR 和 vsites 哪个更实用？
-▸ LINCS warnings 怎么修？体系温度一直在漂怎么办？
-▸ 蛙跳式算法和速度Verlet算法有什么区别？(中文理论)
-▸ 非键相互作用的势能函数三部分是什么？(中文术语)
+▸ How do I choose a force field and water model for my protein system?
+▸ Write a complete explicit-water MD workflow (pdb2gmx → editconf → ... → mdrun → analysis)
+▸ How do I use CGenFF to parametrize a non-standard small molecule for the CHARMM force field?
+▸ How should I set the .mdp parameters for a membrane protein simulation? What does semi-isotropic mean?
+▸ How do I space the lambda windows in a free energy calculation? Which comes first, discharging or vdW decoupling?
+▸ What is a suitable pull-coord1-k for umbrella sampling?
+▸ How do I construct virtual sites by hand? Which is more practical, HMR or vsites?
+▸ How do I fix LINCS warnings? What if the system temperature keeps drifting?
+▸ What is the difference between the leap-frog and velocity Verlet algorithms? (theory)
+▸ What are the three parts of the potential function for non-bonded interactions? (terminology)
 ```
 
-示例参考[ test case](./test_case.md)
+For examples, see the [test case](./test_case.md)
 
-### 查询路由
+### Query Routing
 
-| 查询类型 | 目标文件 | 响应特征 |
+| Query type | Target file | Response characteristics |
 |----------|----------|----------|
-| 命令速查 | `cheatsheet.md` | 热浴/压浴矩阵 / 积分器选择 / 教程命令模板 |
-| 命令 & flag 语法 | `chapters/ch*-*.md` | 精确命令 + 完整 .mdp 参数 |
-| .mdp 参数查询 | `chapters/ch09-mdp-options.md` | 全部 MDP 参数 + 默认值 |
-| MD 工作流模板 | `patterns.md` | 13 步标准流程 / FE / umbrella / vsites 模式 |
-| 教程实操指南 | `ch05, ch08, ch16, ch21, ch25, ch28` | 完整命令序列 + 关键决策点 + 常见错误 |
-| 膜蛋白模拟 | `chapters/ch16-how-to-guides.md` | InflateGRO / 膜分析 / 脂质 Tm 表 |
-| 自由能方法论 | `chapters/ch21-algorithms-free-energy.md` | TI/BAR 理论 + 两步解耦工作流 |
-| 错误排查 | `chapters/ch12-common-errors.md` | 膜/配体/FE/伞形故障 3-4 种 + 修复 |
-| 术语定义 | `glossary.md` | 精确定义 + 归属章节 |
-| 中文理论 | 全部 40 章 | 每章附「中文术语对照」表 |
-| 系统学习 | `SKILL.md` → `chapters/*.md` | Core Frameworks → Chapter Index → Topic Index |
+| Command lookup | `cheatsheet.md` | Thermostat/barostat matrix / integrator selection / tutorial command templates |
+| Command & flag syntax | `chapters/ch*-*.md` | Exact commands + complete .mdp parameters |
+| .mdp parameter lookup | `chapters/ch09-mdp-options.md` | All MDP parameters + default values |
+| MD workflow templates | `patterns.md` | Standard 13-step workflow / FE / umbrella / vsites patterns |
+| Hands-on tutorial guides | `ch05, ch08, ch16, ch21, ch25, ch28` | Complete command sequences + key decision points + common errors |
+| Membrane protein simulation | `chapters/ch16-how-to-guides.md` | InflateGRO / membrane analysis / lipid Tm table |
+| Free energy methodology | `chapters/ch21-algorithms-free-energy.md` | TI/BAR theory + two-step decoupling workflow |
+| Troubleshooting | `chapters/ch12-common-errors.md` | 3-4 membrane/ligand/FE/umbrella failures + fixes |
+| Term definitions | `glossary.md` | Precise definition + home chapter |
+| Theory | All 40 chapters | Every chapter ends with a "Terminology" table |
+| Systematic study | `SKILL.md` → `chapters/*.md` | Core Frameworks → Chapter Index → Topic Index |
 
 ---
 
-## 每章结构
+## Chapter Structure
 
-每章按统一模板组织，支持快速定位：
+Every chapter follows the same template, so that you can find things quickly:
 
-| 区域 | 内容 |
+| Section | Content |
 |------|------|
-| **Core Idea** | 1-2 句话核心要点 |
-| **Frameworks Introduced** | 命名的框架/工作流，含「何时使用」和「如何操作」 |
-| **Key Concepts** | 5-10 个关键术语的精确定义 |
-| **Mental Models** | 「用 X 当 Y」「把 X 看作 Y」的思维模型 |
-| **Code Examples** | 精确命令序列 + .mdp 参数配置 |
-| **Practical Workflow** (tutorial 章) | 完整的端到端实操流程（命令 + 决策点 + 验证标准） |
-| **Anti-patterns** | 常见错误模式及原因 |
-| **中文术语对照** (所有章) | 中英术语对照表，附公式来源 |
-| **Key Takeaways** | 3-7 条必须记住的要点 |
-| **Connects To** | 与其它章节的交叉引用链 |
+| **Core Idea** | The key point in 1-2 sentences |
+| **Frameworks Introduced** | Named frameworks/workflows, with "when to use" and "how to" |
+| **Key Concepts** | Precise definitions of 5-10 key terms |
+| **Mental Models** | Ways of thinking such as "use X as Y" and "think of X as Y" |
+| **Code Examples** | Exact command sequences + .mdp parameter settings |
+| **Practical Workflow** (tutorial chapters) | Complete end-to-end procedure (commands + decision points + validation criteria) |
+| **Anti-patterns** | Common mistakes and their causes |
+| **Terminology** (all chapters) | Terminology table, with sources for the formulas |
+| **Key Takeaways** | 3-7 points you must remember |
+| **Connects To** | Cross-references to other chapters |
 
 ---
 
-## 三大知识源
+## Three Knowledge Sources
 
-| 维度 | GROMACS 2026.2 Manual | Lemkul 实操教程 | GROMACS 2019.6 中文教程 |
+| Dimension | GROMACS 2026.2 Manual | Lemkul tutorials | GROMACS 2019.6 manual |
 |------|:---:|:---:|:---:|
-| **定位** | 完整命令参考与算法理论 | 分步实操指南  | 全手册中文翻译与术语 |
-| **规模** | 953 页 PDF | 8 个教程 (68 个步骤文件) | ~19,000 行全手册翻译 |
-| **内容特色** | 所有 gmx 工具、.mdp 参数、算法详述、数学公式 | 完整命令序列、参数选择理由、错误陷阱标注、可执行工作流 | 公式推导、算法中文解释、中英术语对照、40 章全覆盖 |
-| **覆盖** | 40 章全主题覆盖 | 8 个关键场景 (基础→膜蛋白→配体→自由能→伞形→虚拟位点) | 全部 40 章术语与概念 |
-| **最适合** | 查命令 flag 和 .mdp 变量的精确含义 | 跟着做一遍完整的 MD 模拟 | 快速查找中英术语对应关系 |
-| **融合方式** | 每章独立知识单元 | **已融入**对应官方章节 (ch05/08/16/21/25/28/32) | **已全覆盖**至全部 40 章中文术语对照表 |
+| **Position** | Complete command reference and algorithm theory | Step-by-step practical guide  | Full manual text and terminology |
+| **Size** | 953-page PDF | 8 tutorials (68 step files) | ~19,000 lines, full manual |
+| **Content** | All gmx tools, .mdp parameters, detailed algorithms, mathematical formulas | Complete command sequences, reasons for parameter choices, pitfalls marked, executable workflows | Formula derivations, algorithm explanations, terminology tables, all 40 chapters covered |
+| **Coverage** | All topics across 40 chapters | 8 key scenarios (basics → membrane protein → ligand → free energy → umbrella → virtual sites) | Terms and concepts for all 40 chapters |
+| **Best for** | Looking up the exact meaning of command flags and .mdp variables | Working through a complete MD simulation once | Quickly looking up terms and definitions |
+| **How it is integrated** | One self-contained unit per chapter | **Integrated into** the corresponding manual chapters (ch05/08/16/21/25/28/32) | **Covered in full** by the terminology tables of all 40 chapters |
 
-### 中文手册逐章映射（GROMACS 2019.6 中文教程）
+### Section-by-Section Mapping of the GROMACS 2019.6 Manual
 
-| 中文手册章节 | → 英文章节 | 融入内容 |
+| 2019.6 manual section | → Chapter | Integrated content |
 |---|---|---|
-| §5.1-5.2 前言与简介 | → ch17 | 计算化学/MD/能量最小化中英术语 |
-| §5.3 定义与单位 | → ch18 | 符号约定、MD 单位体系、约化单位 |
-| §5.4 算法 (15 小节) | → ch19-22 | 蛙跳/Verlet/Trotter、恒温器/压浴、TI/慢增长、区域分解 |
-| §5.5 相互作用函数 (10 小节) | → ch23-25, ch08 | LJ/Buckingham/Coulomb、键合势、虚拟位点理论、力场家族 |
-| §5.6 拓扑 (7 小节) | → ch26-27 | 拓扑文件结构、.itp/.rtp/.hdb/.tdb、文件类型全表 |
-| §5.8 专题 (17 小节) | → ch28-30 | PMF/牵引/AWH/QM-MM/MiMiC/IMD/膜嵌入 |
-| §5.9 运行参数和程序 | → ch09, ch31, ch39 | MDP 参数分类、文件类型、高级参数 |
-| §3.1-3.2, §3.7 用户指南 | → ch01-16 | 下载、安装、快速入门、体系准备、FAQ、命令参考 |
-| §3.3-3.10 维续与错误处理 | → ch06, ch12 | 长期模拟续跑、常见错误诊断 |
+| §5.1-5.2 Preface and Introduction | → ch17 | Computational chemistry/MD/energy minimization terms |
+| §5.3 Definitions and Units | → ch18 | Notation, MD unit system, reduced units |
+| §5.4 Algorithms (15 subsections) | → ch19-22 | Leap-frog/Verlet/Trotter, thermostats/barostats, TI/slow growth, domain decomposition |
+| §5.5 Interaction Functions (10 subsections) | → ch23-25, ch08 | LJ/Buckingham/Coulomb, bonded potentials, virtual site theory, force field families |
+| §5.6 Topologies (7 subsections) | → ch26-27 | Topology file structure, .itp/.rtp/.hdb/.tdb, full table of file types |
+| §5.8 Special Topics (17 subsections) | → ch28-30 | PMF/pulling/AWH/QM-MM/MiMiC/IMD/membrane embedding |
+| §5.9 Run Parameters and Programs | → ch09, ch31, ch39 | MDP parameter categories, file types, advanced parameters |
+| §3.1-3.2, §3.7 User Guide | → ch01-16 | Download, installation, getting started, system preparation, FAQ, command reference |
+| §3.3-3.10 Continuation and Error Handling | → ch06, ch12 | Continuing long simulations, diagnosing common errors |
 
-### 可溯源性
+### Traceability
 
-每条命令和 .mdp 参数都可追溯回原始手册、教程或中文手册：
+Every command and .mdp parameter can be traced back to the original manual, the tutorials or the 2019.6 manual:
 
 ```
-查询: "sc-alpha soft-core free energy 自由能"
-  → ch21 Free Energy [+tutorial+中文] (Manual §21 + Lemkul FE 教程)
-  → ch25 Advanced Interactions [+tutorial+中文] (§4.5 软核相互作用 / §4.7 虚拟相互作用位点)
+Query: "sc-alpha soft-core free energy"
+  → ch21 Free Energy [+tutorial +terminology] (Manual §21 + Lemkul FE tutorials)
+  → ch25 Advanced Interactions [+tutorial +terminology] (§4.5 soft-core interactions / §4.7 virtual interaction sites)
   → cheatsheet.md Free Energy Quick Reference
-  → 原始教程: books/mdtutorials/05_Free_Energy_Calculations:Methane_in_Water/
-  → 中文理论: §3.12 自由能计算 (慢增长方法 + 热力学积分 + λ向量)
+  → Original tutorial: books/mdtutorials/05_Free_Energy_Calculations:Methane_in_Water/
+  → Theory: §3.12 Free energy calculations (slow-growth method + thermodynamic integration + λ vectors)
 ```
 
-三条追溯链路：
-1. **`SKILL.md` 主题索引** → 话题 → 对应章节
-2. **每章 `Connects To`** → 交叉引用其它相关章节
-3. **books/ 原始资料** → PDF 手册 + mdtutorials/ 原始教程文件 + 中文译版
+Three ways to trace something:
+1. **`SKILL.md` topic index** → topic → corresponding chapter
+2. **`Connects To` in each chapter** → cross-references to other related chapters
+3. **Source material in books/** → PDF manual + original tutorial files in mdtutorials/ + the 2019.6 manual
 
 
 ---
 
-## 章节覆盖度
+## Chapter Coverage
 
-| 来源 | 总规模 | 已蒸馏 | 覆盖率 |
+| Source | Total size | Distilled | Coverage |
 |------|:---:|:---:|:---:|
-| GROMACS 2026.2 Reference Manual | 953 页 | 40 章 (全量 API + MDP 参数) | **~95%** |
-| Lemkul 实操教程 | 8 个教程 | 全部融入对应官方章节 | **100%** |
-| GROMACS 2019.6 中文教程 | 全手册翻译 | 中文术语/概念覆盖全部 40 章 | **100%** |
+| GROMACS 2026.2 Reference Manual | 953 pages | 40 chapters (full API + MDP parameters) | **~95%** |
+| Lemkul tutorials | 8 tutorials | All integrated into the corresponding manual chapters | **100%** |
+| GROMACS 2019.6 manual | Full manual | Terms/concepts cover all 40 chapters | **100%** |
 
-### 富化标注统计
+### Enrichment Tags
 
-| 标注类型 | 章节数 | 章节列表 |
+| Tag | Chapters | Chapter list |
 |----------|:---:|------|
 | **[+tutorial]** | 8 | ch05, ch08, ch12, ch16, ch21, ch25, ch28, ch32 |
-| **[+中文]** | 40 | 全部 40 章（每章附「中文术语对照」表） |
+| **[+terminology]** | 40 | All 40 chapters (each has a "Terminology" table) |
 
 ---
 
-## 核心框架
+## Core Frameworks
 
-本技能内置以下 10 个核心决策框架，覆盖 GROMACS 模拟全流程的关键决策点：
+The skill has 10 built-in decision frameworks that cover the key decision points of a GROMACS simulation:
 
-| 框架 | 英文 | 核心内容 |
+| # | Framework | Core content |
 |------|------|----------|
-| 1 | 6-phase Simulation Pipeline | 每次模拟的完整路径：体系准备 → EM → NVT → NPT → MD → 分析 |
-| 2 | Force Field Selection Heuristic | 蛋白质? 膜? 小分子? 不同场景不同选择（AMBER/CHARMM/GROMOS/OPLS） |
-| 3 | Thermostat/Barostat Decision Matrix | 不同阶段用不同的耦合：Berendsen（快速松弛）、V-rescale/Nose-Hoover（生产）、PR barostat |
-| 4 | Timestep Selection | 1fs/2fs/4fs/5fs 分别适用什么场景，配合约束算法选择 |
-| 5 | PME Tuning Rule | rcoulomb = rvdw = rlist, fourierspacing = 0.12，GPU-resident 模式优化 |
-| 6 | Box Selection Principle | 球形溶质用菱形十二面体，节省 29% 溶剂原子 |
-| 7 | Performance Optimization Priority | 8 个优化点按优先级排列：GPU 加速、MTS、PME rank 调优等 |
-| 8 | Free Energy Calculation Strategy | 5 种方法（TI/FEP/BAR/AWH/Umbrella）的适用场景对比 |
-| 9 | Constraint Algorithm Selection | LINCS/SHAKE/SETTLE 何时用哪个，配合时间步长选择 |
-| 10 | Error Diagnosis Heuristic | 9 种常见错误（LINCS warnings、非零电荷、PME 负载等）的快速诊断 |
+| 1 | 6-phase Simulation Pipeline | The complete path of every simulation: system preparation → EM → NVT → NPT → MD → analysis |
+| 2 | Force Field Selection Heuristic | Protein? Membrane? Small molecule? Different choices for different scenarios (AMBER/CHARMM/GROMOS/OPLS) |
+| 3 | Thermostat/Barostat Decision Matrix | Different coupling for different phases: Berendsen (fast relaxation), V-rescale/Nose-Hoover (production), PR barostat |
+| 4 | Timestep Selection | When 1 fs/2 fs/4 fs/5 fs is appropriate, together with the choice of constraint algorithm |
+| 5 | PME Tuning Rule | rcoulomb = rvdw = rlist, fourierspacing = 0.12, optimization for GPU-resident mode |
+| 6 | Box Selection Principle | Rhombic dodecahedron for spherical solutes, saves 29% of the solvent atoms |
+| 7 | Performance Optimization Priority | 8 optimizations in order of priority: GPU acceleration, MTS, PME rank tuning, etc. |
+| 8 | Free Energy Calculation Strategy | Comparison of when to use each of 5 methods (TI/FEP/BAR/AWH/Umbrella) |
+| 9 | Constraint Algorithm Selection | When to use LINCS/SHAKE/SETTLE, together with the choice of time step |
+| 10 | Error Diagnosis Heuristic | Quick diagnosis of 9 common errors (LINCS warnings, non-zero charge, PME load, etc.) |
 
 ---
 
-## 工作流模式
+## Workflow Patterns
 
-| 模式 | 适用场景 |
+| Pattern | When to use |
 |------|----------|
-| **Standard MD Workflow** | 任何从头开始的 MD 模拟（13 步完整流程） |
-| **Force Field Selection** | 为新体系选择交互参数 |
-| **Box Type Selection** | 定义模拟盒子类型（立方体/菱形十二面体/截角八面体） |
-| **Temperature Coupling** | 不同模拟阶段的热浴选择 |
-| **Pressure Coupling** | NPT 模拟阶段的压浴选择 |
-| **Constraint Algorithms** | 为更大时间步长约束键长 |
-| **PME Parameter Tuning** | 设置静电参数 |
-| **Performance Optimization** | 模拟速度慢时的优化策略 |
-| **Free Energy Calculation** | 计算结合自由能、溶剂化自由能 |
-| **Enhanced Sampling Decision Tree** | 选择增强采样方法（Umbrella/AWH/Replica exchange 等） |
-| **System Preparation Checklist** | 开始任何新模拟前的检查清单 |
-| **Common Error Diagnosis** | 错误症状快速诊断与修复 |
+| **Standard MD Workflow** | Any MD simulation started from scratch (complete 13-step workflow) |
+| **Force Field Selection** | Choosing interaction parameters for a new system |
+| **Box Type Selection** | Defining the simulation box type (cubic/rhombic dodecahedron/truncated octahedron) |
+| **Temperature Coupling** | Choosing a thermostat for the different simulation phases |
+| **Pressure Coupling** | Choosing a barostat for the NPT phase |
+| **Constraint Algorithms** | Constraining bond lengths to allow a larger time step |
+| **PME Parameter Tuning** | Setting the electrostatics parameters |
+| **Performance Optimization** | What to optimize when a simulation runs slowly |
+| **Free Energy Calculation** | Calculating binding and solvation free energies |
+| **Enhanced Sampling Decision Tree** | Choosing an enhanced sampling method (Umbrella/AWH/Replica exchange, etc.) |
+| **System Preparation Checklist** | Checks before starting any new simulation |
+| **Common Error Diagnosis** | Quickly diagnosing and fixing errors from their symptoms |
 
 ---
 
-## 核心能力
+## Core Capabilities
 
-| 领域 | 英文 | 涵盖内容 |
-|------|------|----------|
-| **模拟流程** | MD Pipeline | pdb2gmx → editconf → solvate → genion → grompp → mdrun (EM → NVT → NPT → MD) |
-| **力场** | Force Fields | AMBER99SB-ILDN, CHARMM36, GROMOS54A7, OPLS-AA/L |
-| **热浴/压浴** | Thermostats & Barostats | Berendsen, V-rescale, Nose-Hoover, Parrinello-Rahman |
-| **约束算法** | Constraints | LINCS, SHAKE, SETTLE |
-| **长程静电** | Long-range Electrostatics | PME, Ewald, PPPM, Reaction Field, FMM |
-| **自由能** | Free Energy | TI, FEP, BAR, MBAR, soft-core potentials |
-| **增强采样** | Enhanced Sampling | Replica exchange, expanded ensemble, AWH, umbrella sampling, metadynamics |
-| **GPU 加速** | GPU Acceleration | CUDA, OpenCL, SYCL, HIP, GPU-resident mode |
-| **并行化** | Parallelization | Domain decomposition, MPI, OpenMP |
-| **文件格式** | File Formats | .gro, .top, .itp, .mdp, .tpr, .xtc, .trr, .edr, .cpt, .ndx, .xvg |
-| **高级方法** | Advanced Methods | QM/MM (CP2K, MiMiC), Neural Network Potentials, MTS, HMR |
-
----
-
-## 相关资源
-
-### 官方 / Official
-
-| 资源 | 英文 | 链接 |
-|------|------|------|
-| GROMACS 官网 | Homepage | [gromacs.org](https://www.gromacs.org) |
-| 在线手册 | Online Manual | [manual.gromacs.org](https://manual.gromacs.org/current/index.html) |
-| 用户指南 | User Guide | [manual.gromacs.org/user-guide](https://manual.gromacs.org/current/user-guide/index.html) |
-| 官方教程 | Official Tutorials | [tutorials.gromacs.org](https://tutorials.gromacs.org) |
-| 源码仓库 | Source Code | [gitlab.com/gromacs/gromacs](https://gitlab.com/gromacs/gromacs) · [github.com/gromacs/gromacs](https://github.com/gromacs/gromacs) |
-| 官方论坛 | Forum | [gromacs.bioexcel.eu](https://gromacs.bioexcel.eu) |
-| Python API (gmxapi) | Python API | [manual.gromacs.org/gmxapi](https://manual.gromacs.org/current/gmxapi/index.html) |
-
-### 第三方 / Third-Party
-
-| 资源 | 英文 | 链接 |
-|------|------|------|
-| Justin Lemkul 教程 | MD Tutorials | [mdtutorials.com/gmx](http://www.mdtutorials.com/gmx) |
-| Gromacs 中文教程（旧版） |  | https://jerkwin.github.io/9999/10/31/GROMACS%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B/ | 
+| Area | Covers |
+|------|----------|
+| **MD Pipeline** | pdb2gmx → editconf → solvate → genion → grompp → mdrun (EM → NVT → NPT → MD) |
+| **Force Fields** | AMBER99SB-ILDN, CHARMM36, GROMOS54A7, OPLS-AA/L |
+| **Thermostats & Barostats** | Berendsen, V-rescale, Nose-Hoover, Parrinello-Rahman |
+| **Constraints** | LINCS, SHAKE, SETTLE |
+| **Long-range Electrostatics** | PME, Ewald, PPPM, Reaction Field, FMM |
+| **Free Energy** | TI, FEP, BAR, MBAR, soft-core potentials |
+| **Enhanced Sampling** | Replica exchange, expanded ensemble, AWH, umbrella sampling, metadynamics |
+| **GPU Acceleration** | CUDA, OpenCL, SYCL, HIP, GPU-resident mode |
+| **Parallelization** | Domain decomposition, MPI, OpenMP |
+| **File Formats** | .gro, .top, .itp, .mdp, .tpr, .xtc, .trr, .edr, .cpt, .ndx, .xvg |
+| **Advanced Methods** | QM/MM (CP2K, MiMiC), Neural Network Potentials, MTS, HMR |
 
 ---
 
-## 使用路线
+## Related Resources
+
+### Official
+
+| Resource | Link |
+|------|------|
+| GROMACS homepage | [gromacs.org](https://www.gromacs.org) |
+| Online Manual | [manual.gromacs.org](https://manual.gromacs.org/current/index.html) |
+| User Guide | [manual.gromacs.org/user-guide](https://manual.gromacs.org/current/user-guide/index.html) |
+| Official Tutorials | [tutorials.gromacs.org](https://tutorials.gromacs.org) |
+| Source Code | [gitlab.com/gromacs/gromacs](https://gitlab.com/gromacs/gromacs) · [github.com/gromacs/gromacs](https://github.com/gromacs/gromacs) |
+| Official Forum | [gromacs.bioexcel.eu](https://gromacs.bioexcel.eu) |
+| Python API (gmxapi) | [manual.gromacs.org/gmxapi](https://manual.gromacs.org/current/gmxapi/index.html) |
+
+### Third-Party
+
+| Resource | Link |
+|------|------|
+| Justin Lemkul's MD Tutorials | [mdtutorials.com/gmx](http://www.mdtutorials.com/gmx) |
+| GROMACS tutorials in Chinese (older version) | https://jerkwin.github.io/9999/10/31/GROMACS%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B/ | 
+
+---
+
+## Recommended Route
 
 ```
-GROMACS 官方用户指南 -> 第三方教程（Justin Lemkul）模拟 -> 实操: (本skill定位RAG -> 论坛问答 + 官方文档查证) -> Loop
+Official GROMACS user guide -> simulations from third-party tutorials (Justin Lemkul) -> hands-on work: (RAG lookup with this skill -> forum Q&A + checking against the official documentation) -> Loop
 ```
 
-> **核心原则 / Core Principle**: 用中学，一切第一性原理的引用论证，都以官方文档为准，本 skill 只是在传统 RAG 学习模式上加速收敛。
+> **Core Principle**: learn by doing. For any argument from first principles, the official documentation is authoritative; this skill only speeds up convergence within the traditional RAG learning mode.
 
 
 
 ---
 
-## Skill更新说明
+## Skill Changelog
 
-- 原始skill（v0.1.0） 仅蒸馏官方操作手册，重点在于api查询，技术手册查询辅助定位
-- 更新后skill（v0.2.0起） 添加一些第三方教程，侧重于实践导向；同时增加了中文手册资料（⚠️ 中文教程版本 更新未追及官方英文文档，待后续开源版中文教程资料更新） 
-- v0.3.0 增加了GROMACS 2019.6 中文教程（全手册翻译），覆盖全部40章中文术语对照
+- The original skill (v0.1.0) distilled only the official manual, with a focus on API lookup and on locating things in the technical manual
+- The updated skill (since v0.2.0) adds some third-party tutorials, with a focus on practice, as well as material from the Chinese edition of the manual (⚠️ that edition lags behind the official English documentation; it will be updated when a newer open-source Chinese edition becomes available) 
+- v0.3.0 added the GROMACS 2019.6 manual (Chinese translation of the full manual), with terminology tables covering all 40 chapters
 ---
 
 <div align="center">
 
-*基于 GROMACS 2026.2 Reference Manual + Justin Lemkul 8 个实操教程 + GROMACS 2019.6 中文教程。*
-*实操优先，精确到命令和 .mdp flag 级别，全量可溯源。*
+*Based on the GROMACS 2026.2 Reference Manual + Justin Lemkul's 8 hands-on tutorials + the GROMACS 2019.6 manual.*
+*Practice first, precise down to the command and .mdp flag, fully traceable.*
 
-[GROMACS 官方网站](https://www.gromacs.org) ·
-[在线手册](https://manual.gromacs.org) ·
-[Lemkul 教程](http://www.mdtutorials.com/gmx/) ·
-[用户论坛](https://gromacs.bioexcel.eu)
+[GROMACS website](https://www.gromacs.org) ·
+[Online manual](https://manual.gromacs.org) ·
+[Lemkul tutorials](http://www.mdtutorials.com/gmx/) ·
+[User forum](https://gromacs.bioexcel.eu)
 
 </div>
-

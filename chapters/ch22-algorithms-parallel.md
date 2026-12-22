@@ -65,42 +65,42 @@ GROMACS achieves high performance through domain decomposition (spatial) + MPI (
 - **Ch 11**: Performance tuning practical guide
 - **Ch 2**: Build configuration for parallelization
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 区域分解 | Domain decomposition (DD) | 将空间划分成平行六面体，每个MPI进程配一个域 |
-| 第八壳层法 | Eighth shell method | GROMACS使用的力分配方法，比半壳层法通信更少 |
-| 中点法 | Midpoint method | 某些系统更有优势的通信方法，将来可能实现 |
-| 区域分解单元 | DD cell | 1D/2D/3D格点划分的最小并行单元 |
-| 更新组 | Update group | 最小分配单位，含依赖关系的原子组(约束/虚拟位点) |
-| 坐标通信 | Coordinate communication | 沿x,y,z负方向移动至相邻区域 |
-| 力通信 | Force communication | 与坐标通信相反方向的力分配 |
-| 动态负载均衡 | Dynamic load balancing (DLB) | 独立调整各单元体积，失衡≥2%时自动开启 |
-| 交错格点 | Staggered grid | 2D/3D DD格点交错实现DLB，需双重距离检查 |
-| 负载失衡 | Load imbalance | 粒子分布/计算时间/统计涨落/通信差异导致 |
-| 最小缩放比例 | Minimum scaling | 每维度≥0.8，3D时体积可缩至0.5倍以补偿100%失衡 |
-| P-LINCS | Parallel LINCS | 处理跨域边界的键约束，通信几何中心+迭代 |
-| 相互作用范围 | Interaction range | r_c=max(rlist,rvdW,rcoul), 两体r_mb, 多体r_mb, 约束r_con |
-| 多程序多数据 | MPMD (Multiple Program Multiple Data) | 独立PME进程分离计算长程静电 |
-| PP进程 | Particle-Particle (PP) rank | 负责除PME外的所有计算 |
-| PME进程 | PME rank | 只负责PME网格计算，PP:PME≈3:1(长方体)或2:1(菱形十二面体) |
-| PME负载 | PME load | 理想占总计算负载25%-33% |
-| 铅笔分解 | Pencil decomposition | PME高度并行2D分解，区域形状类似铅笔 |
-| GPU重叠 | GPU overlap | DLB计时不包括MPI通信，CPU/GPU重叠工作 |
-| 笛卡尔排序 | Cartesian ordering | 用于3D环形网络的最优进程分配 |
+| Term | Notes |
+|------|-------|
+| Domain decomposition (DD) | Divides space into parallelepipeds, with one domain assigned to each MPI rank |
+| Eighth shell method | The force assignment method used by GROMACS, less communication than the half-shell method |
+| Midpoint method | A communication method that is more advantageous for certain systems, might be implemented in the future |
+| DD cell | Smallest parallel unit of the 1D/2D/3D grid division |
+| Update group | Minimum unit of partitioning, a group of atoms with dependencies (constraints/virtual sites) |
+| Coordinate communication | Moves data along the negative x,y,z directions to the neighboring domains |
+| Force communication | Force assignment in the opposite direction to the coordinate communication |
+| Dynamic load balancing (DLB) | Adjusts the volume of each cell independently, turned on automatically when the imbalance is ≥2% |
+| Staggered grid | The 2D/3D DD grids are staggered to achieve DLB, which requires two distance checks |
+| Load imbalance | Caused by differences in particle distribution/computation time/statistical fluctuation/communication |
+| Minimum scaling | ≥0.8 per dimension; in 3D the volume can shrink to a factor of 0.5 to compensate for an imbalance of 100% |
+| P-LINCS (Parallel LINCS) | Handles bond constraints that cross domain boundaries, communication of centers of geometry+iteration |
+| Interaction range | r_c=max(rlist,rvdW,rcoul), two-body r_mb, multi-body r_mb, constraints r_con |
+| MPMD (Multiple Program Multiple Data) | Dedicated PME ranks calculate the long-range electrostatics separately |
+| Particle-Particle (PP) rank | Responsible for all calculations except PME |
+| PME rank | Does only the PME mesh calculation, PP:PME≈3:1 (rectangular box) or 2:1 (rhombic dodecahedron) |
+| PME load | Ideally 25%-33% of the total calculation load |
+| Pencil decomposition | 2D decomposition of PME at high parallelization, the shape of the domains is similar to pencils |
+| GPU overlap | DLB timing does not include MPI communication, CPU/GPU work is overlapped |
+| Cartesian ordering | Optimal rank assignment for 3D torus networks |
 
-**关键概念**:
-1. **区域分解核心**: 将三斜晶胞划分为1D/2D/3D平行六面体。坐标沿负方向脉冲通信，力沿相反方向。第八壳层法通信量始终少于半壳层法
-2. **DLB自动调整**: 默认当力计算失衡导致性能损失≥2%时自动开启。测量不包括MPI通信。自2016.1起，若测量显示DLB导致性能下降则自动禁用
-3. **MPMD原理**: PME需要全局All-to-All通信但只需1/4到1/3进程。分离PP和PME进程后，通信量降为~1/16，可扩展到4倍以上进程
-4. **约束通信**: P-LINCS通信(lincs_order+1)根键远的坐标，应用到这些非局部键并进行迭代校正
-5. **最小单元尺寸**: L_C ≥ max(r_mb, r_con)，菱形十二面体时沿x和y方向长度为√(3/2)
+**Key concepts**:
+1. **Domain decomposition essentials**: The triclinic unit cell is divided into 1D/2D/3D parallelepipeds. Coordinates are communicated in pulses along the negative direction, forces in the opposite direction. The eighth shell method always requires less communication than the half-shell method
+2. **Automatic DLB adjustment**: By default, DLB is turned on automatically when the performance loss due to the force calculation imbalance is ≥2%. The measurement does not include MPI communication. As of 2016.1, DLB is disabled automatically when measurement indicates that it deteriorates performance
+3. **How MPMD works**: PME requires global All-to-All communication but needs only 1/4 to 1/3 of the ranks. When the PP and PME ranks are separated, the amount of communication is reduced to ~1/16, allowing scaling to 4 times as many ranks or more
+4. **Constraint communication**: P-LINCS communicates the coordinates of atoms up to (lincs_order+1) bonds away, applies LINCS to these non-local bonds and performs iterative corrections
+5. **Minimum cell size**: L_C ≥ max(r_mb, r_con); for a rhombic dodecahedron the length along the x and y directions is √(3/2)
 
-**重要公式**:
-- DD单元最小尺寸: L_C ≥ max(r_mb, r_con)
-- 菱形十二面体xy方向间距: 长度×√(3/2)
-- 默认DLB性能阈值: 2% (
-  性能损失在日志文件结尾报告)
+**Key formulas**:
+- Minimum DD cell size: L_C ≥ max(r_mb, r_con)
+- Rhombic dodecahedron spacing in the xy directions: length×√(3/2)
+- Default DLB performance threshold: 2% (
+  the performance loss is reported at the end of the log file)
 
-Sources: GROMACS 2019.6 中文译版, §5.4.15-5.4.16
+Sources: GROMACS 2019.6 manual, §5.4.15-5.4.16

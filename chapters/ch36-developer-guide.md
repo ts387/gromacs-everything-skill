@@ -41,38 +41,38 @@ The GROMACS developer guide covers coding standards, contribution workflow, and 
 - **Ch 2**: Build system details
 - **Ch 37**: Doxygen API documentation
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 开发者指南 | Developer Guide | GROMACS代码开发模式说明 |
-| 贡献 | Contribution | 帮助GROMACS发展 |
-| 编码标准 | Coding Standards | C++17标准、clang-format |
-| 合并请求 | Merge Request | 通过GitLab提交更改 |
-| 代码审查 | Code Review | 由核心开发者审查更改 |
-| CI/CD | Continuous Integration / Deployment | 自动测试多个平台 |
-| 回归测试 | Regression Tests | make check 验证正确性 |
-| 单元测试 | Unit Tests | Google Test框架 |
-| 性能测试 | Performance Tests | gmx nonbonded-benchmark |
-| 构建系统 | Build System | 基于CMake的选项系统 |
-| SIMD内部函数 | SIMD Intrinsics | C内部函数编译为SIMD指令 |
-| GPU加速 | GPU Acceleration | CUDA/OpenCL/SYCL/HIP后端 |
-| 区域分解 | Domain Decomposition | 空间并行化，单元间通信 |
-| 交叉编译 | Cross-Compiling | 为不同架构构建 |
-| Gerrit | Gerrit | GROMACS代码审查系统 |
-| Redmine | Redmine | 问题跟踪系统 |
-| 贡献者 | Contributors | 代码贡献者名单（第5章前言） |
-| LGPL | GNU Lesser General Public License | GROMACS使用的开放源码许可 |
-| 文件读取自动解压 | Automatic Gzip Decompression | 读取压缩文件时自动解压 |
-| 字节顺序 | Endianness | 运行输入文件和轨迹文件独立于硬件 |
-| 有损压缩 | Lossy Compression | 轨迹坐标压缩输出 |
-| x86/x86_64 | x86/x86_64 | SIMD支持的主流处理器架构 |
-| AVX_512_KNL | AVX_512_KNL | Xeon Phi Knights Landing专用指令集 |
-| 集群模式 | Cluster Mode | KNL处理器Quadrant/SNC模式 |
-| MCDRAM | MCDRAM | Knights Landing高带宽堆栈内存 |
-| gmxapi | gmxapi | 外部API，动态链接库和头文件 |
-| 模块系统 | Module System | 管理不同架构GROMACS安装版本 |
-| 线程MPI | Thread-MPI | 单节点工作站并行 |
-| 跨节点并行 | Cross-Node Parallel | 使用MPI通信协议的多节点并行 |
+| Term | Notes |
+|------|-------|
+| Developer Guide | Explains the GROMACS code development model |
+| Contribution | Helping GROMACS develop |
+| Coding Standards | C++17 standard, clang-format |
+| Merge Request | Submits changes via GitLab |
+| Code Review | Changes are reviewed by core developers |
+| Continuous Integration / Deployment (CI/CD) | Automated testing on multiple platforms |
+| Regression Tests | make check verifies correctness |
+| Unit Tests | Google Test framework |
+| Performance Tests | gmx nonbonded-benchmark |
+| Build System | CMake-based option system |
+| SIMD Intrinsics | C intrinsics are compiled to SIMD instructions |
+| GPU Acceleration | CUDA/OpenCL/SYCL/HIP backends |
+| Domain Decomposition | Spatial parallelization with communication between cells |
+| Cross-Compiling | Building for a different architecture |
+| Gerrit | GROMACS code review system |
+| Redmine | Issue tracking system |
+| Contributors | List of code contributors (preface of Chapter 5) |
+| GNU Lesser General Public License (LGPL) | Open-source license used by GROMACS |
+| Automatic Gzip Decompression | Compressed files are decompressed automatically when read |
+| Endianness | Run input files and trajectory files are hardware-independent |
+| Lossy Compression | Compressed output of trajectory coordinates |
+| x86/x86_64 | Mainstream processor architectures with SIMD support |
+| AVX_512_KNL | Instruction set specific to Xeon Phi Knights Landing |
+| Cluster Mode | Quadrant/SNC modes of KNL processors |
+| MCDRAM | High-bandwidth stacked memory of Knights Landing |
+| gmxapi | External API; dynamically linked library and header files |
+| Module System | Manages GROMACS installations for different architectures |
+| Thread-MPI | Parallelization on a single-node workstation |
+| Cross-Node Parallel | Multi-node parallelization using the MPI communication protocol |
 
-Sources: GROMACS 2019.6 中文译版 (§5.1 前言, §5.1.2 自由软件, §2 安装指南, gmxapi 外部API)
+Sources: GROMACS 2019.6 manual (§5.1 Preface, §5.1.2 Free Software, §2 Installation guide, gmxapi external API)

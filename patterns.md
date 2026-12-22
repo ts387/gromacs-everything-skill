@@ -220,74 +220,74 @@
 
 ---
 
-## Chinese Workflow Patterns (中文工作流程)
+## Workflow Patterns from the GROMACS 2019.6 Manual
 
-_Sources: GROMACS 2019.6 中文译版_
+_Sources: GROMACS 2019.6 manual_
 
-### 自由能计算流程 (Free Energy Calculation Workflow)
-**When to use**: 计算结合自由能、溶剂化自由能、相对结合自由能 (ch21/ch28)
+### Free Energy Calculation Workflow
+**When to use**: Computing binding free energies, solvation free energies, relative binding free energies (ch21/ch28)
 **How**:
-1. 准备系统：定义要解耦的分子类型（couple-moltype）
-2. 设置 `free-energy = yes` 在 .mdp 中
-3. 定义 lambda 进度：`couple-lambda0 = vdw-q`, `couple-lambda1 = none`
-4. 双阶段解耦：先放电(Coulomb→0)再解耦vdW(LJ→0)
-5. 使用软核势：`sc-alpha = 0.5`, `sc-power = 1`, `sc-sigma = 0.3`
-6. 每个lambda窗口：EM → NVT → NPT → 成品MD
-7. 提取 ∂H/∂λ: `nstdhdl = 10`
-8. 用 `gmx bar` 分析获得 ΔG
-**Trade-offs**: 20+ lambda窗口需要。BAR比TI更高效但需要相位空间重叠
-**中文关键参数**: 自由能计算 (free-energy), 耦合分子类型 (couple-moltype), 软核势 (soft-core potentials), Lambda窗口 (lambda windows)
+1. Prepare the system: define the molecule type to be decoupled (couple-moltype)
+2. Set `free-energy = yes` in the .mdp
+3. Define the lambda schedule: `couple-lambda0 = vdw-q`, `couple-lambda1 = none`
+4. Two-stage decoupling: discharge first (Coulomb→0), then decouple vdW (LJ→0)
+5. Use soft-core potentials: `sc-alpha = 0.5`, `sc-power = 1`, `sc-sigma = 0.3`
+6. For each lambda window: EM → NVT → NPT → production MD
+7. Extract ∂H/∂λ: `nstdhdl = 10`
+8. Analyze with `gmx bar` to obtain ΔG
+**Trade-offs**: 20+ lambda windows needed. BAR is more efficient than TI but requires phase space overlap
+**Key parameters**: free energy calculation (`free-energy`), coupled molecule type (`couple-moltype`), soft-core potentials, lambda windows
 
-### 伞形采样流程 (Umbrella Sampling Workflow)
-**When to use**: 沿1-2个反应坐标计算PMF (ch28)
+### Umbrella Sampling Workflow
+**When to use**: Computing a PMF along 1-2 reaction coordinates (ch28)
 **How**:
-1. 拉伸模拟：`pull = yes`, `pull-coord1-type = umbrella`, `pull-coord1-rate = 0.01` (产生起始构型)
-2. 按所需间距(如0.1 nm)提取帧作为各窗口起始构型
-3. 伞形窗口：`pull-coord1-rate = 0.0`, `pull-coord1-k = 1000` (每个窗口固定位置)
-4. 每个窗口运行5-20 ns成品MD
-5. WHAM分析：`gmx wham` 重构无偏PMF
-6. ΔG_bind = PMF台地值 - PMF极小值
-**Trade-offs**: 窗口间距必须使直方图有重叠。力常数权衡定位精度与采样宽度
-**中文关键参数**: 拉伸模拟 (pulling simulation), 伞形采样 (umbrella sampling), 平均力势 (PMF), 加权直方图分析 (WHAM), 反应坐标 (reaction coordinate)
+1. Pulling simulation: `pull = yes`, `pull-coord1-type = umbrella`, `pull-coord1-rate = 0.01` (generates starting configurations)
+2. Extract frames at the desired spacing (e.g. 0.1 nm) as starting configurations for the windows
+3. Umbrella windows: `pull-coord1-rate = 0.0`, `pull-coord1-k = 1000` (fixed position in each window)
+4. Run 5-20 ns of production MD per window
+5. WHAM analysis: `gmx wham` reconstructs the unbiased PMF
+6. ΔG_bind = PMF plateau value - PMF minimum
+**Trade-offs**: The window spacing must give overlapping histograms. The force constant trades localization accuracy against sampling width
+**Key parameters**: pulling simulation, umbrella sampling, potential of mean force (PMF), weighted histogram analysis (WHAM), reaction coordinate
 
-### 膜模拟流程 (Membrane Simulation Workflow)
-**When to use**: 嵌入蛋白质到脂质双层中 (ch16)
+### Membrane Simulation Workflow
+**When to use**: Embedding a protein in a lipid bilayer (ch16)
 **How**:
-1. 定向蛋白和膜在同一坐标框架 (`editconf -box`)
-2. 串接蛋白+膜 .gro 文件
-3. 膨胀脂质(scale factor 4)在蛋白周围创造空间
-4. 删除重叠脂质(截止半径以Å计)
-5. 对膨胀系统做能量最小化
-6. 迭代收缩(factor 0.95, ~26轮)到面积/脂质收敛至目标值
-7. 加水溶剂化
-8. 用 water_deletor.pl 移除膜核心中的水
-9. 加中和离子
-10. 用半各向同性压力耦合 (`pcoupltype = semiisotropic`) 平衡
-**membed方法** (ProtSqueeze技术): xy平面收缩蛋白→删除重叠脂质→逐步恢复蛋白原子→同时对系统其余部分做常规动力学
-**Trade-offs**: InflateGRO对CHARMM36系统已不推荐，使用CHARMM-GUI代替。手动方法教力场内部原理
-**中文关键参数**: 膜蛋白嵌入 (membrane protein embedding, memed), 半各向同性压力耦合 (semi-isotropic pressure coupling), 面积/脂质 (area per lipid, ~62-64 Å² for DPPC), 脂质双层 (lipid bilayer), Berger脂质 (Berger lipids)
+1. Orient the protein and membrane in the same coordinate frame (`editconf -box`)
+2. Concatenate the protein + membrane .gro files
+3. Inflate the lipids (scale factor 4) to create space around the protein
+4. Delete overlapping lipids (cut-off radius in Å)
+5. Energy-minimize the inflated system
+6. Shrink iteratively (factor 0.95, ~26 rounds) until the area per lipid converges to the target value
+7. Solvate with water
+8. Remove water from the membrane core with water_deletor.pl
+9. Add neutralizing ions
+10. Equilibrate with semi-isotropic pressure coupling (`pcoupltype = semiisotropic`)
+**membed method** (ProtSqueeze technique): shrink the protein in the xy plane → delete overlapping lipids → gradually restore the protein atoms → at the same time run normal dynamics on the rest of the system
+**Trade-offs**: InflateGRO is no longer recommended for CHARMM36 systems; use CHARMM-GUI instead. The manual approach teaches force field internals
+**Key parameters**: membrane protein embedding (memed), semi-isotropic pressure coupling, area per lipid (~62-64 Å² for DPPC), lipid bilayer, Berger lipids
 
-### 配体参数化流程 (Ligand Parametrization Workflow) [中文版]
-**When to use**: 模拟含有非标准小分子配体的蛋白质 (ch08)
+### Ligand Parametrization Workflow (2019.6 manual)
+**When to use**: Simulating a protein with a non-standard small-molecule ligand (ch08)
 **How**:
-1. 将PDB分为仅蛋白和仅配体文件
-2. 对蛋白单独运行 `pdb2gmx`
-3. 在Avogadro中给配体加H → 导出为Sybyl .mol2格式
-4. 修正 .mol2: 一致的残基名、升序的键序 (`sort_mol2_bonds.pl`)
-5. 提交CGenFF服务器 → 下载 .str → 转换为GROMACS .itp格式
-6. 编辑 .itp: 移除独立部分、嵌入成键参数、重命名moleculetype
-7. 合并配体坐标到蛋白 .gro; 更新原子计数
-8. 在 topol.top 中 `[ moleculetype ]` 前添加 `#include "ligand.itp"`
-9. 在 `[ molecules ]` 部分添加配体条目
-10. 用 `gmx genrestr` 为配体非H原子生成位置限制
-**Trade-offs**: CGenFF惩罚分数指示参数质量。ATB(GROMOS), Antechamber(AMBER/GAFF), LigParGen(OPLS)为替代工具
+1. Split the PDB into protein-only and ligand-only files
+2. Run `pdb2gmx` on the protein alone
+3. Add H to the ligand in Avogadro → export in Sybyl .mol2 format
+4. Fix the .mol2: consistent residue names, ascending bond order (`sort_mol2_bonds.pl`)
+5. Submit to the CGenFF server → download the .str → convert to GROMACS .itp format
+6. Edit the .itp: remove standalone parts, embed bonded parameters, rename the moleculetype
+7. Merge the ligand coordinates into the protein .gro; update the atom count
+8. Add `#include "ligand.itp"` before `[ moleculetype ]` in topol.top
+9. Add an entry for the ligand to the `[ molecules ]` section
+10. Generate position restraints for the ligand non-H atoms with `gmx genrestr`
+**Trade-offs**: CGenFF penalty scores indicate parameter quality. ATB (GROMOS), Antechamber (AMBER/GAFF) and LigParGen (OPLS) are alternative tools
 
-### 碳纳米管建模流程 (Carbon Nanotube Modeling) [Andrea Minoia 教程]
-**When to use**: 使用OPLS-AA参数对碳纳米管进行模拟 (ch40)
+### Carbon Nanotube Modeling Workflow [Andrea Minoia tutorial]
+**When to use**: Simulating carbon nanotubes with OPLS-AA parameters (ch40)
 **How**:
-1. 使用 buildCstruct (Python脚本) 或 TubeGen 在线工具生成CNT结构
-2. 输出PDB复制粘贴到文件并命名为 cnt.pdb
-3. 创建教程页面中列出的必备文件
-4. 使用OPLS-AA力场进行参数化
-5. 运行标准EM → NVT → NPT → 成品MD流程
-**Trade-offs**: 简单CNT结构容易获得，教程包含所有必要文件和数据
+1. Generate the CNT structure with buildCstruct (Python script) or the TubeGen online tool
+2. Copy and paste the output PDB into a file and name it cnt.pdb
+3. Create the required files listed on the tutorial page
+4. Parametrize with the OPLS-AA force field
+5. Run the standard EM → NVT → NPT → production MD workflow
+**Trade-offs**: Simple CNT structures are easy to obtain, and the tutorial includes all the necessary files and data

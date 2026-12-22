@@ -39,37 +39,37 @@ GROMACS implements the single sum virial for pressure calculation and various co
 - **Ch 11**: Performance optimization
 - **Ch 34**: Averages and fluctuations
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 分子动力学模拟 | Molecular Dynamics (MD) Simulation | 求解牛顿运动方程 |
-| 能量最小化 | Energy Minimization | 局部能量最小化，包括最陡下降、共轭梯度、L-BFGS |
-| 力场 | Force Field | 提供力的保守力场，成对累加 |
-| 周期性边界条件 | Periodic Boundary Conditions (PBC) | 最小映像约定 |
-| 截断半径 | Cutoff Radius | 截断LJ和库仑相互作用 |
-| 粒子网格Ewald | Particle-Mesh Ewald (PME) | 长程静电相互作用算法 |
-| 估算维里 | Virial | 压力计算：P = (2/V)(E_kin - Xi) |
-| Born-Oppenheimer近似 | Born-Oppenheimer Approximation | 电子基态假设 |
-| 经典力学 | Classical Mechanics | 量子效应对氢原子等有影响 |
-| 全局极小值 | Global Minimum | 势能超曲面的最低点 |
-| 局部极小值 | Local Minimum | 势能函数所有一阶导数为零 |
-| 模拟退火 | Simulated Annealing | 高温→降温搜索全局极小值 |
-| 最陡下降法 | Steepest Descent | 沿负梯度方向前进 |
-| 共轭梯度法 | Conjugate Gradient | 利用前面步骤的梯度信息加快收敛 |
-| L-BFGS | L-BFGS | 准牛顿最小化方法 |
-| SIMD | SIMD | C内部函数编译为SIMD机器指令 |
-| GPU加速 | GPU Acceleration | 基于CUDA/OpenCL/SYCL/HIP |
-| 混合精度 | Mixed Precision | 状态向量单精度，关键变量双精度 |
-| 双精度 | Double Precision | 所有变量双精度，比混合精度慢20%-100% |
-| 自由软件 | Free Software | LGPL 2.1许可证 |
-| 贡献 | Contribute | 通过Gerrit提交 |
-| 自由能计算 | Free Energy Calculation | 相平衡、结合常数、溶解度 |
-| 系综平均值 | Ensemble Average | 宏观性质 = 系综平均值 |
-| 蒙特卡洛模拟 | Monte Carlo Simulation | 相比MD，不计算力 |
-| 单点维里 | Single Sum Virial | 避免双重力计算 |
-| 邻居列表 | Neighbor List | 分摊O(N^2)配对搜索成本 |
-| 区域分解 | Domain Decomposition | 空间并行化方案 |
-| 多重时间步长 | Multiple Time Stepping (MTS) | PME评估频率低于直接空间力 |
+| Term | Notes |
+|------|-------|
+| Molecular Dynamics (MD) Simulation | Solves Newton's equations of motion |
+| Energy Minimization | Local energy minimization, including steepest descent, conjugate gradient and L-BFGS |
+| Force Field | Conservative force field that provides the forces; pair-additive |
+| Periodic Boundary Conditions (PBC) | Minimum image convention |
+| Cutoff Radius | Cuts off LJ and Coulomb interactions |
+| Particle-Mesh Ewald (PME) | Algorithm for long-range electrostatic interactions |
+| Virial | Estimated for the pressure calculation: P = (2/V)(E_kin - Xi) |
+| Born-Oppenheimer Approximation | Assumes the electronic ground state |
+| Classical Mechanics | Quantum effects matter for hydrogen atoms and the like |
+| Global Minimum | Lowest point of the potential energy hypersurface |
+| Local Minimum | All first derivatives of the potential energy function are zero |
+| Simulated Annealing | High temperature → cooling, to search for the global minimum |
+| Steepest Descent | Moves in the direction of the negative gradient |
+| Conjugate Gradient | Uses gradient information from previous steps to speed up convergence |
+| L-BFGS | Quasi-Newton minimization method |
+| SIMD | C intrinsics are compiled to SIMD machine instructions |
+| GPU Acceleration | Based on CUDA/OpenCL/SYCL/HIP |
+| Mixed Precision | State vectors in single precision, critical variables in double precision |
+| Double Precision | All variables in double precision; 20%-100% slower than mixed precision |
+| Free Software | LGPL 2.1 license |
+| Contribute | Submit via Gerrit |
+| Free Energy Calculation | Phase equilibria, binding constants, solubilities |
+| Ensemble Average | Macroscopic property = ensemble average |
+| Monte Carlo Simulation | Unlike MD, does not compute forces |
+| Single Sum Virial | Avoids double force calculation |
+| Neighbor List | Amortizes the O(N^2) pair search cost |
+| Domain Decomposition | Spatial parallelization scheme |
+| Multiple Time Stepping (MTS) | PME is evaluated less frequently than the direct-space forces |
 
-Sources: GROMACS 2019.6 中文译版 (第5章 参考手册 §5.1-5.3)
+Sources: GROMACS 2019.6 manual (Chapter 5 Reference manual, §5.1-5.3)

@@ -27,43 +27,43 @@ GROMACS is distributed under the GNU Lesser General Public License (LGPL). This 
 - **Ch 18**: Definitions and units
 - **Ch 19**: MD algorithm details
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 分子动力学模拟 | Molecular Dynamics (MD) simulation | 求解牛顿运动方程，生成相空间轨迹 |
-| 计算化学 | Computational chemistry | 从量子力学到复杂大分子聚集体的动力学 |
-| 分子建模 | Molecular modeling | 用近真实原子模型描述复杂化学系统 |
-| 力场/势能函数 | Force field / Potential energy function | 成对累加，不含极化，V = 非键项 + 键合项 + 约束项 |
-| 能量最小化 | Energy minimization | 移除动能，降低热噪声，找最近局部极小点 |
-| 蒙特卡洛模拟 | Monte Carlo (MC) simulation | 另一种生成平衡系综的方法，不需计算力 |
-| 牛顿运动方程 | Newton's equations of motion | m_i·d²r_i/dt² = F_i = −∂V/∂r_i |
-| 各态历经 | Ergodicity | 长时间MD采样平衡系综的条件 |
-| 系综 | Ensemble | NVE(微正则)、NVT(正则)、NPT(等温等压) |
-| 统计力学 | Statistical mechanics | 为简化提供理论框架，层次从原子到介观 |
-| 静态平衡性质 | Static equilibrium properties | 结合常数、平均势能、径向分布函数 |
-| 动态/非平衡性质 | Dynamic/non-equilibrium properties | 粘度、扩散过程、相变动力学 |
-| 量子力学/经典力学 | Quantum/Classical mechanics | MD使用经典力学，氢原子/低温量子效应显著 |
-| 隧穿效应 | Tunneling effect | 质子在氢键中量子隧穿，经典MD无法处理 |
-| 玻恩-奥本海默近似 | Born-Oppenheimer approximation | 电子始终处于基态，瞬间调整 |
-| 超曲面 | Hyper-surface | 势能函数在多维空间的复杂形貌 |
-| 全局极小值/局部极小值 | Global/local minimum | 无法保证找到全局极小点 |
-| 鞍点 | Saddle point | Hessian矩阵仅有一个负特征值 |
-| 模拟退火 | Simulated annealing | 高温→慢冷，加速构型搜索 |
-| 软核势 | Soft-core potential | 替换排斥势以降低势垒 |
-| 约束 | Constraint | 将键视为约束比经典谐振子更接近量子基态 |
-| GNU Lesser GPL | LGPL | 自由使用/修改/分发，可与专有代码链接 |
+| Term | Notes |
+|------|-------|
+| Molecular Dynamics (MD) simulation | Solves Newton's equations of motion to generate a phase-space trajectory |
+| Computational chemistry | From quantum mechanics to the dynamics of large complex molecular aggregates |
+| Molecular modeling | Describes complex chemical systems in terms of a realistic atomic model |
+| Force field / Potential energy function | Pair-additive, no polarization, V = non-bonded terms + bonded terms + restraint terms |
+| Energy minimization | Removes kinetic energy, reduces thermal noise, finds the nearest local minimum |
+| Monte Carlo (MC) simulation | Another method for generating an equilibrium ensemble; does not require the computation of forces |
+| Newton's equations of motion | m_i·d²r_i/dt² = F_i = −∂V/∂r_i |
+| Ergodicity | Condition for a long MD run to sample the equilibrium ensemble |
+| Ensemble | NVE (microcanonical), NVT (canonical), NPT (isothermal-isobaric) |
+| Statistical mechanics | Provides the theoretical framework for simplifications, with a hierarchy from atomic to mesoscopic |
+| Static equilibrium properties | Binding constant, average potential energy, radial distribution function |
+| Dynamic/non-equilibrium properties | Viscosity, diffusion processes, dynamics of phase changes |
+| Quantum/Classical mechanics | MD uses classical mechanics; quantum effects are significant for hydrogen atoms/low temperatures |
+| Tunneling effect | Quantum tunneling of protons in hydrogen bonds, which classical MD cannot treat |
+| Born-Oppenheimer approximation | Electrons always remain in the ground state and adjust instantly |
+| Hyper-surface | The complex landscape of the potential energy function in a multidimensional space |
+| Global/local minimum | Finding the global minimum cannot be guaranteed |
+| Saddle point | The Hessian matrix has only one negative eigenvalue |
+| Simulated annealing | High temperature→slow cooling, speeds up the conformational search |
+| Soft-core potential | Replaces the repulsive potential to lower the energy barriers |
+| Constraint | Treating a bond as a constraint is closer to the quantum ground state than a classical harmonic oscillator |
+| LGPL (GNU Lesser GPL) | Free to use/modify/distribute, can be linked with proprietary code |
 
-**关键概念**:
-1. **势能函数统一框架**: V(r₁,...,r_N) = 非键项(LJ+Coulomb) + 键合项(键伸缩+键角+二面角) + 约束项(位置/角度/距离/方向/二面角约束)
-2. **经典MD的五个近似**: (a) 使用经典力学(高频振动需校正); (b) 电子始终处于基态(BO近似); (c) 力场是近似的; (d) 力场是成对累加的(忽略极化); (e) 长程相互作用被截断
-3. **量子校正公式**: U^QM = U^cl + kT(x/2 − 1 + x/(e^x−1)), 其中 x = hν/kT。室温下高于 100 cm⁻¹ 的频率表现可能不正常
-4. **周期性边界条件**消除表面效应，但引入了周期性假象；对非周期性体系，周期边界假象远小于真空边界假象
-5. **能量最小化方法三类**: 只需函数值(单纯形)、需导数(最陡下降/CG)、需二阶导数(Hessian矩阵) — GROMACS使用第二类
+**Key concepts**:
+1. **Unified framework for the potential energy function**: V(r₁,...,r_N) = non-bonded terms (LJ+Coulomb) + bonded terms (bond stretching+angles+dihedrals) + restraint terms (position/angle/distance/orientation/dihedral restraints)
+2. **Five approximations of classical MD**: (a) classical mechanics is used (high-frequency vibrations need correction); (b) electrons are always in the ground state (BO approximation); (c) force fields are approximate; (d) the force field is pair-additive (polarization is neglected); (e) long-range interactions are cut off
+3. **Quantum correction formula**: U^QM = U^cl + kT(x/2 − 1 + x/(e^x−1)), where x = hν/kT. At room temperature, frequencies higher than 100 cm⁻¹ may misbehave
+4. **Periodic boundary conditions** eliminate surface effects but introduce periodicity artifacts; for non-periodic systems, the artifacts of periodic boundaries are much smaller than those of vacuum boundaries
+5. **Three classes of energy minimization methods**: those that require only function values (simplex), those that require derivatives (steepest descent/CG), and those that require second derivatives (Hessian matrix); GROMACS uses the second class
 
-**重要公式**:
-- 牛顿方程: m_i·d²r_i/dt² = −∂V/∂r_i = F_i
-- 量子能量校正: U^QM = U^cl + kT(½x − 1 + x/(e^x−1))
-- 退火策略: 高温模拟→缓慢冷却→重复; 可增大氢质量(至10倍)以增大时间步长
+**Key formulas**:
+- Newton's equation: m_i·d²r_i/dt² = −∂V/∂r_i = F_i
+- Quantum energy correction: U^QM = U^cl + kT(½x − 1 + x/(e^x−1))
+- Annealing strategy: high-temperature simulation→slow cooling→repeat; the hydrogen mass can be increased (up to 10 times) to allow a larger time step
 
-Sources: GROMACS 2019.6 中文译版, §5.1-5.2
+Sources: GROMACS 2019.6 manual, §5.1-5.2

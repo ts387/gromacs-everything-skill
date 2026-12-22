@@ -63,54 +63,54 @@ Atoms are organized into groups for:
 - **Ch 20**: Temperature/pressure coupling algorithms
 - **Ch 22**: Parallelization of neighbor search
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 周期性边界条件 | Periodic Boundary Conditions (PBC) | 消除表面效应，系统被自身平移副本包围 |
-| 最小映像约定 | Minimum image convention | 每个粒子只考虑最近的一个映像 |
-| 三斜晶胞/三斜盒子 | Triclinic box | 最一般的空间填充形状，所有盒子都是三斜晶胞的特例 |
-| 菱形十二面体 | Rhombic dodecahedron | 体积为0.707d³，比立方体省29%溶剂 |
-| 截角八面体 | Truncated octahedron | 体积为0.770d³，比立方体省23%溶剂 |
-| 盒向量 | Box vectors (a, b, c) | 定义三斜盒子，需满足 a_y=a_z=b_z=0 及不等式约束 |
-| 截断半径 | Cutoff radius R_c | < ½ min(‖a‖,‖b‖,‖c‖), 最小映像约定要求 |
-| 晶格加和 | Lattice sum methods | Ewald, PME, PPPM等长程静电方法 |
-| 组/原子组 | Group / Atom group | 最多256组，每原子最多属于6类不同组 |
-| 温度耦合组 | Temperature coupling group | 每组可单独定义温度耦合参数 |
-| 冻结组 | Freeze group | 原子在模拟中保持静止，可部分冻结(1或2个方向) |
-| 加速组 | Accelerate group | 施加加速度a^g，用于非平衡MD |
-| 能量监测组 | Energy monitoring group | 分别计算各组间LJ和Coulomb交叉相互作用 |
-| 质心组 | COM group | 移除特定组的质心运动 |
-| 压缩位置输出组 | Compressed position output group | 只保存指定组轨迹到压缩文件(xtc/tng) |
-| 蛙跳式算法 | Leap-frog algorithm | 默认积分器，v(t+½Δt)=v(t−½Δt)+(Δt/m)·F(t); r(t+Δt)=r(t)+Δt·v(t+½Δt) |
-| 速度Verlet算法 | Velocity Verlet | v(t+Δt)=v(t+½Δt)+(Δt/2m)·F(t+Δt), 全步速度输出 |
-| Verlet算法 | Verlet algorithm | r(t+Δt)=2r(t)−r(t−Δt)+F(t)Δt²/m + O(Δt⁴) |
-| Trotter分解 | Trotter decomposition | 可逆积分方法的理论框架，Liouville算符分解 |
-| 邻区搜索/配对搜索 | Neighbor search (NS) / Pair search | 找截断范围内所有粒子对，O(N)格点搜索 |
-| 配对列表 | Pair list / Neighbor list | 含所有需计算非键力的粒子对，每nstlist步更新 |
-| Verlet截断方案 | Verlet cutoff scheme | 使用缓冲配对列表，自动确定缓冲大小 |
-| 组截断方案 | Group cutoff scheme | 已弃用，基于电荷组的原始方案 |
-| 电荷组 | Charge group | 净电荷为零的原子组，用于组截断方案 |
-| 格点搜索 | Grid search | 搜索的相邻单元≤125(5³)个，O(N)线性标度 |
-| 动能张量 | Kinetic energy tensor | E_kin = ½ Σ_i m_i v_i⊗v_i, 用于三斜或剪切系统 |
-| 维里 | Virial Ξ | Ξ = −½ Σ_{i<j} r_ij⊗F_ij, 压力=2(E_kin−Ξ)/V |
-| 多重时间步 | Multiple Time Stepping (MTS) | GROMACS不实现，用约束和虚拟位点替代 |
-| 麦克斯韦-玻尔兹曼分布 | Maxwell-Boltzmann distribution | 初始速度生成，12个随机数生成正态分布 |
-| 质心运动移除 | Center of mass (COM) motion removal | 每步设质心速度为零，防止整体漂移 |
+| Term | Notes |
+|------|-------|
+| Periodic Boundary Conditions (PBC) | Eliminate surface effects; the system is surrounded by translated copies of itself |
+| Minimum image convention | Only the nearest image of each particle is considered |
+| Triclinic box / unit cell | The most general space-filling shape; all boxes are special cases of the triclinic unit cell |
+| Rhombic dodecahedron | Volume of 0.707d³, saves 29% of the solvent compared with a cube |
+| Truncated octahedron | Volume of 0.770d³, saves 23% of the solvent compared with a cube |
+| Box vectors (a, b, c) | Define the triclinic box; must satisfy a_y=a_z=b_z=0 and the inequality conditions |
+| Cutoff radius R_c | < ½ min(‖a‖,‖b‖,‖c‖), required by the minimum image convention |
+| Lattice sum methods | Long-range electrostatics methods such as Ewald, PME, PPPM |
+| Group / Atom group | At most 256 groups; each atom belongs to at most 6 different kinds of groups |
+| Temperature coupling group | Temperature coupling parameters can be defined separately for each group |
+| Freeze group | Atoms are kept stationary in the simulation; can be partially frozen (1 or 2 directions) |
+| Accelerate group | An acceleration a^g is imposed, used for non-equilibrium MD |
+| Energy monitoring group | The mutual LJ and Coulomb interactions between the groups are computed separately |
+| COM group | Removes the center of mass motion of specific groups |
+| Compressed position output group | Only the trajectory of the specified groups is saved to the compressed file (xtc/tng) |
+| Leap-frog algorithm | Default integrator, v(t+½Δt)=v(t−½Δt)+(Δt/m)·F(t); r(t+Δt)=r(t)+Δt·v(t+½Δt) |
+| Velocity Verlet | v(t+Δt)=v(t+½Δt)+(Δt/2m)·F(t+Δt), full-step velocity output |
+| Verlet algorithm | r(t+Δt)=2r(t)−r(t−Δt)+F(t)Δt²/m + O(Δt⁴) |
+| Trotter decomposition | Theoretical framework for reversible integration methods, decomposition of the Liouville operator |
+| Neighbor search (NS) / Pair search | Finds all particle pairs within the cut-off range, O(N) grid search |
+| Pair list / Neighbor list | Contains all particle pairs for which non-bonded forces must be calculated, updated every nstlist steps |
+| Verlet cutoff scheme | Uses a buffered pair list and determines the buffer size automatically |
+| Group cutoff scheme | Deprecated; the original scheme based on charge groups |
+| Charge group | Group of atoms with zero net charge, used for the group cut-off scheme |
+| Grid search | Number of neighboring cells searched ≤125 (5³), O(N) linear scaling |
+| Kinetic energy tensor | E_kin = ½ Σ_i m_i v_i⊗v_i, used for triclinic or sheared systems |
+| Virial Ξ | Ξ = −½ Σ_{i<j} r_ij⊗F_ij, pressure=2(E_kin−Ξ)/V |
+| Multiple Time Stepping (MTS) | Not implemented in GROMACS; constraints and virtual sites are used instead |
+| Maxwell-Boltzmann distribution | Initial velocity generation, 12 random numbers are used to generate a normal distribution |
+| Center of mass (COM) motion removal | The center of mass velocity is set to zero every step to prevent overall drift |
 
-**关键概念**:
-1. **三斜盒子条件**: a_y=a_z=b_z=0, a_x>0,b_y>0,c_z>0, |b_x|≤½a_x, |c_x|≤½a_x, |c_y|≤½b_y。即使使用三斜盒子，粒子始终置于长方体空间内以提高效率
-2. **格点搜索效率**: 对菱形十二面体盒子同样快，因此是蛋白质/多肽模拟的首选盒形。粒子~几百时格点搜索即远优于O(N²)
-3. **Verlet方案缓冲**: 默认verlet-buffer-tolerance=0.005 kJ/mol/ps。总能量漂移通常比容差小一个数量级以上。约束算法贡献常占主导
-4. **蛙跳vs速度Verlet**: Leap-frog对位置三阶精度，时间可逆；半步平均动能vs全步动能计算方法不同导致温度差异，对NVE模拟差异不明显但对NVT模拟可能有影响
-5. **六个组类型**: 温度耦合组、冻结组、加速组、能量监测组、质心组、压缩位置输出组 — 每原子最多分别属于六类中的各一个
+**Key concepts**:
+1. **Triclinic box conditions**: a_y=a_z=b_z=0, a_x>0,b_y>0,c_z>0, |b_x|≤½a_x, |c_x|≤½a_x, |c_y|≤½b_y. Even when a triclinic box is used, the particles are always put in a brick-shaped volume for efficiency
+2. **Grid search efficiency**: Equally fast for a rhombic dodecahedron box, which is therefore the preferred box shape for protein/peptide simulations. Already at roughly a few hundred particles, grid search is far better than O(N²)
+3. **Verlet scheme buffer**: Default verlet-buffer-tolerance=0.005 kJ/mol/ps. The total energy drift is usually smaller than the tolerance by an order of magnitude or more. The contribution from the constraint algorithms often dominates
+4. **Leap-frog vs velocity Verlet**: Leap-frog is of third order in the positions and time-reversible; the different ways of calculating the kinetic energy (half-step averaged vs full-step) lead to a temperature difference, which is not noticeable in NVE simulations but may affect NVT simulations
+5. **Six group types**: temperature coupling group, freeze group, accelerate group, energy monitoring group, COM group, compressed position output group; each atom can belong to at most one group of each of the six types
 
-**重要公式**:
-- 蛙跳: v(t+½Δt)=v(t−½Δt)+(Δt/m)·F(t); r(t+Δt)=r(t)+Δt·v(t+½Δt)
-- 速度Verlet: v(t+Δt)=v(t+½Δt)+(Δt/2m)·F(t+Δt)
-- 温度(瞬时): ½N_df·kT = E_kin = ½Σ_i m_i v_i²
-- 自由度: N_df = 3N − N_c − N_com (约束数+COM)
-- 压力张量: P = (2/V)(E_kin − Ξ), 维里 Ξ = −½ Σ_{i<j} r_ij⊗F_ij
-- 速度分布: p(v_i) = √(m_i/2πkT)·exp(−m_i v_i²/2kT)
+**Key formulas**:
+- Leap-frog: v(t+½Δt)=v(t−½Δt)+(Δt/m)·F(t); r(t+Δt)=r(t)+Δt·v(t+½Δt)
+- Velocity Verlet: v(t+Δt)=v(t+½Δt)+(Δt/2m)·F(t+Δt)
+- Temperature (instantaneous): ½N_df·kT = E_kin = ½Σ_i m_i v_i²
+- Degrees of freedom: N_df = 3N − N_c − N_com (number of constraints+COM)
+- Pressure tensor: P = (2/V)(E_kin − Ξ), virial Ξ = −½ Σ_{i<j} r_ij⊗F_ij
+- Velocity distribution: p(v_i) = √(m_i/2πkT)·exp(−m_i v_i²/2kT)
 
-Sources: GROMACS 2019.6 中文译版, §5.4.1-5.4.3
+Sources: GROMACS 2019.6 manual, §5.4.1-5.4.3

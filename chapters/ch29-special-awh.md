@@ -85,41 +85,41 @@ awh1-equilibrate-histogram = no
 - **Ch 30**: Colvars and PLUMED (alternative enhanced sampling)
 - **Ch 39**: Advanced AWH MDP parameters
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 加速权重直方图 | Accelerated Weight Histogram (AWH) | 自适应偏置方法，自动计算PMF |
-| 参考坐标λ | Reference coordinate λ | AWH偏置作用的坐标，通过简谐势耦合到反应坐标 |
-| 反应坐标ξ(x) | Reaction coordinate ξ(x) | 实际的物理坐标(如距离) |
-| 偏置函数g(λ) | Bias function g(λ) | 调整沿λ分布的自由变量 |
-| 目标分布ρ(λ) | Target distribution ρ(λ) | 预定义的采样分布(通常均匀) |
-| 概率权重ω(λ|x) | Probability weight ω(λ|x) | AWH方法的核心样本权重 |
-| 参考权重直方图W(λ) | Reference weight histogram | 代表先前采样的"理想"历史 |
-| 自由能估计Fn(λ) | Free energy estimate | 每次更新后的自由能近似值 |
-| 简谐耦合势Q(ξ,λ) | Harmonic coupling Q(ξ,λ) | ½βk(ξ-λ)²，k大为紧耦合 |
-| 力常数k | Force constant k | 应大于PMF形貌曲率，取时间步长支持的最大值 |
-| 卷积偏置势Un(ξ) | Convolution bias potential | 默认施加方式，对ξ直接施加卷积偏置 |
-| 吉布斯采样 | Gibbs sampling | 替代施加方式，蒙特卡洛采样λ |
-| 初始阶段 | Initial stage | Wang-Landau启发式稳健增长，更新大小近指数衰减 |
-| 最终阶段 | Final stage | 权重直方图以采样率线性增长，自由能缓慢收敛 |
-| 覆盖判据 | Covering criterion | 所有维度所有点被"访问"过即覆盖 |
-| 覆盖直径D_cover | Cover diameter | 共享偏置时的覆盖范围参数 |
-| 初始更新大小N0 | Initial update size N0 | 1/N0 ~ D·ε0²，慢系统需更大N0 |
-| 增长因子γ | Growth factor γ | 覆盖后N按γ=3倍缩放 |
-| 局部Boltzmann目标 | Local Boltzmann target | ρ(λ)∝W(λ)，类似良好回火元动力学 |
-| 自由能截断目标 | Cut-off target ρ_cut(λ) | 指数抑制F(λ)>F_cut高能区域 |
-| Boltzmann缩放目标 | Boltzmann scaling target | ρ∝exp(-s_β·F)，s_β控制平坦化程度 |
-| 摩擦张量ημν(λ) | Friction tensor ημν(λ) | 与局部扩散系数成反比，峰值为慢动力学区域 |
-| 多walker共享 | Multiple walkers sharing | 多个模拟共享单个偏置势加速收敛 |
+| Term | Notes |
+|------|-------|
+| Accelerated Weight Histogram (AWH) | Adaptive biasing method that computes the PMF automatically |
+| Reference coordinate λ | Coordinate on which the AWH bias acts, coupled to the reaction coordinate through a harmonic potential |
+| Reaction coordinate ξ(x) | The actual physical coordinate (e.g. a distance) |
+| Bias function g(λ) | Free variable that adjusts the distribution along λ |
+| Target distribution ρ(λ) | Predefined sampling distribution (usually uniform) |
+| Probability weight ω(λ|x) | The central sample weight of the AWH method |
+| Reference weight histogram W(λ) | Represents the "ideal" history of previous samples |
+| Free energy estimate Fn(λ) | Approximate free energy after each update |
+| Harmonic coupling Q(ξ,λ) | ½βk(ξ-λ)², a large k gives tight coupling |
+| Force constant k | Should be larger than the curvature of the PMF landscape; take the maximum value the time step supports |
+| Convolution bias potential Un(ξ) | Default way of applying the bias, the convolved bias is applied directly to ξ |
+| Gibbs sampling | Alternative way of applying the bias, Monte Carlo sampling of λ |
+| Initial stage | Robust heuristic growth inspired by Wang-Landau, update size decays nearly exponentially |
+| Final stage | The weight histogram grows linearly at the sampling rate, the free energy converges slowly |
+| Covering criterion | Covered once all points in all dimensions have been "visited" |
+| Cover diameter D_cover | Covering range parameter when the bias is shared |
+| Initial update size N0 | 1/N0 ~ D·ε0², slow systems need a larger N0 |
+| Growth factor γ | After a covering, N is scaled by a factor γ=3 |
+| Local Boltzmann target | ρ(λ)∝W(λ), similar to well-tempered metadynamics |
+| Cut-off target ρ_cut(λ) | Free energy cut-off, exponentially suppresses high-energy regions with F(λ)>F_cut |
+| Boltzmann scaling target | ρ∝exp(-s_β·F), s_β controls the degree of flattening |
+| Friction tensor ημν(λ) | Inversely proportional to the local diffusion coefficient, peaks mark regions of slow dynamics |
+| Multiple walkers sharing | Multiple simulations share a single bias potential to speed up convergence |
 
-**关键概念**:
-- AWH核心方程: P(λ) = (1/Z)·exp(g(λ)-F(λ))，当g(λ)=lnρ(λ)+F(λ)时P(λ)=ρ(λ)
-- 自由能更新: ΔFn = -ln[ (Wn+∑ω) / (Wn+∑ρ) ]，更新大小∝1/Nn随采样衰减
-- 初始阶段：保持Nn不变直到覆盖，然后乘以γ=3；退出条件为新样本权重≥旧样本权重
-- 覆盖判据: 多维时每个维度每个λ点都需满足ΔW(λ*)≥w_peak = Π(Δλμ/√(2π)·σk)
-- 目标分布可选: 均匀ρ_const / 截断ρ_cut / Boltzmann缩放ρ_Boltz / 局部Boltzmann ρ_Boltz,loc
-- PMF Φ(ξ)通过实时重加权样本计算，与F(λ)收敛速度相同
-- 摩擦张量η(λ)高的区域需要更长采样时间
+**Key concepts**:
+- Core AWH equation: P(λ) = (1/Z)·exp(g(λ)-F(λ)); when g(λ)=lnρ(λ)+F(λ), P(λ)=ρ(λ)
+- Free energy update: ΔFn = -ln[ (Wn+∑ω) / (Wn+∑ρ) ], the update size ∝1/Nn decays with sampling
+- Initial stage: Nn is kept constant until a covering occurs and is then multiplied by γ=3; the exit condition is that the weight of new samples ≥ the weight of old samples
+- Covering criterion: in the multidimensional case, every λ point in each dimension must satisfy ΔW(λ*)≥w_peak = Π(Δλμ/√(2π)·σk)
+- Available target distributions: uniform ρ_const / cut-off ρ_cut / Boltzmann-scaled ρ_Boltz / local Boltzmann ρ_Boltz,loc
+- The PMF Φ(ξ) is computed by reweighting samples on the fly and converges at the same rate as F(λ)
+- Regions with high friction tensor η(λ) need longer sampling times
 
-Sources: GROMACS 2019.6 中文译版
+Sources: GROMACS 2019.6 manual

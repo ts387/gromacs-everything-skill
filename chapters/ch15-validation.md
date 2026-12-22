@@ -29,25 +29,25 @@ GROMACS features are categorized by validation status: validated, experimental, 
 - **Ch 3**: Known issues
 - **Ch 38**: Release notes
 
-## 中文术语对照 (Chinese Terminology)
+## Terminology
 
-| 中文 | English | Notes |
-|------|---------|-------|
-| 验证 | validation | 功能可靠性评估 |
-| 已验证功能 | validated features | 适合生产使用 |
-| 实验性功能 | experimental features | 需谨慎使用 |
-| 待验证功能 | validation pending | 新功能等待测试 |
-| 兼容性 | compatibility | 不同方案的支持 |
-| 双范围 | twin-range | 组方案不支持 |
-| Buckingham 势 | Buckingham potential | Verlet 方案不支持 |
-| 用户表格 | user tables | 自定义相互作用表 |
-| 能量组排除 | energy group exclusions | Verlet 方案不支持 |
-| 简正模式 | normal modes | 振动分析 |
-| NNP 神经网络势 | Neural Network Potentials | 实验性功能 |
-| FMM 快速多极子 | Fast Multipole Method | 实验性功能 |
-| MiMiC QM/MM | MiMiC hybrid QM/MM | 实验性功能 |
-| 杨-米尔斯耦合 | vkFFT GPU FFT | 部分后端待验证 |
+| Term | Notes |
+|------|-------|
+| validation | Assessment of the reliability of a feature |
+| validated features | Suitable for production use |
+| experimental features | Use with caution |
+| validation pending | New features awaiting testing |
+| compatibility | Support in the different schemes |
+| twin-range | Not supported by the group scheme |
+| Buckingham potential | Not supported by the Verlet scheme |
+| user tables | Custom interaction tables |
+| energy group exclusions | Not supported by the Verlet scheme |
+| normal modes | Vibrational analysis |
+| Neural Network Potentials (NNP) | Experimental feature |
+| Fast Multipole Method (FMM) | Experimental feature |
+| MiMiC hybrid QM/MM | Experimental feature |
+| vkFFT GPU FFT | Validation pending for some backends |
 
-**关键概念**: GROMACS 功能按照验证成熟度分级管理。已验证功能经过了广泛测试，适合生产级模拟使用。实验性功能已实现但尚未完全验证，使用时应谨慎并参考已知问题和发布说明。中文手册详细记录了组方案和 Verlet 方案在不同功能上的支持差异。随着 GROMACS 发展，一些旧功能（如组截断方案、Buckingham VdW 相互作用）正在被淘汰，而新功能（如神经网络势、FMM）处于实验阶段。用户应关注发布说明以了解最新功能的验证状态。
+**Key concepts**: GROMACS features are managed in tiers according to how mature their validation is. Validated features have been tested extensively and are suitable for production simulations. Experimental features have been implemented but not yet fully validated; use them with caution and consult the known issues and release notes. The GROMACS 2019.6 manual documents in detail how the group scheme and the Verlet scheme differ in their support for various features. As GROMACS develops, some old features (such as the group cut-off scheme and Buckingham VdW interactions) are being phased out, while new features (such as neural network potentials and FMM) are at the experimental stage. Users should follow the release notes to learn the validation status of the latest features.
 
-Sources: GROMACS 2019.6 中文译版 (§3.6, 发布说明)
+Sources: GROMACS 2019.6 manual (§3.6, release notes)
